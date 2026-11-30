@@ -59,6 +59,10 @@ ENG = ENG.replace("fix(r);walk(r,v);\n }", "fix(r);walk(r,v);window.__refs.forEa
 ENG = ENG.replace("const origWalk=walk;walkTop(root,vals);};",
   "walkTop(root,vals);if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){el.focus();try{el.setSelectionRange(ss,se);}catch(e){}}}};")
 assert 'setSelectionRange' in ENG and '__refs.forEach' in ENG, 'engine patch failed'
+# bound aria-pressed: write the real value (the preview runtime dropped it)
+ENG = ENG.replace("if(a.name==='disabled'){if(v)ch.setAttribute('disabled','');else ch.removeAttribute('disabled');}return;}",
+  "if(a.name==='disabled'){if(v)ch.setAttribute('disabled','');else ch.removeAttribute('disabled');}else{ch.setAttribute('aria-pressed',v?'true':'false');}return;}")
+assert "setAttribute('aria-pressed'" in ENG, 'aria patch failed'
 
 def link_fix(s):
     def rep(m):

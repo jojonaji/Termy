@@ -185,7 +185,11 @@ input:focus,.gin:focus,textarea:focus{outline:none!important;box-shadow:0 0 0 3p
 .slgap{width:0;flex:none}
 @keyframes slmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.slr{animation:none}}
-.slogos .slh{font-size:17px}.slr{gap:72px}</style>
+.slogos .slh{font-size:17px}.slr{gap:72px}
+/* contrast fix 30/11 (audit) */
+.bn .lab{opacity:1!important}
+.bn .chip{background:rgba(13,19,48,.3)!important}
+</style>
 </helmet>
 
 <div class="cz" ref="{{rootRef}}" onMouseMove="{{cMove}}" onMouseLeave="{{cLeave}}" style="background:#f3f6fd">

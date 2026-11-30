@@ -39,4 +39,5 @@ description: Termy's visual rules (colours, type, cards, icons, charts, calendar
 
 - Follow the jojo-design-process skill for how Jojo gives feedback.
 - A comment on one screen usually means "everywhere": apply the rule app-wide and say so in the reply.
-- Desktop web app screens have **not** had the soft redesign yet; ask before porting it.
+- The desktop web app has the soft look too (`app/soft.py`, appended last in `base.write()`). Change rules there, run `python3 app/build.py` from `app/`, copy `app/out/*.dc.html` into `canvas/project/`.
+- Muted text is `#5f6577` (passes 4.5:1 on tints); never `#71717a` or lighter on tinted backgrounds.

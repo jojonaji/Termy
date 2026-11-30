@@ -1,6 +1,7 @@
 import os, re
 from shad import SHAD
 from pure import PURE, sentence_labels
+from soft import SOFT
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
 os.makedirs(OUT, exist_ok=True)
 LOGO = '/_blob/8c0ef6cd7510e58ba7dd5558fb55de16'
@@ -291,7 +292,7 @@ def write(name, title, css, inner, logic):
     if not logic:
         logic = 'class Component extends DCLogic { renderVals(){ return {}; } }'
     inner = sentence_labels(inner)
-    html = HEAD.replace('__TITLE__', title).replace('__CSS__', MC_CSS + CSS + css + SHAD + PURE) + inner + TAIL.replace('__LOGIC__', logic)
+    html = HEAD.replace('__TITLE__', title).replace('__CSS__', MC_CSS + CSS + css + SHAD + PURE + SOFT) + inner + TAIL.replace('__LOGIC__', logic)
     open(os.path.join(OUT, name + '.dc.html'), 'w').write(html)
     return name
 
@@ -350,7 +351,7 @@ def linechart(pts, lo=80, hi=100, ticks=(80, 90, 100), labels=None, unit='%', la
         out += '<div class="gl" style="top:' + pct(y(t)) + '"><span>' + str(t) + unit + '</span></div>'
     line = smooth_path([(x(i), y(p)) for i, p in enumerate(pts)])
     area = line + ' L100,100 L0,100 Z'
-    out += '<div class="pl"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="' + area + '" fill="' + color + '" opacity=".07"/>' + LGRAD('lg' + str(abs(hash(aria)) % 9999), color) + '<path d="' + line + '" fill="none" stroke="#d6e0ff" stroke-width="6" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity=".35" style="filter:blur(3px)"/><path d="' + line + '" fill="none" stroke="url(#lg' + str(abs(hash(aria)) % 9999) + ')" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px rgba(190,205,255,.55))"/></svg>'
+    out += '<div class="pl"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="' + area + '" fill="' + color + '" opacity="0"/>' + LGRAD('lg' + str(abs(hash(aria)) % 9999), color) + '<path d="' + line + '" fill="none" stroke="#d6e0ff" stroke-width="6" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity=".35" style="filter:blur(3px)"/><path d="' + line + '" fill="none" stroke="url(#lg' + str(abs(hash(aria)) % 9999) + ')" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px rgba(190,205,255,.55))"/></svg>'
     for i, p in enumerate(pts):
         last = i == n - 1
         out += '<span class="pt' + (' last' if last else '') + '" style="left:' + pct(x(i)) + ';top:' + pct(y(p)) + '"></span>'

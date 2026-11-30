@@ -455,6 +455,11 @@ body{background-image:none;background:#dfe5f3}
 #shell a.card.row{align-items:center;min-height:0;padding:14px 16px;gap:14px}
 #shell .g>.c.k.lb2{background:#dfe8fe!important;color:var(--ink)}
 #shell .c.lb2 .kt .sq{color:#1f3ad8!important}
+/* contrast (audit 30/11) */
+#shell .cal .hd{color:#71717a}
+#shell .g>.c.k:not(.bl):not(.nv) .sub{color:#454b5c}
+#shell .cal div{color:#5f6577}
+#shell .cal .o{color:#5f6577}
 </style>
 <div id="shell" data-nav="a"><div id="app"></div><div id="tabs"></div></div>
 <script>
@@ -528,7 +533,7 @@ var V={};
 V['/login']=function(){var adm=S.login==='admin';var found=S.codeIn.toUpperCase().replace(/\s/g,'')==='JSS1A7';
   return {html:'<div class="auth">'+LOGO.replace('height="22"','height="34"')+'<h1 style="margin-top:22px">'+(adm?'Admin sign in':'Class teacher access')+'</h1><div class="sub">'+(adm?'For school admins. Teachers use a class code.':'Enter the class code your admin gave you. No password needed.')+'</div>'
   +'<div class="demo-note" role="note"><span class="dn-dot" aria-hidden="true"></span><span><b>Demo with sample data.</b> The school, pupils and scores are made up, and nothing you do is saved. Just tap Sign in, or use class code <b>JSS1A7</b>.</span></div>'
-  +'<div class="seg" role="tablist"><button data-a="lg" data-v="admin" class="'+(adm?'on':'')+'">Admin</button><button data-a="lg" data-v="teacher" class="'+(!adm?'on':'')+'">Class teacher</button></div>'
+  +'<div class="seg" role="group" aria-label="Sign in as"><button data-a="lg" data-v="admin" class="'+(adm?'on':'')+'">Admin</button><button data-a="lg" data-v="teacher" class="'+(!adm?'on':'')+'">Class teacher</button></div>'
   +(adm?'<label class="fl" for="em">EMAIL</label><input class="in" id="em" type="email" autocomplete="username" value="e.adeleke@modelcollege.example"><label class="fl" for="pw">PASSWORD</label><input class="in" id="pw" type="password" autocomplete="current-password" value="password123"><div style="margin:6px 0 10px;display:flex;justify-content:space-between"><a class="lnk" href="#/forgot">Forgot password?</a><a class="lnk" href="#/signup">Create account</a></div><a class="btn lg full" href="#/a/home" data-a="role" data-v="admin">Sign in</a>'
    :'<label class="fl" for="code">CLASS CODE</label><input class="in" id="code" value="'+esc(S.codeIn)+'" placeholder="For example JSS1A7" autocapitalize="characters" autocomplete="off" data-a="code" style="letter-spacing:.08em;font:700 18px var(--sg);height:54px">'+(found?'<div class="c rv" style="margin-top:12px;box-shadow:inset 0 0 0 2px var(--green);display:flex;gap:12px;align-items:center">'+sq('tick','gr')+'<div><div class="lb" style="color:#075c39">FOUND</div><div class="nm" style="font-size:17px">JSS 1A, Model College, Ikeja</div><div class="sub">26 pupils &middot; Mrs Chioma Okonkwo</div></div></div>':'<div class="sub" style="margin-top:8px">Demo code: JSS1A7</div>')+'<div style="margin-top:16px"><a class="btn lg full'+(found?'':' off')+'" data-a="role" data-v="teacher" href="#/t/home"'+(found?'':' aria-disabled="true" tabindex="-1"')+'>Open my class</a></div>')
   +'<div class="sub" style="margin-top:22px;text-align:center">Model College, Ikeja &middot; First term, week 9</div></div>',tab:null};};
