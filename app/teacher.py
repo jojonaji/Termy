@@ -163,6 +163,7 @@ def timetable():
     css = (".tt{font-size:13px;display:flex!important;flex-direction:column;justify-content:center;padding:0 12px!important}.tt b{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px}.tt span{font-size:12px;opacity:.85}"
            ".tt.fr{color:#aab3c8;background:#fcfdff}.tt.td{background:#f1f4ff}.tt.brk{background:#f3f6fd;color:#5b6670;flex-direction:row!important;align-items:center;justify-content:center;letter-spacing:.1em;font-size:11px;font-weight:700}"
            ".tt.rg{background:#0d1330;color:#fff}a.tt.rg:hover{background:#efbc2c;color:#0d1330}.tt.nx{box-shadow:inset 0 0 0 3px #efbc2c}"
+           ".g.ttg a.tt.bl{align-items:flex-start!important;text-align:left}.g.ttg .tt.rg{background:#16181f!important;color:#fff!important}.g.ttg a.tt.rg:hover{background:#efbc2c!important;color:#0d1330!important}.tt .who{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;max-width:100%}.tt .tav{display:inline-block;vertical-align:-4px;margin-right:5px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font:700 8px/16px 'Space Grotesk',sans-serif;text-align:center;font-style:normal}"
            ".g.ttg{gap:1px!important;background:#e3e8f4!important;border:1px solid #e3e8f4!important;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(13,19,48,.06)}.g.ttg>*{border:0!important;border-radius:0!important;box-shadow:none!important}.g.ttg>.tt.nx{box-shadow:inset 0 0 0 3px #efbc2c!important}")
     days = [('Mon', '16/11'), ('Tue', '17/11'), ('Wed', '18/11'), ('Thu', '19/11'), ('Fri', '20/11')]
     per = [('Register', '08:00'), ('Period 1', '08:40'), ('Period 2', '09:20'), ('Break', '10:00'), ('Period 3', '10:20'), ('Period 4', '11:00'), ('Period 5', '11:40'), ('Lunch', '12:20'), ('Period 6', '13:00'), ('Period 7', '13:40')]
@@ -182,7 +183,7 @@ def timetable():
             elif (r, d) in mine:
                 s, c, room = mine[(r, d)]
                 nxt = (r, d) == (4, 1)
-                t += '<a class="c bl tt' + (' nx' if nxt else '') + '" href="' + ('TGrades' if c == 'JSS 1A' else 'TExams') + '.dc.html"><b>' + s + ' &middot; ' + c + '</b><span>' + room + (' &middot; next lesson' if nxt else '') + '</span></a>'
+                t += '<a class="c bl tt' + (' nx' if nxt else '') + '" href="' + ('TGrades' if c == 'JSS 1A' else 'TExams') + '.dc.html"><b>' + s + ' &middot; ' + c + '</b><span class="who"><i class="tav">CO</i>Mrs C. Okonkwo &middot; ' + room + (' &middot; next' if nxt else '') + '</span></a>'
             else:
                 t += '<div class="c tt fr' + (' td' if d == 1 else '') + '">Free</div>'
     t += '</div>'
