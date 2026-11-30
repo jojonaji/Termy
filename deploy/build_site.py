@@ -48,6 +48,7 @@ TITLES = {'Landing': 'Termy: the school register, made simple', 'Pricing': 'Pric
           'SchoolCode': 'Class teacher access | Termy', 'Signup': 'Create your school account | Termy', 'Forgot': 'Reset password | Termy'}
 
 # engine: the local DC preview runtime, plus ref callbacks and focus keeping
+FLUID = '<script>' + open(SC + 'shared/fluid.js').read() + '</script>'
 ENG = open(SC + 'app/dcprev.js').read()
 ENG = ENG[ENG.index('const ENGINE=`') + len('const ENGINE=`'):ENG.index('`;\n(async()')].replace('\\\\', '\\')
 ENG = ENG.replace("[...ch.attributes].forEach(a=>{const mm=a.value.match(/^\\{\\{([^}]+)\\}\\}$/);",
@@ -131,7 +132,7 @@ def board(src, name, out, kind, title):
             '<script id="dcs" type="text/plain">' + script.replace('</', '<\\/') + '</script>'
             '<script>(function(){' + fit + 'fit();addEventListener("resize",fit);'
             'window.__boot(document.getElementById("tpl").innerHTML,document.getElementById("dcs").textContent.replace(/<\\\\\\//g,"</"));})();</script>'
-            '</body></html>')
+            + FLUID + '</body></html>')
     fn = OUT + ('index.html' if out == '/' else out.strip('/') + '.html')
     open(fn, 'w').write(html)
 
@@ -141,7 +142,7 @@ for n, p in WEB.items(): board(APP_SRC, n, p, 'app', 'Termy web app demo')
 
 # mobile site: login goes into the mobile app demo, plus the round demo button
 m = open(SC + 'mobile/index.html').read()
-INJ = ('<style>' + FAB_CSS + '.demo-fab .tip{display:none}</style>' + fab('/app') +
+INJ = (FLUID + '<style>' + FAB_CSS + '.demo-fab .tip{display:none}</style>' + fab('/app') +
        '<script>(function(){var f=document.getElementById("lf");if(!f)return;f.addEventListener("submit",function(e){'
        'var code=document.getElementById("lcode"),t=code&&!code.hidden;'
        'if(t&&String(document.getElementById("l3").value).toUpperCase()!=="JSS1A7")return;'
