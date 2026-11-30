@@ -18,6 +18,15 @@ def teacher_home():
     week = linechart([25, 26, 24, 25, 25], lo=20, hi=26, ticks=(20, 23, 26), labels=['Tue 10', 'Wed 11', 'Thu 12', 'Fri 13', 'Mon 16'], unit='', last_label='25',
                     aria='Pupils present out of 26 on the last five school days: 25, 26, 24, 25, 25')
     lesson = lambda t, per, what, room, cls, tag, href: ('<a class="ls ' + cls + '" href="' + href + '.dc.html"><time>' + t + '</time><i></i><div><b class="nm" style="font-size:14px">' + what + '</b><div class="sub" style="font-size:12px;line-height:15px">' + per + ' &middot; ' + room + '</div></div>' + tag + '</a>')
+    HOME_CSS = (".ua,.ub{animation:uin .6s cubic-bezier(.16,1,.3,1) both}.ub{animation-name:uin2}"
+            "@keyframes uin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes uin2{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"
+            ".udots{display:flex;gap:5px;margin-top:8px}.udots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.udots i.on{background:#fff;width:16px;border-radius:3px}"
+            "@media (prefers-reduced-motion:reduce){.ua,.ub{animation:none}}")
+    HOME_LOGIC = ("class Component extends DCLogic {\nconstructor(p){super(p);this.state={i:0};"
+      "this.U=[['Absent:','Fatima Abubakar, second day in a row.'],['Late:','Tunde Ibrahim, 08:22 at the gate.'],['Due Friday:','English CA 2 scores, 12 of 26 still to enter.'],['From admin:','English, JSS 1A added to Friday, Period 2.'],['Report cards:','3 of 26 approved so far.']];"
+      "this._rootRef=(el)=>{if(el&&!this._t){this._t=setInterval(()=>this.setState({i:(this.state.i+1)%this.U.length}),7000);}};}\n"
+      "componentWillUnmount(){if(this._t)clearInterval(this._t);this._t=0;}\n"
+      "renderVals(){const i=this.state.i;const u=this.U[i];return {rootRef:this._rootRef,u:{k:u[0],t:u[1]},ucls:i%2?'ub':'ua',dots:this.U.map((x,j)=>({c:j===i?'on':''}))};}\n}")
     qa = lambda href, icon, tone, t, s: '<a class="c qa" href="' + href + '.dc.html">' + sq(icon, tone + ' lg', 19) + '<div style="min-width:0"><b>' + t + '</b><span class="sub">' + s + '</span></div></a>'
     body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1.08fr) minmax(0,1fr) 72px">'
       '<div class="c bl hero" style="grid-column:1/8;grid-row:1/3">'
@@ -25,7 +34,7 @@ def teacher_home():
         '<div class="big" style="font-size:92px;line-height:88px;margin-top:14px;letter-spacing:-.055em">JSS 1A</div><div style="font-size:17px;margin-top:10px;opacity:.92">26 pupils &middot; Tuesday ' + TODAY + '</div>'
         '<div style="display:flex;gap:10px;margin-top:22px"><a class="btn y lg" href="Attendance.dc.html">' + ic('check', 20) + 'Take register</a><a class="btn gh w lg" href="TPupils.dc.html">See pupils</a></div></div>'
         '<div class="glass"><div><span>YESTERDAY</span><b>24</b><span>on time</span></div><div><span>&nbsp;</span><b>1</b><span>absent</span></div><div><span>&nbsp;</span><b>1</b><span>late</span></div>'
-        '<div style="font-size:13px;line-height:19px;border-left:1px solid rgba(255,255,255,.35);padding-left:20px">Absent: <b style="display:inline;font:600 13px \'Space Grotesk\',sans-serif;letter-spacing:0">Fatima Abubakar</b>, second day in a row.<br>Late: <b style="display:inline;font:600 13px \'Space Grotesk\',sans-serif;letter-spacing:0">Tunde Ibrahim</b>.</div></div></div>'
+        '<div ref="{{rootRef}}" aria-live="polite" style="font-size:13px;line-height:19px;border-left:1px solid rgba(255,255,255,.35);padding-left:20px;min-width:0;flex:1"><div class="{{ucls}}"><b style="display:inline;font:600 13px \'Space Grotesk\',sans-serif;letter-spacing:0">{{u.k}}</b> {{u.t}}</div><div class="udots" aria-hidden="true"><sc-for list="{{dots}}" as="d"><i class="{{d.c}}"></i></sc-for></div></div></div></div>'
       '<a class="c" href="TStats.dc.html" style="grid-column:8/13;display:flex;flex-direction:column;justify-content:space-between;gap:8px"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="lb">IN SCHOOL, LAST 5 SCHOOL DAYS</div>'
         '<div style="display:flex;align-items:baseline;gap:10px;margin-top:4px"><span class="big x">96%</span><span class="sub">in school, of 26 pupils</span></div></div><span class="tl">Class stats &rarr;</span></div>' + week + '</a>'
       '<div class="c" style="grid-column:8/13;padding:0;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px 10px"><span class="lb">YOUR LESSONS TODAY</span><a class="tl" href="TTimetable.dc.html">Timetable &rarr;</a></div>'
@@ -39,7 +48,7 @@ def teacher_home():
       + qa('TReports', 'card', 'gr', 'Report cards', 'Ready when all scores are in')
       + qa('TNotes', 'bell', 'gd', '3 new notes', 'Latest from admin at 07:55')
       + '</div></div>')
-    screen('TeacherHome', 'teacher', 'TeacherHome', DATE, 'Good morning, Mrs Okonkwo.', '<a class="btn gh" href="TTimetable.dc.html">Timetable</a><a class="btn" href="Attendance.dc.html">' + ic('check', 16) + 'Take register</a>', body, css=css, title='Termy teacher home')
+    screen('TeacherHome', 'teacher', 'TeacherHome', DATE, 'Good morning, Mrs Okonkwo.', '<a class="btn gh" href="TTimetable.dc.html">Timetable</a><a class="btn" href="Attendance.dc.html">' + ic('check', 16) + 'Take register</a>', body, logic=HOME_LOGIC, css=css + HOME_CSS, title='Termy teacher home')
 
 # ---------------- Attendance ----------------
 ATT_CSS = (".cnt{display:grid;grid-template-columns:repeat(4,96px);gap:2px;background:#d9e0f2;border:2px solid #d9e0f2}"
