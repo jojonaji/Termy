@@ -1,0 +1,12 @@
+deploy/site/
+deploy/*.png
+deploy/mboards.json
+deploy/links.txt
+mobileapp/*.png
+mobileapp/index.pre*.html
+app/out/
+app/shots/
+__pycache__/
+node_modules/
+.env*
+.vercel/

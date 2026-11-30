@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Termy sign up</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=DM+Sans:wght@500;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--ease:cubic-bezier(.16,1,.3,1)}
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#0d1330;background:#f3f6fd}
+a{color:inherit}
+.pg{--ease:cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden;background:#f3f6fd}
+a.navlink{font-size:15px;font-weight:500;text-decoration:none;color:#0d1330;padding:10px 14px;border-bottom:2px solid transparent;transition:color .4s var(--ease),border-color .4s var(--ease)}
+a.navlink:hover{color:#2746fb}
+a.navlink.on{color:#2746fb;border-bottom-color:#2746fb}
+a.btn-blue{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:10px;background:linear-gradient(180deg,#6585ff 0%,#2746fb 100%);color:#fff;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 10px 24px rgba(39,70,251,.35),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+a.btn-blue:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(39,70,251,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.bk{transition:background .45s var(--ease),color .45s var(--ease),transform .5s var(--ease)}
+.bk:hover{background:#efbc2c !important;color:#0d1330 !important;border-color:#efbc2c !important;transform:translateY(-2px)}
+a.fl{display:block;color:#0d1330;font-size:17px;line-height:28px;text-decoration:none;padding:2px 0;transition:color .4s var(--ease),padding-left .4s var(--ease)}
+a.fl:hover{color:#2746fb;padding-left:8px}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;will-change:transform}
+.glass{background:rgba(252,253,255,.62);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(39,70,251,.18),inset 0 1px 0 #fff}
+.gridbg{background-image:linear-gradient(#dde4f6 1px,transparent 1px),linear-gradient(90deg,#dde4f6 1px,transparent 1px);background-size:96px 96px;background-position:-1px -1px}
+.bn{background:#2746fb;color:#fff;border-radius:12px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:24px;box-shadow:0 0 0 1px rgba(39,70,251,0);transition:background .7s var(--ease),color .7s var(--ease),box-shadow .7s var(--ease),transform .7s var(--ease)}
+.bn:hover{background:#fcfdff;color:#0d1330;box-shadow:0 0 0 1px #d9e0f2,0 28px 56px rgba(13,19,48,.14);transform:translateY(-2px)}
+.bn .chip{background:rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;transition:background .7s var(--ease),color .7s var(--ease)}
+.bn:hover .chip{background:#e9edff;color:#2746fb}
+.bn .lab{font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.85}
+.bn .ln{height:1px;background:currentColor;opacity:.25}
+.bw{background:#fcfdff;color:#0d1330;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:background .7s var(--ease),color .7s var(--ease),transform .7s var(--ease),box-shadow .7s var(--ease)}
+.bw:hover{background:#2746fb;color:#fff;transform:translateY(-2px);box-shadow:0 28px 56px rgba(39,70,251,.28)}
+.ic{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:72px;height:72px;border-radius:22.5%;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:24px;color:#fff;background:radial-gradient(ellipse 80% 50% at 50% 108%,rgba(255,255,255,.38),rgba(255,255,255,0) 70%),linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 18px 28px rgba(13,19,48,.26),0 2px 4px rgba(13,19,48,.2),inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 14px rgba(255,255,255,.4),inset 0 0 32px var(--c1),inset 0 -8px 12px rgba(0,0,0,.16);text-shadow:0 0 8px rgba(255,255,255,.6),0 2px 3px rgba(0,0,0,.3)}
+.ic::before{content:"";position:absolute;left:3px;right:3px;top:3px;height:48%;border-radius:18px 18px 60% 60% / 18px 18px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.08))}
+.ic span{position:relative;z-index:1}
+.gin{width:100%;box-sizing:border-box;height:52px;border:1.5px solid rgba(13,19,48,.55);padding:0 16px;font-size:16px;background:rgba(255,255,255,.7);border-radius:8px;font-family:inherit;color:#0d1330;transition:background .4s var(--ease),border-color .4s var(--ease)}
+.gin:focus{background:#fff;border-color:#2746fb;outline:3px solid #efbc2c;outline-offset:1px}
+textarea.gin{height:120px;padding:14px 16px;resize:vertical}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:10px;background:#d9e0f2;outline:none;margin:0}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:34px;height:34px;background:#2746fb;border:4px solid #fff;box-shadow:0 6px 16px rgba(39,70,251,.5);border-radius:50%;cursor:grab}
+.rng::-moz-range-thumb{width:26px;height:26px;background:#2746fb;border:4px solid #fff;box-shadow:0 6px 16px rgba(39,70,251,.5);border-radius:50%;cursor:grab}
+.faq{border-bottom:1px solid #d9e0f2;background:#fcfdff}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px;font-size:19px;font-weight:600;transition:background .4s var(--ease),color .4s var(--ease)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{background:#e9edff;color:#2746fb}
+.faq .pl{width:28px;height:28px;flex:none;background:#0d1330;color:#fff;text-align:center;line-height:28px;font-size:20px;transition:transform .5s var(--ease),background .4s var(--ease)}
+.faq[open] .pl{transform:rotate(45deg);background:#2746fb}
+.faq .ans{padding:0 24px 24px;font-size:16px;line-height:26px;color:#3b4560;max-width:760px}
+.row{display:flex;align-items:center;min-height:56px;border-bottom:1px solid #d9e0f2;transition:background .5s var(--ease)}
+.row:hover{background:#e9edff}
+.row .rl{flex:1;min-width:0;padding:0 20px;font-size:16px;font-weight:500}
+.row .rc{width:150px;flex:none;text-align:center;font-size:15px;font-weight:600}
+.row .rc.t{background:#2746fb;color:#fff;align-self:stretch;display:flex;align-items:center;justify-content:center;width:170px;border-bottom:1px solid rgba(255,255,255,.22)}
+@media (prefers-reduced-motion:reduce){.bn,.bw,.bk,a.fl{transition:none}}
+input:focus{outline:3px solid #efbc2c;outline-offset:1px;border-color:#2746fb}a.btn:hover{background:#1a34d1}a.link{color:#2746fb;font-weight:600}
+/* ===== shadcn shape layer (Termy colours) ===== */
+.bn,.bw,.glass,.glass-sm,.strip,.mstat{border-radius:14px}
+.ck{border-radius:5px}
+.btn-line,.armt{border-radius:10px}
+.armt{border-radius:7px}
+.bn,.bw{box-shadow:0 1px 2px rgba(13,19,48,.06),0 1px 3px rgba(13,19,48,.05)}
+.chip,.bn .chip{border-radius:999px}
+a.btn,a.bk,.bk,a.btn-blue{border-radius:10px!important}
+input,textarea,select,.gin{border-radius:10px!important;border-width:1px!important}
+input:focus,.gin:focus,textarea:focus{outline:none!important;box-shadow:0 0 0 3px rgba(39,70,251,.28)!important;border-color:#2746fb!important}
+.faq{border:1px solid #e3e8f4;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.faq .pl{border-radius:8px}
+.rng{border-radius:999px}
+</style>
+</helmet>
+<div class="pg" ref="{{rootRef}}">
+<div style="width:1366px;height:768px;box-sizing:border-box;padding:20px;background:#f3f6fd"><div style="display:flex;height:100%;box-shadow:0 30px 80px rgba(39,70,251,.18);border:1px solid #d9e0f2;overflow:hidden;border-radius:18px"><div style="position:relative;overflow:hidden;flex:1;min-width:0;padding:40px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;color:#fff;background:radial-gradient(ellipse 70% 50% at 30% 26%,#9fd0ff 0%,rgba(159,208,255,0) 70%),radial-gradient(ellipse 80% 60% at 70% 55%,#4cc3ff 0%,rgba(76,195,255,0) 70%),linear-gradient(180deg,#2746fb 0%,#1f6fe8 45%,#5cc7ff 72%,#1a2aa8 100%)"><img src="/_blob/ff1380bc58114f04e1026b5b1bddb1ca" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%"><div style="position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.72) 32%,rgba(0,0,0,.34) 62%,rgba(0,0,0,0) 90%)"></div><img src="/_blob/8c0ef6cd7510e58ba7dd5558fb55de16" alt="Termy" style="position:absolute;left:40px;top:36px;height:36px;width:auto;display:block;filter:brightness(0) invert(1);z-index:1"><div style="position:relative;z-index:1;align-self:flex-start;padding:9px 16px;background:rgba(255,255,255,.22);font-size:15px;font-weight:600;border-radius:12px">Join us &#10022;</div><div style="position:relative;z-index:1;font-family:'DM Sans',system-ui,sans-serif;font-weight:700;font-size:56px;line-height:56px;letter-spacing:-0.035em;max-width:560px">Start your term.</div><div style="position:relative;z-index:1;font-size:17px;line-height:24px;opacity:.92">Create your account in three quick steps.</div><div style="position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px"><div style="background:#fcfdff;color:#0d1330;padding:16px;height:128px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px"><div style="width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px;font-size:13px;font-weight:600;background:#2746fb;color:#fff">1</div><div style="font-size:15px;line-height:20px;font-weight:600">Create your account</div></div><div style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:16px;height:128px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px"><div style="width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.75);color:#fff">2</div><div style="font-size:15px;line-height:20px;font-weight:600">Set up your profile</div></div><div style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:16px;height:128px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px"><div style="width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.75);color:#fff">3</div><div style="font-size:15px;line-height:20px;font-weight:600">Verify your email</div></div></div></div><div style="width:500px;flex:none;background:#fcfdff;box-sizing:border-box;padding:32px 56px;display:flex;flex-direction:column;justify-content:center;gap:14px;border-radius:12px"><div style="text-align:center"><div style="font-family:'DM Sans',system-ui,sans-serif;font-weight:800;font-size:40px;letter-spacing:-0.035em">Join Termy</div><div style="font-size:15px;color:#5b6670;margin-top:6px">Your admin invited you to Model College, Ikeja.</div></div><form action="#" style="display:flex;flex-direction:column;gap:12px;margin:0"><div style="display:flex;flex-direction:column;gap:6px"><label style="font-size:14px;font-weight:600">Full name</label><input type="text" value="Adaeze Okafor" style="height:52px;width:100%;box-sizing:border-box;border:1px solid #6b7680;padding:0 14px;font-size:16px;background:#f3f6fd;border-radius:10px;color:#0d1330"></div><div style="display:flex;flex-direction:column;gap:6px"><label style="font-size:14px;font-weight:600">Email</label><input type="email" value="teacher@school.example" style="height:52px;width:100%;box-sizing:border-box;border:1px solid #6b7680;padding:0 14px;font-size:16px;background:#f3f6fd;border-radius:10px;color:#0d1330"></div><div style="display:flex;flex-direction:column;gap:6px"><label style="font-size:14px;font-weight:600">Phone number</label><div style="display:flex;gap:8px"><span style="flex:none;display:flex;align-items:center;height:52px;padding:0 14px;border:1px solid #6b7680;background:#f3f6fd;font-size:16px;font-weight:600">+234</span><input type="tel" placeholder="803 000 0000" style="height:52px;width:100%;box-sizing:border-box;border:1px solid #6b7680;padding:0 14px;font-size:16px;background:#f3f6fd;border-radius:10px;color:#0d1330"></div></div><div style="display:flex;flex-direction:column;gap:6px"><label style="font-size:14px;font-weight:600">Password</label><input type="text" value="{{pw}}" onInput="{{onPw}}" placeholder="Choose a password" style="height:52px;width:100%;box-sizing:border-box;border:1px solid #6b7680;padding:0 14px;font-size:16px;background:#f3f6fd;border-radius:10px;color:#0d1330"></div><div style="display:flex;gap:6px;margin-top:-2px"><span style="flex:1;height:6px;{{m1}}"></span><span style="flex:1;height:6px;{{m2}}"></span><span style="flex:1;height:6px;{{m3}}"></span></div><div style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:19px"><span style="{{r1}}">At least 8 characters</span><span style="{{r2}}">Upper and lower case letters</span><span style="{{r3}}">At least one number</span></div><a class="btn" href="Setup.dc.html" style="display:flex;align-items:center;justify-content:center;height:54px;background:#2746fb;color:#fff;font-size:17px;font-weight:600;text-decoration:none;margin-top:4px">Continue</a></form><div style="font-size:13px;line-height:20px;color:#5b6670;text-align:center">Already have an account? <a class="link" href="Login.dc.html" style="text-decoration:none">Log in</a></div><div style="font-size:12px;line-height:18px;color:#5b6670;text-align:center">By continuing you agree to the Termy Privacy Policy and Terms of Service.</div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":768}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { pw: '' };
+this._rootRef = (el) => { if (el) { this.rootEl = el; this.startLoop(); } };
+}
+startLoop() {
+if (this._raf) return;
+const t0 = performance.now();
+let reduce = false;
+try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+const tick = (now) => {
+const root = this.rootEl;
+if (root && root.isConnected !== false && !reduce) {
+const sec = (now - t0) / 1000;
+root.querySelectorAll('.blob').forEach((el, i) => {
+const x = Math.sin(sec / (6 + i * 1.3) + i * 2) * 80;
+const y = Math.cos(sec / (7 + i * 1.1) + i * 1.7) * 60;
+const s = 1 + 0.1 * Math.sin(sec / (5 + i) + i);
+el.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+});
+}
+this._raf = requestAnimationFrame(tick);
+};
+this._raf = requestAnimationFrame(tick);
+}
+componentWillUnmount() { if (this._raf) cancelAnimationFrame(this._raf); this._raf = 0; }
+
+renderVals() {
+const p = this.state.pw;
+const a = p.length >= 8, b = /[a-z]/.test(p) && /[A-Z]/.test(p), c = /[0-9]/.test(p);
+const n = (a ? 1 : 0) + (b ? 1 : 0) + (c ? 1 : 0);
+const on = 'background:#0a7a4b', off = 'background:#d9e0f2';
+const ok = 'color:#0a7a4b;font-weight:600', no = 'color:#5b6670';
+return {
+rootRef: this._rootRef,
+pw: p,
+onPw: (e) => this.setState({ pw: String(e.target.value || '') }),
+m1: n >= 1 ? (n === 1 ? 'background:#b3261e' : on) : off,
+m2: n >= 2 ? (n === 2 ? 'background:#efbc2c' : on) : off,
+m3: n >= 3 ? on : off,
+r1: a ? ok : no, r2: b ? ok : no, r3: c ? ok : no
+};
+}
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,960 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AClass.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Admin: Class detail (JSS 1C)",
+      "w": 1366,
+      "x": 0,
+      "y": 7108,
+      "page": "web-app"
+    },
+    "ANotes.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Admin: Notifications",
+      "w": 1366,
+      "x": 1446,
+      "y": 9044,
+      "page": "web-app"
+    },
+    "AProfile.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Admin: Profile and settings",
+      "w": 1366,
+      "x": 2892,
+      "y": 9044,
+      "page": "web-app"
+    },
+    "AStats.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Admin: School statistics",
+      "w": 1366,
+      "x": 4338,
+      "y": 7108,
+      "page": "web-app"
+    },
+    "ATakeover.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Admin: Cover a class",
+      "w": 1366,
+      "x": 0,
+      "y": 8076,
+      "page": "web-app"
+    },
+    "ATeacher.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Admin: Teacher profile",
+      "w": 1366,
+      "x": 2892,
+      "y": 7108,
+      "page": "web-app"
+    },
+    "ATeachers.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Admin: Teachers",
+      "w": 1366,
+      "x": 1446,
+      "y": 7108,
+      "page": "web-app"
+    },
+    "About.dc.html": {
+      "expand": "fill",
+      "h": 3351,
+      "title": "About",
+      "w": 1440,
+      "x": 1520,
+      "y": 9100
+    },
+    "Absent.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "12 Absent today",
+      "w": 1366,
+      "x": 1446,
+      "y": 6140,
+      "page": "web-app"
+    },
+    "AdminHome.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "11 Admin home (overview)",
+      "w": 1366,
+      "x": 0,
+      "y": 6140,
+      "page": "web-app"
+    },
+    "Attendance.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "8 Take attendance",
+      "w": 1366,
+      "x": 1446,
+      "y": 1768,
+      "page": "web-app"
+    },
+    "ClassList.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "5 Class and pupil list",
+      "w": 1366,
+      "x": 4338,
+      "y": 6140,
+      "page": "web-app"
+    },
+    "Classes.dc.html": {
+      "h": 768,
+      "title": "4 Classes",
+      "w": 1366,
+      "x": 2892,
+      "y": 6140,
+      "page": "web-app"
+    },
+    "Compare.dc.html": {
+      "h": 2684,
+      "is_interactive": true,
+      "title": "shadcn/ui vs Termy (pick per row)",
+      "w": 1366,
+      "x": 0,
+      "y": 19140
+    },
+    "Contact.dc.html": {
+      "expand": "fill",
+      "h": 1821,
+      "is_interactive": true,
+      "title": "Contact (split card)",
+      "w": 1440,
+      "x": 4560,
+      "y": 9100
+    },
+    "Export.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Admin: Export to Excel",
+      "w": 1366,
+      "x": 0,
+      "y": 9044,
+      "page": "web-app"
+    },
+    "FootA.dc.html": {
+      "h": 900,
+      "title": "Footer A: Blue Ink Campus",
+      "w": 1440,
+      "x": 4560,
+      "y": 6900
+    },
+    "FootB.dc.html": {
+      "h": 900,
+      "title": "Footer B: Campus Landscape",
+      "w": 1440,
+      "x": 1520,
+      "y": 6900
+    },
+    "FootC.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Footer C: Giant Wordmark",
+      "w": 1440,
+      "x": 3040,
+      "y": 6900
+    },
+    "FootCL.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "title": "Footer C light: Giant Wordmark",
+      "w": 1440,
+      "x": 3040,
+      "y": 7940
+    },
+    "Forgot.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Forgot password",
+      "w": 1366,
+      "x": 4338,
+      "y": 300,
+      "page": "web-app"
+    },
+    "Help.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "24 Help and sample data",
+      "w": 1366,
+      "x": 4338,
+      "y": 9044,
+      "page": "web-app"
+    },
+    "History.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "10 Attendance history",
+      "w": 1366,
+      "x": 1446,
+      "y": 8076,
+      "page": "web-app"
+    },
+    "Icons.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Icon styles (click to choose)",
+      "w": 1366,
+      "x": 2892,
+      "y": 5400
+    },
+    "Import.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "3 Import from Excel",
+      "w": 1366,
+      "x": 2892,
+      "y": 8076,
+      "page": "web-app"
+    },
+    "Landing.dc.html": {
+      "expand": "fill",
+      "h": 5120,
+      "is_interactive": true,
+      "title": "Landing page",
+      "w": 1440,
+      "x": -37,
+      "y": 1997
+    },
+    "Login.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "1 Admin sign in",
+      "w": 1366,
+      "x": 0,
+      "y": 300,
+      "page": "web-app"
+    },
+    "Logo.dc.html": {
+      "h": 768,
+      "title": "School logo",
+      "w": 1366,
+      "x": 1797,
+      "y": 1776
+    },
+    "Main.dc.html": {
+      "h": 768,
+      "title": "The look",
+      "w": 1366,
+      "x": 0,
+      "y": 0
+    },
+    "Pricing.dc.html": {
+      "expand": "fill",
+      "h": 4310,
+      "is_interactive": true,
+      "title": "Pricing",
+      "w": 1440,
+      "x": 0,
+      "y": 9100
+    },
+    "PupilProfile.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "6 Pupil profile",
+      "w": 1366,
+      "x": 2892,
+      "y": 3704,
+      "page": "web-app"
+    },
+    "SchoolCode.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "1b Class teacher access",
+      "w": 1366,
+      "x": 1446,
+      "y": 300,
+      "page": "web-app"
+    },
+    "Setup.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "2 First-run setup",
+      "w": 1366,
+      "x": 4338,
+      "y": 8076,
+      "page": "web-app"
+    },
+    "Signup.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "1c Sign up",
+      "w": 1366,
+      "x": 2892,
+      "y": 300,
+      "page": "web-app"
+    },
+    "States.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "23 Empty, error and offline states",
+      "w": 1366,
+      "x": 0,
+      "y": 10012,
+      "page": "web-app"
+    },
+    "TExamEditor.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Exam builder (edit, save, publish online)",
+      "w": 1366,
+      "x": 0,
+      "y": 2736,
+      "page": "web-app"
+    },
+    "TExamPrint.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Exam print preview",
+      "w": 1366,
+      "x": 1446,
+      "y": 2736,
+      "page": "web-app"
+    },
+    "TExams.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Exam papers",
+      "w": 1366,
+      "x": 4338,
+      "y": 1768,
+      "page": "web-app"
+    },
+    "TGrades.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Enter grades",
+      "w": 1366,
+      "x": 2892,
+      "y": 1768,
+      "page": "web-app"
+    },
+    "THelp.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Help",
+      "w": 1366,
+      "x": 2892,
+      "y": 4672,
+      "page": "web-app"
+    },
+    "TImport.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Import from Excel (4 steps)",
+      "w": 1366,
+      "x": 4338,
+      "y": 4672,
+      "page": "web-app"
+    },
+    "TNotes.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Notifications",
+      "w": 1366,
+      "x": 0,
+      "y": 4672,
+      "page": "web-app"
+    },
+    "TProfile.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Profile and settings",
+      "w": 1366,
+      "x": 1446,
+      "y": 4672,
+      "page": "web-app"
+    },
+    "TPupil.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Pupil profile",
+      "w": 1366,
+      "x": 1446,
+      "y": 3704,
+      "page": "web-app"
+    },
+    "TPupils.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Pupils",
+      "w": 1366,
+      "x": 0,
+      "y": 3704,
+      "page": "web-app"
+    },
+    "TReports.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Report cards",
+      "w": 1366,
+      "x": 4338,
+      "y": 3704,
+      "page": "web-app"
+    },
+    "TStats.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Class stats",
+      "w": 1366,
+      "x": 4338,
+      "y": 2736,
+      "page": "web-app"
+    },
+    "TTimetable.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Teacher: Timetable",
+      "w": 1366,
+      "x": 2892,
+      "y": 2736,
+      "page": "web-app"
+    },
+    "TeacherHome.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "7 Teacher home",
+      "w": 1366,
+      "x": 0,
+      "y": 1768,
+      "page": "web-app"
+    },
+    "Team.dc.html": {
+      "expand": "fill",
+      "h": 2723,
+      "is_interactive": true,
+      "title": "Team",
+      "w": 1440,
+      "x": 3040,
+      "y": 9100
+    },
+    "TeamA.dc.html": {
+      "expand": "fill",
+      "h": 2765,
+      "is_interactive": true,
+      "title": "Team alt A: Stretch pills",
+      "w": 1440,
+      "x": 6080,
+      "y": 9100
+    },
+    "TeamC.dc.html": {
+      "expand": "fill",
+      "h": 3165,
+      "is_interactive": true,
+      "title": "Team alt C: Bracket cards",
+      "w": 1440,
+      "x": 7600,
+      "y": 9100
+    },
+    "Textures.dc.html": {
+      "h": 768,
+      "is_interactive": true,
+      "title": "Glass textures (click to choose)",
+      "w": 1366,
+      "x": 1446,
+      "y": 5400
+    },
+    "mobile/m-login.dc.html": {
+      "x": 0,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Sign in",
+      "page": "mobile-app"
+    },
+    "mobile/m-forgot.dc.html": {
+      "x": 470,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Forgot password",
+      "page": "mobile-app"
+    },
+    "mobile/m-signup.dc.html": {
+      "x": 940,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Create account",
+      "page": "mobile-app"
+    },
+    "mobile/m-help.dc.html": {
+      "x": 1410,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Help",
+      "page": "mobile-app"
+    },
+    "mobile/m-profile.dc.html": {
+      "x": 1880,
+      "y": 300,
+      "w": 390,
+      "h": 931,
+      "title": "Mobile: Profile and settings",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-home.dc.html": {
+      "x": 0,
+      "y": 1931,
+      "w": 390,
+      "h": 1246,
+      "title": "Mobile: Teacher: Today",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-register.dc.html": {
+      "x": 470,
+      "y": 1931,
+      "w": 390,
+      "h": 2184,
+      "title": "Mobile: Teacher: Take register",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-grades.dc.html": {
+      "x": 940,
+      "y": 1931,
+      "w": 390,
+      "h": 3655,
+      "title": "Mobile: Teacher: Grades",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-exams.dc.html": {
+      "x": 1410,
+      "y": 1931,
+      "w": 390,
+      "h": 942,
+      "title": "Mobile: Teacher: Exams",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-exam.dc.html": {
+      "x": 1880,
+      "y": 1931,
+      "w": 390,
+      "h": 2332,
+      "title": "Mobile: Teacher: Exam paper",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-print.dc.html": {
+      "x": 2350,
+      "y": 1931,
+      "w": 390,
+      "h": 950,
+      "title": "Mobile: Teacher: Print preview",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-timetable.dc.html": {
+      "x": 2820,
+      "y": 1931,
+      "w": 390,
+      "h": 1010,
+      "title": "Mobile: Teacher: Timetable",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-stats.dc.html": {
+      "x": 3290,
+      "y": 1931,
+      "w": 390,
+      "h": 1639,
+      "title": "Mobile: Teacher: Class stats",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-pupils.dc.html": {
+      "x": 3760,
+      "y": 1931,
+      "w": 390,
+      "h": 2044,
+      "title": "Mobile: Teacher: Pupils",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-pupil.dc.html": {
+      "x": 0,
+      "y": 5786,
+      "w": 390,
+      "h": 1177,
+      "title": "Mobile: Teacher: Pupil",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-reports.dc.html": {
+      "x": 470,
+      "y": 5786,
+      "w": 390,
+      "h": 978,
+      "title": "Mobile: Teacher: Report cards",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-notes.dc.html": {
+      "x": 940,
+      "y": 5786,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Teacher: Notifications",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-more.dc.html": {
+      "x": 1410,
+      "y": 5786,
+      "w": 390,
+      "h": 860,
+      "title": "Mobile: Teacher: More",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-home.dc.html": {
+      "x": 0,
+      "y": 7663,
+      "w": 390,
+      "h": 1350,
+      "title": "Mobile: Admin: School today",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-classes.dc.html": {
+      "x": 470,
+      "y": 7663,
+      "w": 390,
+      "h": 1779,
+      "title": "Mobile: Admin: Classes",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-class.dc.html": {
+      "x": 940,
+      "y": 7663,
+      "w": 390,
+      "h": 1112,
+      "title": "Mobile: Admin: Class",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-teachers.dc.html": {
+      "x": 1410,
+      "y": 7663,
+      "w": 390,
+      "h": 1556,
+      "title": "Mobile: Admin: Teachers",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-teacher.dc.html": {
+      "x": 1880,
+      "y": 7663,
+      "w": 390,
+      "h": 1013,
+      "title": "Mobile: Admin: Teacher",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-stats.dc.html": {
+      "x": 2350,
+      "y": 7663,
+      "w": 390,
+      "h": 1275,
+      "title": "Mobile: Admin: Statistics",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-cover.dc.html": {
+      "x": 2820,
+      "y": 7663,
+      "w": 390,
+      "h": 1147,
+      "title": "Mobile: Admin: Cover a class",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-absent.dc.html": {
+      "x": 3290,
+      "y": 7663,
+      "w": 390,
+      "h": 2991,
+      "title": "Mobile: Admin: Absent today",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-export.dc.html": {
+      "x": 3760,
+      "y": 7663,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Admin: Export",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-history.dc.html": {
+      "x": 0,
+      "y": 10854,
+      "w": 390,
+      "h": 860,
+      "title": "Mobile: Admin: History",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-import.dc.html": {
+      "x": 470,
+      "y": 10854,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Admin: Import",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-setup.dc.html": {
+      "x": 940,
+      "y": 10854,
+      "w": 390,
+      "h": 938,
+      "title": "Mobile: Admin: Setup",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-notes.dc.html": {
+      "x": 1410,
+      "y": 10854,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Admin: Notifications",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-more.dc.html": {
+      "x": 1880,
+      "y": 10854,
+      "w": 390,
+      "h": 1025,
+      "title": "Mobile: Admin: More",
+      "page": "mobile-app"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-14T21:45:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/QFfdSoULnsneP9YeEujrQe",
+      "copiedAt": "2026-11-14T21:45:00Z",
+      "namespace": "termy",
+      "title": "Termy",
+      "version": "1794676054-7830"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t1",
+    "t2",
+    "t4",
+    "t5",
+    "t6",
+    "t10",
+    "wa0",
+    "wa1",
+    "wa2",
+    "ma0",
+    "ma1",
+    "ma2"
+  ],
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 2812,
+      "text": "Termy: lock the look, round 1",
+      "w": 240,
+      "x": 0,
+      "y": -790
+    },
+    "t10": {
+      "kind": "title1",
+      "maxW": 4300,
+      "text": "Borrow from shadcn/ui, or keep Termy?",
+      "w": 240,
+      "x": 19,
+      "y": 18751
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 4258,
+      "text": "Phase 1 admin and setup screens",
+      "w": 240,
+      "x": 3583,
+      "y": -869
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 4258,
+      "text": "Glass and icon libraries",
+      "w": 240,
+      "x": 1446,
+      "y": 5160
+    },
+    "t5": {
+      "kind": "title1",
+      "maxW": 7600,
+      "text": "Footer options for review (not on the site yet)",
+      "w": 240,
+      "x": 1520,
+      "y": 6681
+    },
+    "t6": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Website pages: Pricing, About, Team, Contact",
+      "w": 240,
+      "x": 0,
+      "y": 8571
+    },
+    "wa0": {
+      "kind": "title1",
+      "text": "Sign in",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "maxW": 5704,
+      "page": "web-app"
+    },
+    "wa1": {
+      "kind": "title1",
+      "text": "Teacher web app",
+      "x": 0,
+      "y": 1468,
+      "w": 240,
+      "maxW": 5704,
+      "page": "web-app"
+    },
+    "wa2": {
+      "kind": "title1",
+      "text": "Admin web app",
+      "x": 0,
+      "y": 5840,
+      "w": 240,
+      "maxW": 5704,
+      "page": "web-app"
+    },
+    "ma0": {
+      "kind": "title1",
+      "text": "Mobile app: sign in and shared",
+      "x": 0,
+      "y": 0,
+      "w": 240,
+      "maxW": 4150,
+      "page": "mobile-app"
+    },
+    "ma1": {
+      "kind": "title1",
+      "text": "Mobile app: teacher",
+      "x": 0,
+      "y": 1631,
+      "w": 240,
+      "maxW": 4150,
+      "page": "mobile-app"
+    },
+    "ma2": {
+      "kind": "title1",
+      "text": "Mobile app: admin",
+      "x": 0,
+      "y": 7363,
+      "w": 240,
+      "maxW": 4150,
+      "page": "mobile-app"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Login.dc.html",
+    "TeacherHome.dc.html",
+    "Attendance.dc.html",
+    "Landing.dc.html",
+    "Logo.dc.html",
+    "AdminHome.dc.html",
+    "Absent.dc.html",
+    "Classes.dc.html",
+    "ClassList.dc.html",
+    "PupilProfile.dc.html",
+    "History.dc.html",
+    "Setup.dc.html",
+    "Import.dc.html",
+    "States.dc.html",
+    "Help.dc.html",
+    "Textures.dc.html",
+    "Icons.dc.html",
+    "FootA.dc.html",
+    "FootB.dc.html",
+    "FootC.dc.html",
+    "FootCL.dc.html",
+    "Pricing.dc.html",
+    "About.dc.html",
+    "Team.dc.html",
+    "Contact.dc.html",
+    "TeamC.dc.html",
+    "TeamA.dc.html",
+    "SchoolCode.dc.html",
+    "Signup.dc.html",
+    "TPupils.dc.html",
+    "TGrades.dc.html",
+    "TReports.dc.html",
+    "TTimetable.dc.html",
+    "TStats.dc.html",
+    "TExams.dc.html",
+    "TExamEditor.dc.html",
+    "TExamPrint.dc.html",
+    "TProfile.dc.html",
+    "TNotes.dc.html",
+    "AClass.dc.html",
+    "ATeachers.dc.html",
+    "ATeacher.dc.html",
+    "AStats.dc.html",
+    "ATakeover.dc.html",
+    "AProfile.dc.html",
+    "ANotes.dc.html",
+    "Export.dc.html",
+    "Forgot.dc.html",
+    "TPupil.dc.html",
+    "TImport.dc.html",
+    "THelp.dc.html",
+    "Compare.dc.html",
+    "mobile/m-login.dc.html",
+    "mobile/m-forgot.dc.html",
+    "mobile/m-signup.dc.html",
+    "mobile/m-help.dc.html",
+    "mobile/m-profile.dc.html",
+    "mobile/m-t-home.dc.html",
+    "mobile/m-t-register.dc.html",
+    "mobile/m-t-grades.dc.html",
+    "mobile/m-t-exams.dc.html",
+    "mobile/m-t-exam.dc.html",
+    "mobile/m-t-print.dc.html",
+    "mobile/m-t-timetable.dc.html",
+    "mobile/m-t-stats.dc.html",
+    "mobile/m-t-pupils.dc.html",
+    "mobile/m-t-pupil.dc.html",
+    "mobile/m-t-reports.dc.html",
+    "mobile/m-t-notes.dc.html",
+    "mobile/m-t-more.dc.html",
+    "mobile/m-a-home.dc.html",
+    "mobile/m-a-classes.dc.html",
+    "mobile/m-a-class.dc.html",
+    "mobile/m-a-teachers.dc.html",
+    "mobile/m-a-teacher.dc.html",
+    "mobile/m-a-stats.dc.html",
+    "mobile/m-a-cover.dc.html",
+    "mobile/m-a-absent.dc.html",
+    "mobile/m-a-export.dc.html",
+    "mobile/m-a-history.dc.html",
+    "mobile/m-a-import.dc.html",
+    "mobile/m-a-setup.dc.html",
+    "mobile/m-a-notes.dc.html",
+    "mobile/m-a-more.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "design",
+      "name": "Look and website"
+    },
+    {
+      "id": "web-app",
+      "name": "Web app screens"
+    },
+    {
+      "id": "mobile-app",
+      "name": "Mobile app screens"
+    }
+  ],
+  "title": "Termy look and register"
+}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Termy vs shadcn</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=DM+Sans:wght@500;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:#0d1330;background:#f3f6fd}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:1366px;padding:56px 56px 72px}
+.ey{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2746fb}
+h1{margin:10px 0 0;font-family:'DM Sans',system-ui,sans-serif;font-weight:800;font-size:52px;line-height:52px;letter-spacing:-.04em}
+.lead{margin:14px 0 0;font-size:18px;line-height:27px;color:#5b6670;max-width:760px}
+.score{display:flex;gap:2px;margin-top:28px;background:#d9e0f2;border:2px solid #d9e0f2;width:max-content}
+.score div{background:#fcfdff;padding:14px 20px;min-width:170px}
+.score b{display:block;font-family:'DM Sans',system-ui,sans-serif;font-size:34px;line-height:36px;font-weight:800}
+.score small{font-size:12px;font-weight:700;letter-spacing:.06em;color:#5b6670}
+.score .gd{background:#efbc2c}.score .gd small{color:#0d1330}
+.head{display:grid;grid-template-columns:220px 1fr 1fr 168px;gap:2px;margin-top:36px;font-size:12px;font-weight:700;letter-spacing:.08em;color:#5b6670}
+.head div{padding:0 0 10px}
+.grid{display:grid;grid-template-columns:220px 1fr 1fr 168px;gap:2px;background:#d9e0f2;border:2px solid #d9e0f2}
+.nm{background:#fcfdff;padding:22px 20px}
+.nm b{display:block;font-family:'DM Sans',system-ui,sans-serif;font-size:22px;line-height:24px;font-weight:800;letter-spacing:-.02em}
+.nm p{margin:8px 0 0;font-size:13px;line-height:19px;color:#5b6670}
+.cs{background:#ffffff;padding:22px 24px;font-family:'Inter','Geist',system-ui,-apple-system,sans-serif;color:#09090b;transition:box-shadow .5s cubic-bezier(.16,1,.3,1)}
+.ct{background:#fcfdff;padding:22px 24px}
+.cs.win,.ct.win{box-shadow:inset 0 0 0 3px #efbc2c}
+.pk{background:#fcfdff;padding:16px 14px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.pb{height:34px;border:2px solid #d9e0f2;background:#fcfdff;font-size:13px;font-weight:600;color:#0d1330;text-align:left;padding:0 10px;transition:background .3s cubic-bezier(.16,1,.3,1),border-color .3s}
+.pb:hover{background:#efbc2c;border-color:#efbc2c}
+.pb.on{background:#0d1330;border-color:#0d1330;color:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{margin-top:12px;font-size:12px;line-height:17px;color:#71717a}
+.ct .cap{color:#5b6670}
+.lab{font-size:14px;margin-right:10px}
+/* shadcn */
+.sb{height:36px;padding:0 16px;border-radius:8px;border:1px solid transparent;background:#18181b;color:#fafafa;font-size:14px;font-weight:500;font-family:inherit;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:background .15s}
+.sb:hover{background:#27272a}
+.sb:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(161,161,170,.5)}
+.sb.so{background:#fff;color:#09090b;border-color:#e4e4e7}.sb.so:hover{background:#f4f4f5}
+.sb.sg{background:transparent;color:#09090b;box-shadow:none}.sb.sg:hover{background:#f4f4f5}
+.sb.sd{background:#dc2626}.sb.sd:hover{background:#b91c1c}
+.sl{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.si{width:100%;max-width:300px;height:36px;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font-size:14px;font-family:inherit;box-shadow:0 1px 2px rgba(0,0,0,.05);outline:none}
+.si:focus{border-color:#a1a1aa;box-shadow:0 0 0 3px rgba(161,161,170,.35)}
+.si.bad{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.15)}
+.se{font-size:13px;color:#dc2626;margin-top:6px}
+.ss{display:flex;align-items:center;gap:8px;justify-content:space-between;width:200px;height:36px;border:1px solid #e4e4e7;border-radius:8px;padding:0 12px;font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.ss svg:first-child{order:0}
+.sm{margin-top:6px;width:200px;border:1px solid #e4e4e7;border-radius:8px;padding:4px;box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);background:#fff}
+.smi{display:flex;align-items:center;gap:8px;height:32px;padding:0 8px 0 28px;border-radius:6px;font-size:14px;position:relative}
+.smi svg{position:absolute;left:8px}
+.smi.on{background:#f4f4f5}
+.st{display:inline-flex;background:#f4f4f5;border-radius:10px;padding:3px}
+.stt{height:30px;padding:0 14px;border:0;border-radius:7px;background:transparent;font-size:14px;font-weight:500;color:#71717a;font-family:inherit;transition:all .2s}
+.stt.on{background:#fff;color:#09090b;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.ssw{width:36px;height:20px;border-radius:999px;border:0;background:#e4e4e7;position:relative;padding:0;transition:background .2s}
+.ssw i{position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+.ssw.on{background:#18181b}.ssw.on i{transform:translateX(16px)}
+.sck{width:16px;height:16px;border-radius:4px;border:1px solid #d4d4d8;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.sck svg{width:11px;height:11px}
+.sck.on{background:#18181b;border-color:#18181b}
+.sbd{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;border:1px solid transparent}
+.sbp{background:#dcfce7;color:#166534}.sba{background:#fee2e2;color:#991b1b}.sbl{background:#fef9c3;color:#854d0e}.sbo{background:#fff;color:#09090b;border-color:#e4e4e7}
+.stb{border:1px solid #e4e4e7;border-radius:8px;overflow:hidden;font-size:14px}
+.sth,.str{display:grid;grid-template-columns:1.6fr .6fr .6fr .9fr;align-items:center;padding:0 12px;height:40px}
+.sth{color:#71717a;font-weight:500;border-bottom:1px solid #e4e4e7}
+.str{border-bottom:1px solid #f4f4f5}.str:last-child{border-bottom:0}.str:hover{background:#fafafa}
+.str b{font-weight:500}
+.sdw{background:rgba(0,0,0,.5);padding:22px;border-radius:8px}
+.sdl{background:#fff;border-radius:10px;padding:20px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
+.sdt{font-size:17px;font-weight:600}
+.sdd{font-size:14px;line-height:20px;color:#71717a;margin:6px 0 16px}
+.sto{display:flex;align-items:center;gap:12px;border:1px solid #e4e4e7;border-radius:10px;padding:14px 16px;box-shadow:0 4px 12px rgba(0,0,0,.08);max-width:440px}
+.sti{width:20px;height:20px;border-radius:50%;background:#18181b;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sti svg{width:12px;height:12px}
+.stt2{font-size:14px;font-weight:600}.std{font-size:13px;color:#71717a}
+.scal{margin-top:6px;width:262px;border:1px solid #e4e4e7;border-radius:10px;padding:12px;box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
+.sch{text-align:center;font-size:14px;font-weight:500;margin-bottom:8px}
+.sgd,.tgd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dw{font-size:11px;color:#71717a;height:22px;line-height:22px}
+.sday{height:32px;line-height:32px;font-size:13px;border-radius:6px}
+.smu{color:#a1a1aa}.ssel{background:#18181b;color:#fff}
+/* termy */
+.tb{height:40px;padding:0 18px;border:2px solid #0d1330;background:#0d1330;color:#fff;font-size:14px;font-weight:700;font-family:inherit;transition:background .3s cubic-bezier(.16,1,.3,1),color .3s,border-color .3s}
+.tb:hover{background:#efbc2c;border-color:#efbc2c;color:#0d1330}
+.tb:focus-visible{outline:3px solid #0d1330;outline-offset:2px}
+.tb.to{background:#fcfdff;color:#0d1330;border-color:#d9e0f2}.tb.to:hover{background:#efbc2c;border-color:#efbc2c}
+.tb.tg{background:transparent;border-color:transparent;color:#2746fb}.tb.tg:hover{background:#efbc2c;color:#0d1330}
+.tb.td{background:#b3261e;border-color:#b3261e}
+.tl2{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#5b6670;margin-bottom:6px}
+.ti{width:100%;max-width:300px;height:44px;border:2px solid #d9e0f2;background:#fff;padding:0 12px;font-size:15px;font-family:inherit;outline:none}
+.ti:focus{border-color:#2746fb}
+.ti.bad{border-color:#b3261e;background:#fff6f5}
+.te{font-size:13px;color:#b3261e;margin-top:6px;font-weight:600}
+.ts{display:flex;align-items:center;gap:8px;justify-content:space-between;width:200px;height:44px;border:2px solid #d9e0f2;background:#fff;padding:0 12px;font-size:15px;font-weight:600}
+.tm{margin-top:4px;width:200px;border:2px solid #0d1330;background:#fff}
+.tmi{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 12px;font-size:15px;border-bottom:2px solid #d9e0f2}
+.tmi:last-child{border-bottom:0}
+.tmi.on{background:#efbc2c;font-weight:700}
+.tt{display:inline-flex;border-bottom:2px solid #d9e0f2}
+.ttt{height:40px;padding:0 18px;border:0;background:transparent;font-size:15px;font-weight:700;color:#5b6670;font-family:inherit;box-shadow:inset 0 -3px 0 transparent;transition:all .3s cubic-bezier(.16,1,.3,1);margin-bottom:-2px}
+.ttt.on{color:#0d1330;box-shadow:inset 0 -4px 0 #2746fb}
+.tsw{width:48px;height:26px;border:2px solid #0d1330;background:#fcfdff;position:relative;padding:0;transition:background .3s}
+.tsw i{position:absolute;left:2px;top:2px;width:18px;height:18px;background:#0d1330;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s}
+.tsw.on{background:#2746fb;border-color:#2746fb}.tsw.on i{transform:translateX(22px);background:#fff}
+.tck{width:22px;height:22px;border:2px solid #0d1330;display:inline-flex;align-items:center;justify-content:center;color:#0d1330;background:#fff}
+.tck.on{background:#efbc2c;border-color:#efbc2c}
+.tbd{display:inline-flex;align-items:center;height:24px;padding:0 9px;font-size:11px;font-weight:700;letter-spacing:.06em}
+.tbp{background:#0a7a4b;color:#fff}.tba{background:#b3261e;color:#fff}.tbl{background:#efbc2c;color:#0d1330}.tbo{background:#fff;color:#0d1330;box-shadow:inset 0 0 0 2px #d9e0f2}
+.ttb{border:2px solid #d9e0f2;font-size:15px;background:#d9e0f2;display:grid;gap:2px}
+.tth,.ttr{display:grid;grid-template-columns:1.6fr .6fr .6fr .9fr;align-items:center;padding:0 12px;height:42px;background:#fff}
+.tth{font-size:11px;font-weight:700;letter-spacing:.08em;color:#5b6670;background:#f3f6fd}
+.ttr:hover{background:#fff8e1}
+.ttr.gap span:nth-child(3){background:#fde9a6;align-self:stretch;display:flex;align-items:center;padding-left:6px}
+.tdw{background:rgba(13,19,48,.72);padding:22px}
+.tdl{background:#fcfdff;padding:22px;border-top:6px solid #efbc2c}
+.tdt{font-family:'DM Sans',system-ui,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tdd{font-size:15px;line-height:22px;color:#5b6670;margin:8px 0 18px}
+.tto{display:flex;align-items:center;gap:12px;background:#0d1330;color:#fff;padding:14px 16px;max-width:440px;border-left:6px solid #0a7a4b}
+.tti{width:24px;height:24px;background:#0a7a4b;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ttt2{font-size:15px;font-weight:700}.ttd{font-size:13px;color:#b9c2e0}
+.tcal{margin-top:4px;width:262px;border:2px solid #0d1330;padding:12px;background:#fff}
+.tch{font-size:12px;font-weight:700;letter-spacing:.08em;margin-bottom:8px;text-align:center}
+.tday{height:32px;line-height:32px;font-size:13px;font-weight:600}
+.tmu{color:#aab3c8;font-weight:400}.tsel{background:#2746fb;color:#fff}
+.foot{margin-top:28px;display:flex;gap:16px;align-items:center}
+.verdict{background:#0d1330;color:#fff;padding:18px 22px;font-size:16px;line-height:24px;max-width:860px}
+.verdict b{color:#efbc2c}
+.ab{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ab{animation:none}*{transition:none!important}}
+</style>
+</helmet>
+<div class="wrap"><div class="ab"><div class="ey">SHADCN/UI VS TERMY</div><h1>Borrow, or keep ours?</h1><p class="lead">Ten parts every Termy screen uses. Left is how shadcn/ui draws them. Right is Termy today. Pick a side on each row, and I will rebuild the app with your picks.</p></div><div class="score"><div><small>KEEP TERMY</small><b>{{nT}}</b></div><div><small>BORROW SHADCN</small><b>{{nS}}</b></div><div><small>MIX THE TWO</small><b>{{nM}}</b></div><div class="gd"><small>STILL TO PICK</small><b>{{nLeft}}</b></div></div><div class="head"><div>PART</div><div>SHADCN/UI</div><div>TERMY TODAY</div><div>YOUR PICK</div></div><div class="grid"><div class="nm"><b>Buttons</b><p>The main action on every screen: Save register, Upload grades.</p></div><div class="cs {{w_button_s}}"><div class="row"><button class="sb">Save register</button><button class="sb so">Cancel</button><button class="sb sg">Skip</button><button class="sb sd">Delete</button></div><div class="cap">8px corners, near-black, quiet hover. Focus shows a soft grey ring.</div></div><div class="ct {{w_button_t}}"><div class="row"><button class="tb">Save register</button><button class="tb to">Cancel</button><button class="tb tg">Skip</button><button class="tb td">Delete</button></div><div class="cap">Square, navy, turns gold on hover. Focus shows a thick navy ring.</div></div><div class="pk"><button class="pb {{p_button_t}}" onClick="{{c_button_t}}">Keep Termy</button><button class="pb {{p_button_s}}" onClick="{{c_button_s}}">Borrow shadcn</button><button class="pb {{p_button_m}}" onClick="{{c_button_m}}">Mix the two</button></div><div class="nm"><b>Text fields</b><p>Pupil names, emails, scores.</p></div><div class="cs {{w_input_s}}"><label class="sl">Email</label><input class="si" placeholder="name@school.ng"><label class="sl" style="margin-top:12px">Score</label><input class="si bad" value="72"><div class="se">Score must be 60 or less.</div></div><div class="ct {{w_input_t}}"><label class="tl2">EMAIL</label><input class="ti" placeholder="name@school.ng"><label class="tl2" style="margin-top:12px">SCORE</label><input class="ti bad" value="72"><div class="te">Score must be 60 or less.</div></div><div class="pk"><button class="pb {{p_input_t}}" onClick="{{c_input_t}}">Keep Termy</button><button class="pb {{p_input_s}}" onClick="{{c_input_s}}">Borrow shadcn</button><button class="pb {{p_input_m}}" onClick="{{c_input_m}}">Mix the two</button></div><div class="nm"><b>Dropdowns</b><p>Pick a class, a term, a subject.</p></div><div class="cs {{w_select_s}}"><div class="ss">JSS 1A <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><div class="sm"><div class="smi on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> JSS 1A</div><div class="smi">JSS 1B</div><div class="smi">JSS 1C</div><div class="smi">JSS 2A</div></div></div><div class="ct {{w_select_t}}"><div class="ts">JSS 1A <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div><div class="tm"><div class="tmi on">JSS 1A <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="tmi">JSS 1B</div><div class="tmi">JSS 1C</div><div class="tmi">JSS 2A</div></div></div><div class="pk"><button class="pb {{p_select_t}}" onClick="{{c_select_t}}">Keep Termy</button><button class="pb {{p_select_s}}" onClick="{{c_select_s}}">Borrow shadcn</button><button class="pb {{p_select_m}}" onClick="{{c_select_m}}">Mix the two</button></div><div class="nm"><b>Tabs</b><p>Switch between Term 1, Term 2, Term 3. Click them.</p></div><div class="cs {{w_tabs_s}}"><div class="st"><button class="stt {{sT1}}" onClick="{{sTab1}}">Term 1</button><button class="stt {{sT2}}" onClick="{{sTab2}}">Term 2</button><button class="stt {{sT3}}" onClick="{{sTab3}}">Term 3</button></div><div class="cap">Showing <span>{{sTabName}}</span>. Grey pill track, white raised tab.</div></div><div class="ct {{w_tabs_t}}"><div class="tt"><button class="ttt {{tT1}}" onClick="{{tTab1}}">Term 1</button><button class="ttt {{tT2}}" onClick="{{tTab2}}">Term 2</button><button class="ttt {{tT3}}" onClick="{{tTab3}}">Term 3</button></div><div class="cap">Showing <span>{{tTabName}}</span>. Hairline row, blue bar under the active tab.</div></div><div class="pk"><button class="pb {{p_tabs_t}}" onClick="{{c_tabs_t}}">Keep Termy</button><button class="pb {{p_tabs_s}}" onClick="{{c_tabs_s}}">Borrow shadcn</button><button class="pb {{p_tabs_m}}" onClick="{{c_tabs_m}}">Mix the two</button></div><div class="nm"><b>Switches and checkboxes</b><p>Offer exam online, send SMS to parents. Click them.</p></div><div class="cs {{w_switch_s}}"><div class="row"><button class="ssw {{sSwOn}}" onClick="{{sSw}}" aria-label="Offer online"><i></i></button><span class="lab">Offer online</span></div><div class="row" style="margin-top:12px"><span class="sck on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lab">Text parents</span><span class="sck"></span><span class="lab">Email parents</span></div></div><div class="ct {{w_switch_t}}"><div class="row"><button class="tsw {{tSwOn}}" onClick="{{tSw}}" aria-label="Offer online"><i></i></button><span class="lab">Offer online</span></div><div class="row" style="margin-top:12px"><span class="tck on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="lab">Text parents</span><span class="tck"></span><span class="lab">Email parents</span></div></div><div class="pk"><button class="pb {{p_switch_t}}" onClick="{{c_switch_t}}">Keep Termy</button><button class="pb {{p_switch_s}}" onClick="{{c_switch_s}}">Borrow shadcn</button><button class="pb {{p_switch_m}}" onClick="{{c_switch_m}}">Mix the two</button></div><div class="nm"><b>Status badges</b><p>Present, Absent, Late, Draft.</p></div><div class="cs {{w_badge_s}}"><div class="row"><span class="sbd sbp">Present</span><span class="sbd sba">Absent</span><span class="sbd sbl">Late</span><span class="sbd sbo">Draft</span></div><div class="cap">Small rounded chips, soft tints.</div></div><div class="ct {{w_badge_t}}"><div class="row"><span class="tbd tbp">PRESENT</span><span class="tbd tba">ABSENT</span><span class="tbd tbl">LATE</span><span class="tbd tbo">DRAFT</span></div><div class="cap">Square tags, capitals, stronger colour.</div></div><div class="pk"><button class="pb {{p_badge_t}}" onClick="{{c_badge_t}}">Keep Termy</button><button class="pb {{p_badge_s}}" onClick="{{c_badge_s}}">Borrow shadcn</button><button class="pb {{p_badge_m}}" onClick="{{c_badge_m}}">Mix the two</button></div><div class="nm"><b>Tables</b><p>The class list and grade sheet.</p></div><div class="cs {{w_table_s}}"><div class="stb"><div class="sth"><span>Pupil</span><span>CA1</span><span>Exam</span><span>Grade</span></div><div class="str"><span>Adaeze Okafor</span><span>18</span><span>52</span><span><b class="sbd sbp">A</b></span></div><div class="str"><span>Bolaji Adeyemi</span><span>14</span><span>41</span><span><b class="sbd sbo">B</b></span></div><div class="str"><span>Chiamaka Eze</span><span>11</span><span>—</span><span><b class="sbd sba">Missing</b></span></div></div></div><div class="ct {{w_table_t}}"><div class="ttb"><div class="tth"><span>PUPIL</span><span>CA1</span><span>EXAM</span><span>GRADE</span></div><div class="ttr"><span>Adaeze Okafor</span><span>18</span><span>52</span><span><b class="tbd tbp">A</b></span></div><div class="ttr"><span>Bolaji Adeyemi</span><span>14</span><span>41</span><span><b class="tbd tbo">B</b></span></div><div class="ttr gap"><span>Chiamaka Eze</span><span>11</span><span>—</span><span><b class="tbd tba">MISSING</b></span></div></div></div><div class="pk"><button class="pb {{p_table_t}}" onClick="{{c_table_t}}">Keep Termy</button><button class="pb {{p_table_s}}" onClick="{{c_table_s}}">Borrow shadcn</button><button class="pb {{p_table_m}}" onClick="{{c_table_m}}">Mix the two</button></div><div class="nm"><b>Pop-up dialogs</b><p>Confirm before something big, like covering a class.</p></div><div class="cs {{w_dialog_s}}"><div class="sdw"><div class="sdl"><div class="sdt">Cover JSS 1C today?</div><div class="sdd">Miss Okeke is away. You will take the register and see grades until you end cover.</div><div class="row" style="justify-content:flex-end"><button class="sb so">Cancel</button><button class="sb">Start cover</button></div></div></div></div><div class="ct {{w_dialog_t}}"><div class="tdw"><div class="tdl"><div class="tdt">Cover JSS 1C today?</div><div class="tdd">Miss Okeke is away. You will take the register and see grades until you end cover.</div><div class="row" style="justify-content:flex-end"><button class="tb to">Cancel</button><button class="tb">Start cover</button></div></div></div></div><div class="pk"><button class="pb {{p_dialog_t}}" onClick="{{c_dialog_t}}">Keep Termy</button><button class="pb {{p_dialog_s}}" onClick="{{c_dialog_s}}">Borrow shadcn</button><button class="pb {{p_dialog_m}}" onClick="{{c_dialog_m}}">Mix the two</button></div><div class="nm"><b>Toasts</b><p>The little message after you save.</p></div><div class="cs {{w_toast_s}}"><div class="sto"><span class="sti"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><div class="stt2">Register saved</div><div class="std">26 pupils marked for Tuesday 17/11.</div></div><button class="sb sg" style="margin-left:auto;height:28px;padding:0 10px">Undo</button></div></div><div class="ct {{w_toast_t}}"><div class="tto"><span class="tti"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><div class="ttt2">Register saved</div><div class="ttd">26 pupils marked for Tuesday 17/11.</div></div><button class="tb tg" style="margin-left:auto;height:30px;padding:0 10px;color:#efbc2c">Undo</button></div></div><div class="pk"><button class="pb {{p_toast_t}}" onClick="{{c_toast_t}}">Keep Termy</button><button class="pb {{p_toast_s}}" onClick="{{c_toast_s}}">Borrow shadcn</button><button class="pb {{p_toast_m}}" onClick="{{c_toast_m}}">Mix the two</button></div><div class="nm"><b>Date picker</b><p>Pick a day for attendance history.</p></div><div class="cs {{w_date_s}}"><div class="ss" style="width:220px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Tue 17/11/2026</div><div class="scal"><div class="sch">November 2026</div><div class="sgd"><span class="dw">Su</span><span class="dw">Mo</span><span class="dw">Tu</span><span class="dw">We</span><span class="dw">Th</span><span class="dw">Fr</span><span class="dw">Sa</span><span class="sday smu">26</span><span class="sday smu">27</span><span class="sday smu">28</span><span class="sday smu">29</span><span class="sday smu">30</span><span class="sday smu">31</span><span class="sday">1</span><span class="sday">2</span><span class="sday">3</span><span class="sday">4</span><span class="sday">5</span><span class="sday">6</span><span class="sday">7</span><span class="sday">8</span><span class="sday">9</span><span class="sday">10</span><span class="sday">11</span><span class="sday">12</span><span class="sday">13</span><span class="sday">14</span><span class="sday">15</span><span class="sday">16</span><span class="sday ssel">17</span><span class="sday">18</span><span class="sday">19</span><span class="sday">20</span><span class="sday">21</span><span class="sday">22</span><span class="sday">23</span><span class="sday">24</span><span class="sday">25</span><span class="sday">26</span><span class="sday">27</span><span class="sday">28</span><span class="sday">29</span><span class="sday">30</span><span class="sday smu">1</span><span class="sday smu">2</span><span class="sday smu">3</span><span class="sday smu">4</span><span class="sday smu">5</span><span class="sday smu">6</span></div></div></div><div class="ct {{w_date_t}}"><div class="ts" style="width:220px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> TUE 17/11/2026</div><div class="tcal"><div class="tch">NOVEMBER 2026</div><div class="tgd"><span class="dw">Su</span><span class="dw">Mo</span><span class="dw">Tu</span><span class="dw">We</span><span class="dw">Th</span><span class="dw">Fr</span><span class="dw">Sa</span><span class="tday tmu">26</span><span class="tday tmu">27</span><span class="tday tmu">28</span><span class="tday tmu">29</span><span class="tday tmu">30</span><span class="tday tmu">31</span><span class="tday">1</span><span class="tday">2</span><span class="tday">3</span><span class="tday">4</span><span class="tday">5</span><span class="tday">6</span><span class="tday">7</span><span class="tday">8</span><span class="tday">9</span><span class="tday">10</span><span class="tday">11</span><span class="tday">12</span><span class="tday">13</span><span class="tday">14</span><span class="tday">15</span><span class="tday">16</span><span class="tday tsel">17</span><span class="tday">18</span><span class="tday">19</span><span class="tday">20</span><span class="tday">21</span><span class="tday">22</span><span class="tday">23</span><span class="tday">24</span><span class="tday">25</span><span class="tday">26</span><span class="tday">27</span><span class="tday">28</span><span class="tday">29</span><span class="tday">30</span><span class="tday tmu">1</span><span class="tday tmu">2</span><span class="tday tmu">3</span><span class="tday tmu">4</span><span class="tday tmu">5</span><span class="tday tmu">6</span></div></div></div><div class="pk"><button class="pb {{p_date_t}}" onClick="{{c_date_t}}">Keep Termy</button><button class="pb {{p_date_s}}" onClick="{{c_date_s}}">Borrow shadcn</button><button class="pb {{p_date_m}}" onClick="{{c_date_m}}">Mix the two</button></div></div><div class="foot"><div class="verdict">{{verdict}}</div></div><div class="cap" style="margin-top:14px">shadcn/ui samples are redrawn by hand from ui.shadcn.com in plain HTML, not its React code. Termy samples match the app boards.</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":2684}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={pick:{},sTab:1,tTab:1,sSw:true,tSw:true};}
+renderVals(){const K=["button", "input", "select", "tabs", "switch", "badge", "table", "dialog", "toast", "date"];const P=this.state.pick;const v={};
+const set=(k,c)=>()=>this.setState({pick:Object.assign({},P,{[k]:P[k]===c?undefined:c})});
+let nT=0,nS=0,nM=0;
+K.forEach(k=>{const c=P[k];if(c==='t')nT++;if(c==='s')nS++;if(c==='m')nM++;
+ ['t','s','m'].forEach(x=>{v['p_'+k+'_'+x]=c===x?'on':'';v['c_'+k+'_'+x]=set(k,x);});
+ v['w_'+k+'_s']=(c==='s'||c==='m')?'win':'';v['w_'+k+'_t']=(c==='t'||c==='m')?'win':'';});
+const left=K.length-nT-nS-nM;
+v.nT=String(nT);v.nS=String(nS);v.nM=String(nM);v.nLeft=String(left);
+v.verdict=left===K.length?'Pick a side on each row. The gold outline shows what you chose.':(left>0?(left+' rows left. So far: keep Termy on '+nT+', borrow shadcn on '+nS+', mix on '+nM+'.'):('All 10 picked. Keep Termy on '+nT+', borrow shadcn on '+nS+', mix on '+nM+'. Tell me "rebuild with my picks" and I will apply them to every app screen.'));
+const T=['Term 1','Term 2','Term 3'];
+[1,2,3].forEach(i=>{v['sT'+i]=this.state.sTab===i?'on':'';v['tT'+i]=this.state.tTab===i?'on':'';v['sTab'+i]=()=>this.setState({sTab:i});v['tTab'+i]=()=>this.setState({tTab:i});});
+v.sTabName=T[this.state.sTab-1];v.tTabName=T[this.state.tTab-1];
+v.sSwOn=this.state.sSw?'on':'';v.tSwOn=this.state.tSw?'on':'';
+v.sSw=()=>this.setState({sSw:!this.state.sSw});v.tSw=()=>this.setState({tSw:!this.state.tSw});
+return v;}
+}
+</script>
+</body>
+</html>

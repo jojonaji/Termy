@@ -1,0 +1,86 @@
+# TERMY OVERNIGHT JOB (Jojo asleep; reviews in the morning)
+Canvas: https://claude.ai/artifact/XCk9m1jJvaRqg9Qwgu2rgW (local copy artifact-files/f495ef1c-.../project/)
+Mobile marketing site: https://claude.ai/artifact/BBnvN5Zqgg53CGAgxLBArR (scratchpad/mobile/, build2.py + extra.py -> index.html)
+Skill to follow: anthropic-skills:jojo-design-process. Rules: no paid generation, boarding system deferred, NORI STUDIO link goes nowhere, reply nothing in threads unless comments arrive.
+Always re-read canvas.json before publishing (Jojo rearranges boards). Generator for app screens: scratchpad/app/app.py -> scratchpad/app/out/*.dc.html
+
+RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do the work directly on the session model.
+
+## Brief
+1. Design ALL remaining screens (desktop 1366x768): Teacher (attendance, grades upload, timetable, class stats, exam question builder with save/online edit/print) and Admin (school overview stats, manage teachers, per-class access+performance, take over a class). Every button/link leads to a page (skip external links).
+2. Mobile marketing site: hero logo+line further LEFT, belt animation smaller, space cards out (clumped on entry).
+3. Mobile APP screens + clickable prototype (admin + teacher).
+4. Finally spawn best model (Agent model "fable", else opus) to do a full redesign polish pass over the whole system.
+
+## Checklist
+- [ ] 0 progress file + reminder (reminder set via send_later 180min, id trig_01QNAJiKEov7jnQK42sb5tT1)
+- [ ] 1 mobile marketing hero fix, republish Version 4
+- [x] 2 desktop app generator + screens published to canvas (new row on canvas.json)
+- [x] 3 link audit: no href="#" in any board
+- [x] 4 mobile app prototype (new standalone artifact), published
+- [x] 5 fable/opus redesign pass agent launched + result checked (canvas Version 92, mobile app Version 2)
+- [x] 6 final summary to Jojo (sent; open issues listed there)
+
+## Notes / state log
+- [x] 1 mobile marketing hero fix published as Version 4 (hero logo+beam left at 30%, belt 250px, cards 188x54 gap 34)
+- app generator: scratchpad/app/{base.py,teacher.py,admin.py,build.py}; preview harness: NODE_PATH=$(npm root -g) node app/dcprev.js app/out app/shots Name1 Name2
+- teacher screens DONE locally (12): TeacherHome Attendance TPupils TGrades TReports TTimetable TStats TExams TExamEditor TExamPrint TProfile TNotes (not yet published)
+- NEXT: admin.py (AdminHome Classes AClass ATeachers ATeacher AStats ATakeover AProfile ANotes), patch old admin boards' sidebar nav + href="#", publish, canvas.json rows
+- admin+teacher screens generated & copied into project/ (not yet published). Forgot/Export pages added. old boards nav+links patched.
+- PUBLISHED canvas Version 91: 10 teacher + 9 admin new boards (rows at y=14100 and y=16000), old admin boards nav patched, dead links fixed (Forgot, Export pages). External-only href="#" left: NORI STUDIO/LinkedIn/Facebook/X in footers.
+- NEXT: mobile APP prototype (standalone artifact, scratchpad/mobileapp/index.html), then Fable redesign agent (model "fable"), then final summary.
+- PUBLISHED mobile app prototype v1: https://claude.ai/artifact/EuZkFqswxSuLPaGgSbBEQF (scratchpad/mobileapp/index.html, test: NODE_PATH=$(npm root -g) node mobileapp/test.js). 32 routes, hash routing, all links resolve.
+- NEXT: step 5 = spawn Fable agent for full redesign pass (brief in this file below once launched), then step 6 summary.
+- [~] 5 FABLE redesign agent LAUNCHED in background (agent id a8be9c6047c7d07c1, model fable) at ~11:00Z. If this session restarts and no result: check mcp list_sessions / TERMY_PROGRESS.md for its notes; if it never finished, relaunch with same brief (polish app screens + old admin boards + mobile app, publish both artifacts, link audit).
+- 6 final summary to Jojo still to write after agent finishes.
+
+## Step 5: redesign polish pass (in progress)
+- backups: app_backup_prepolish/, mobileapp/index.prepolish.html
+- harness now serves real fonts (scratchpad/fonts/) and the logo, so shots are faithful
+- base.py REWRITTEN (new shell: grouped nav with glossy squircle icons, kpi(), linechart(), barchart(), hbars(), empty(), crumb(), write()); date is now TUESDAY 17/11/2026 (14/11 was a Saturday); SIZES sums to 640 with JSS 1A = 26
+- teacher.py REWRITTEN (12 screens). Teacher links now go to TPupil / THelp / TImport (to be generated in admin.py with teacher shell)
+- NEXT: admin.py rewrite + old boards (Absent ClassList History Import PupilProfile Setup States Help) + TPupil THelp TImport, screenshots, mobile, link audit, publish
+- desktop: admin.py REWRITTEN incl. old boards (Absent ClassList History Import PupilProfile Setup States Help) + new TPupil THelp TImport; 34 boards build clean in harness, all screenshotted. Dynamic lists use div tables (.tb/.tr) not <table> (sc-for inside tbody gets foster-parented). NEXT: publish canvas, then mobile app polish.
+- PUBLISHED canvas Version 92 (34 app boards regenerated, 3 new boards TPupil/TImport/THelp at y=17696 + note t9). Runtime facts learned from dc-runtime.js: template parsed via <template>.innerHTML after table tags are rewritten to sc-raw-*; sc-for/sc-if are Fragments; text holes render as span.sc-interp; style strings are parsed. NEXT: mobile app polish (mobileapp/index.html), test.js, publish, final report.
+- mobile app REWRITTEN (mobileapp/index.html; backup index.prepolish.html); test.js extended (fonts, W=360 run, dead-link + clipping check, SHOTS env). Functional checks pass; fixing 2px overflow on a few routes, then publish mobile + final report.
+- PUBLISHED mobile app Version 2 (https://claude.ai/artifact/EuZkFqswxSuLPaGgSbBEQF). test.js at 390 and 360: 32 routes, no overflow, no JS errors, no dead links; register/grades/exam/login interactions pass.
+- [x] 5 redesign polish pass DONE: canvas Version 92 + mobile app Version 2. Remaining: step 6 final summary to Jojo (by the coordinator).
+- Known leftovers: desktop boards not seen in the real Design canvas renderer (only the local harness, which now mimics sc-interp spans); admin "cover" actions open teacher-shell boards (Attendance/TGrades as Mrs Okonkwo); Classes/ATeachers rows all open the JSS 1C / Miss Okeke detail boards; Landing still shows 14/11/2026 as a date-format example (app uses Tue 17/11/2026); mobile /t/pupil is one profile (Chiamaka Eze) for every pupil link.
+
+## Step 7: shadcn rebuild (Jojo 15/11: "rebuild the whole site with shadcn")
+- Scope: EVERYTHING (marketing pages + 34 app boards + mobile app + mobile marketing site). Style: shadcn shape (8-12px radius, 1px soft borders, shadow-sm, ring focus, pill tab tracks, rounded chips) but TERMY colours (navy/blue/gold), logo and fonts. No Fable.
+- Backups: project_backup_preshadcn/, app_backup_preshadcn/, mobileapp/index.preshadcn.html, mobile/index.preshadcn.html
+- PUBLISHED canvas Version 102: 34 app boards (app/shad.py layer appended via base.py) + Landing Pricing About Team TeamA TeamC Contact Login SchoolCode Signup (compare/shad_site.py). Not done: footers FootA/B/C/CL, Main/Logo/Icons/Textures (library boards). NEXT: mobileapp/index.html, mobile/ marketing site, then summary.
+- PUBLISHED mobile app Version 3 (shad layer in mobileapp/index.html) and mobile site Version 5 (mobile/shad_m.py exec'd in build2.py). Step 7 DONE except footers + library boards.
+- Canvas V103-107: About gaps 24px; icons no boxes + blue nav icons; blue term chip; PURE shadcn (zinc) for tables, toasts, dialogs + NEW class dropdown & date picker on History (admin.py; backup admin.pre_dd.py). Mobile app not yet given pure-shadcn toasts/sheets/tables.
+- Canvas V108: dropdown() helper + DD_JS in base.py; TGrades class+subject dropdowns (8 subjects, 3 classes w/ rotated names), TReports class+term dropdowns (others disabled). Mobile app V4: pure shadcn toasts/sheets/rows (backup index.pre_pure.html).
+- V111: Forgot rebuilt as shadcn card (.scard in shad.py, admin.py forgot()). Jojo edits boards in canvas (V109/110 came from the page, e.g. Forgot radius). BEFORE next bulk app publish: read all live boards and diff against app/out; merge Jojo's edits, don't overwrite.
+- V113 timetable hairlines; V114 profile pure shadcn; V115 ALL 34 app screens pure shadcn (app/pure.py: PURE css + sentence_labels() post-process in base.write; backups base.pre_pure.py shad.pre_pure.py). Blue/navy accent cards kept. Website pages + mobile NOT in this pass (Jojo chose app only).
+- V119 softer light-blue chart glow. Mobile site V6: floating glass menu (mobile/menu_m.py exec'd in build2.py; backups build2.premenu.py index.premenu.html). Jojo installing Claude Code desktop on Windows; can't see Code tab.
+- School logo strip (shared/logos.py, 8 made-up schools, marquee loop w/ edge fade): mobile site V7 centred hero, V8 strip; Landing canvas V120 strip inserted before ICON ARC.
+- Mobile site V9: 'Why schools move off the book' rebuilt as bento (mobile/bento_m.py exec'd after menu_m.py; backup index.prebento.html). Desktop Landing comparison table NOT changed yet.
+- Mobile site V10: bento redone in dark piplanning style (mobile/bento_m.py; previous colourful version in bento_m.v1.py / index.bento1.html).
+- Mobile site V11: pricing plans bento (Starter wide, School+Network side by side, Network navy w/ white btn, Boarding wide) via CSS in bento_m.py.
+- Mobile site V12: Jojo's 3D icons (images/27-31.png → icons3d/*.png + uris.py, white bg keyed out) replace icon row; 'Help' relabelled 'Class lists' (folder). Handshake icon was sent inline only — no file on disk; asked Jojo to resend.
+- Canvas V121: Landing icon colours reverted to original softer set (punchy V95 colours undone). Logo strip kept. Waiting for Jojo's web-version icons.
+- Mobile app V5: tab bar icons all blue; active keeps blue pill w/ white icon (backup index.pretabs.html). App rules doc: https://claude.ai/artifact/VU2TfBabPanwEY99dj7Bsg (Jojo reviewing, do nothing to it). Canvas V122 beam flare removed.
+- Mobile app V6: soft bar charts (datachartpro style: paired #3d5afe/#8aa0ff, dashed grid, stagger grow, hover dim + dark tooltip; backup index.prebars.html) + floating pill nav (inactive icons blue, active grey pill w/ label; backup index.prepill.html). Desktop app bar charts NOT yet restyled.
+- Nav bar options page https://claude.ai/artifact/RwaKp5byh5oW2nnwyyLAV6 (compare/navpick*.): A soft pill (current), B Apple Liquid Glass, C Material 3. Waiting for Jojo's pick to apply to mobile app.
+
+- 16/11 Mobile app V8: nav = A pill (floats over content) + Liquid Glass lens on the open tab only, no shrink; A/B/C switcher removed (B/C CSS kept under data-nav for reference); bell icon border removed. Backups index.prenavpick / index.prelens.
+
+- 16/11 Mobile app V9: SOFT layer (end of <style>, all #shell-scoped) from Fluentify/learning-timeline refs: soft lavender gradient ground, 28px borderless cards, pastel tiles (blue/yellow/periwinkle) on .c.k, navy .nv tile, round white icon buttons, dark pill buttons, pill tabs/seg/tags, hatched progress track, blue hero band removed. Nav unchanged. Backup index.presoft.html.
+
+- 16/11 V11: stat-tile icons bubble-free (colour per tile); Teachers invite = round blue person-plus .fab beside h1, opens existing sheet (sticky button removed); forgot/signup get round back .iconb. Backup index.preinvite.html.
+
+## Deploy (16/11)
+- LIVE https://termy-demo.vercel.app (Vercel project termy-demo). / = desktop pages from LIVE canvas boards (deploylive/), phones -> /m (mobile site), /app = mobile app demo (sign in on /m or /login goes to app).
+- Rebuild: re-read live boards into deploylive/project, then python3 -I deploy/build_site.py ; test: python3 -I deploy/serve.py deploy/site & + node deploy/check.js ; ship: python3 -I deploy/vercel_deploy.py deploy/site termy-demo (Vercel token is a network secret on the environment).
+- 17/11 redeploy: pages fluid >=1366 (no centred 1366 box), nav full-bleed (radius 0, padding max(40px,4vw)); <1366 still zoom-to-fit.
+- 17/11 Canvas V125: website boards (Landing Pricing About Team Contact TeamA TeamC) header square (radius 0) + padding max(40px,4vw), matches live site.
+- 17/11 App V12: yellow demo note on sign-in (backup index.predemo.html); redeployed termy-demo.vercel.app.
+- 17/11 redeploy: /web-app/<kebab> = 33 desktop app boards (live12), fit-to-window; desktop sign-in -> web app; /app on desktop -> web app, /web-app on phone -> /app; round "Try the demo app" FAB bottom-right on desktop (->/login) + mobile site (->/app); site content max-width clamp(1312px,84vw,1880px). check: deploy/check2.js
+- 17/11 Canvas V126: pages [design "Look and website", web-app "Web app screens" (37 boards: sign-in row, teacher 4-col grid, admin grid; notes wa0-2; old t7-t9 removed), mobile-app "Mobile app screens" (32 static snapshot boards project/mobile/m-*.dc.html from deploy/mboards.js, 390 wide full height; notes ma0-2)]. Regenerate mobile boards after app changes: node deploy/mboards.js + deploy/pages_index.py (re-read live canvas.json into live13 first).
+- 17/11 comment fixes (app V13 + canvas mobile boards + redeploy): icons no circles everywhere (.sq), home Yesterday note white, home 5-day chart -> lineChart(), card shadows off, register filters 3-col fit (All/To mark/Absent-late), P/A/L 38px, unmarked row grey stripe removed. Backup index.precircle.html.
+- 17/11 comment round 2 (app V14, canvas, redeploy): grade boxes 38px, chart card white + no area fill, old .sq bubble rules removed, flat ground #f4f6fa, softer blue/dark tile shadows, stats weekly -> line chart (single-series lineChart), shadcn calendar (rounded tinted cells, pupil marks mP/mL/mA), bell no circle, report strip flat (.rstrip), round unread dot, .stick static at page end. Jojo had moved the nav in m-t-grades board; saved as deploy/m-t-grades.jojo-edit.dc.html, board regenerated.
+- 17/11 round 3 (app V15): admin class grid light tints, avatars round (.av min-height 0), compact a.card.row, History present tile light blue (lb2). Boards: #tabs now first child of #shell (Jojo moved it there on Grades+Reports).
