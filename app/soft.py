@@ -65,6 +65,11 @@ input.in,.in,select.in,textarea.in{border-radius:12px}
 .pd.L{background:#fff8e6;border-color:#f6e2a8}.pd.L b{background:none!important;color:#8a6300!important}
 /* avatars stay round */
 .av{border-radius:50%;flex:none;aspect-ratio:1/1}
+/* Teacher home quick links: no strip background, own hover colour (comments 30/11) */
+.qstrip{background:transparent!important}
+.qstrip a.c.qa{border-radius:16px;background:#fff!important;transition:background .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1)}
+.qstrip a.c.qa:hover{background:#e8eeff!important;transform:translateY(-1px)}
+.qstrip a.c.qa:hover b{color:#1f3ad8}
 /* unread markers: round dots */
 .dot{border-radius:50%}
 """

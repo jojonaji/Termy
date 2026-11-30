@@ -33,7 +33,7 @@ def teacher_home():
         + lesson('08:40', 'Period 1', 'English &middot; JSS 1A', 'Room 4', '', '', 'TTimetable')
         + lesson('10:20', 'Period 3', 'English &middot; JSS 2B', 'Room 12', 'nx', '<span class="tag t-b">Next lesson</span>', 'TTimetable')
         + lesson('13:00', 'Period 6', 'English &middot; JSS 1A', 'Room 4', '', '', 'TTimetable') + '</div>'
-      + '<div style="grid-column:1/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#d9e0f2">'
+      + '<div class="qstrip" style="grid-column:1/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:transparent">'
       + qa('TGrades', 'grade', '', 'Enter grades', 'English CA 2: 14 of 26 in, due Fri 20/11')
       + qa('TExamEditor', 'file', 'n', 'Continue exam draft', 'English first term exam, 5 questions')
       + qa('TReports', 'card', 'gr', 'Report cards', 'Ready when all scores are in')
