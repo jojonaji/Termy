@@ -88,3 +88,4 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - 30/11 Fluid gooey-follow buttons (shared/fluid.js): main buttons only, injected by build_site into site, web app, /m; inlined in mobileapp. Not in canvas boards (canvas runtime disallows script-built UI).
 - 02/12 Live site was empty: Vercel got connected to GitHub and built an empty repo root. Added root vercel.json (build python3 deploy/build_site.py, output deploy/site). Deploy is now git push.
 - 02/12 PWA live (/app installable, offline via shared/pwa/sw.js; tested on Pixel 7 emulation). Round 1 test plan doc: https://claude.ai/artifact/11jEX3gavHqY4BDWmPJCTH. Boarding discussed, not built.
+- 02/12 Jojo confirmed on real iPhone: wordmark icon + offline (airplane mode) work. Root /sw.js (termy-v3) covers whole site; manifest scope / start /app.
