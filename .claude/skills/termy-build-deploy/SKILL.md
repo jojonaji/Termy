@@ -45,7 +45,7 @@ The mobile app artifact is https://claude.ai/artifact/EuZkFqswxSuLPaGgSbBEQF.
    NODE_PATH=$(npm root -g) node deploy/check2.js
    ```
    Expect: 33 web-app pages, 0 bad links, the right redirects for desktop and phone.
-6. **Deploy**: `python3 -I deploy/vercel_deploy.py deploy/site termy-demo`. The Vercel token is a network secret on the cloud environment (the proxy injects it); never put a token in a file. Then re-run `check2.js` with `BASE=https://termy-demo.vercel.app`.
+6. **Deploy = push to GitHub.** Vercel is connected to jojonaji/Termy: every push to `main` runs `python3 deploy/build_site.py` on Vercel and serves `deploy/site` (see root `vercel.json`). So commit everything the build reads (`canvas/project`, `mobile/index.html`, `mobileapp/index.html`, assets) and `git push origin main`, then wait for the deployment to show READY (`curl https://api.vercel.com/v6/deployments?projectId=termy-demo&limit=1`; the network proxy adds the token) and re-run `check2.js` with `BASE=https://termy-demo.vercel.app`. Don't use `deploy/vercel_deploy.py` for production any more: the next Git build replaces it. Keep root `vercel.json` and the generated `deploy/site/vercel.json` in step (redirects, headers, cleanUrls).
 7. Log what changed in `docs/progress-log.md`.
 
 ## Gotchas
