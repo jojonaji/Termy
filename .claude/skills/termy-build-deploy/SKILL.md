@@ -54,3 +54,9 @@ The mobile app artifact is https://claude.ai/artifact/EuZkFqswxSuLPaGgSbBEQF.
 - The site's DC runtime is `app/dcprev.js` plus patches in `build_site.py` (ref callbacks, focus keeping). Fixed-size boards are zoomed to fit; marketing pages are fluid above 1366px.
 - Phone redirects must run after the viewport meta, or phones read a 980px layout and bounce between `/app` and `/web-app`.
 - Playwright's `request` API does not use the proxy; check live links with `curl`.
+
+## Cloudflare Pages (prepared 02/12, move planned after round 1)
+
+- The same build works on Cloudflare Pages: build command `python3 deploy/build_site.py`, output `deploy/site`, framework preset None.
+- Cloudflare ignores `vercel.json`; the build also writes `deploy/site/_redirects` and `deploy/site/_headers` with the same rules. Change both when changing one.
+- Cloudflare serves `pricing.html` at `/pricing` automatically and may add a trailing slash to `/app/`; the service worker strips trailing slashes when caching.

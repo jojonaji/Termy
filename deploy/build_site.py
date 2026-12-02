@@ -181,5 +181,8 @@ json.dump({'cleanUrls': True, 'trailingSlash': False,
            'redirects': [{'source': '/web-app', 'destination': '/login', 'permanent': False}],
            'headers': [{'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=86400'}]}, {'source': '/(app/)?sw.js', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}, {'key': 'Service-Worker-Allowed', 'value': '/'}]}]},
           open(OUT + 'vercel.json', 'w'), indent=2)
+# Cloudflare Pages reads these instead of vercel.json (Vercel ignores them)
+open(OUT + '_redirects', 'w').write('/web-app /login 302\n')
+open(OUT + '_headers', 'w').write('/assets/*\n  Cache-Control: public, max-age=86400\n/sw.js\n  Cache-Control: no-cache\n  Service-Worker-Allowed: /\n/app/sw.js\n  Cache-Control: no-cache\n  Service-Worker-Allowed: /\n')
 open(OUT + 'robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
 print(len(WEB), 'web-app screens;', sorted(os.listdir(OUT)))
