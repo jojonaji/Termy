@@ -55,7 +55,9 @@ The mobile app artifact is https://claude.ai/artifact/EuZkFqswxSuLPaGgSbBEQF.
 - Phone redirects must run after the viewport meta, or phones read a 980px layout and bounce between `/app` and `/web-app`.
 - Playwright's `request` API does not use the proxy; check live links with `curl`.
 
-## Cloudflare Pages (prepared 02/12, move planned after round 1)
+## Cloudflare (prepared 02/12, move planned after round 1)
+
+- Set up as a **Worker with static assets** (Cloudflare's current default flow): root `wrangler.jsonc` serves `deploy/site`; build command `python3 deploy/build_site.py`, deploy command `npx wrangler deploy`. Workers also read `_headers` and `_redirects`.
 
 - The same build works on Cloudflare Pages: build command `python3 deploy/build_site.py`, output `deploy/site`, framework preset None.
 - Cloudflare ignores `vercel.json`; the build also writes `deploy/site/_redirects` and `deploy/site/_headers` with the same rules. Change both when changing one.

@@ -1,0 +1,12 @@
+// Cloudflare Workers (static assets only): serves the built site in deploy/site.
+// Build: python3 deploy/build_site.py   Deploy: npx wrangler deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "termy",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./deploy/site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
