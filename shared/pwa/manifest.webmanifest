@@ -3,7 +3,7 @@
   "short_name": "Termy",
   "description": "The school register for Nigerian schools.",
   "start_url": "/app",
-  "scope": "/app",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f4f6fa",

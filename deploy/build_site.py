@@ -48,6 +48,7 @@ TITLES = {'Landing': 'Termy: the school register, made simple', 'Pricing': 'Pric
           'SchoolCode': 'Class teacher access | Termy', 'Signup': 'Create your school account | Termy', 'Forgot': 'Reset password | Termy'}
 
 # engine: the local DC preview runtime, plus ref callbacks and focus keeping
+REG = "<link rel=\"manifest\" href=\"/app/manifest.webmanifest\"><script>if(\"serviceWorker\" in navigator)addEventListener(\"load\",function(){navigator.serviceWorker.register(\"/sw.js\",{scope:\"/\"}).catch(function(){});});</script>"
 FLUID = '<script>' + open(SC + 'shared/fluid.js').read() + '</script>'
 ENG = open(SC + 'app/dcprev.js').read()
 ENG = ENG[ENG.index('const ENGINE=`') + len('const ENGINE=`'):ENG.index('`;\n(async()')].replace('\\\\', '\\')
@@ -124,7 +125,7 @@ def board(src, name, out, kind, title):
             '<title>' + title + '</title>'
             '<meta name="description" content="Termy is the school register for Nigerian schools: attendance, grades and report cards in one place.">'
             '<link rel="icon" href="/assets/mark.png">'
-            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy">'
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy">' + REG +
             '<script>if(window.matchMedia&&matchMedia("(max-width:760px)").matches)location.replace(' + json.dumps(MOBILE[name]) + ');</script>'
             + head + css +
             '</head><body><div id="root"></div>' + extra +
@@ -150,7 +151,7 @@ INJ = (FLUID + '<style>' + FAB_CSS + '.demo-fab .tip{display:none}</style>' + fa
        'e.preventDefault();e.stopImmediatePropagation();location.href="/app#/"+(t?"t":"a")+"/home";},true);})();</script>')
 i = m.rindex('</body>') if '</body>' in m else len(m)
 m = m[:i] + INJ + m[i:]
-m = m.replace('<title>', '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy"><title>', 1)
+m = m.replace('<title>', '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy">' + REG + '<title>', 1)
 if '<meta name="viewport"' not in m:
     m = '<meta name="viewport" content="width=device-width,initial-scale=1">' + m
 if not m.lstrip().lower().startswith('<!doctype'):
@@ -164,20 +165,21 @@ a = open(SC + 'mobileapp/index.html').read()
 a = a.replace('<title>Termy app</title>', '<title>Termy app demo</title>', 1)
 GO = ('<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
       '<link rel="manifest" href="/app/manifest.webmanifest"><meta name="theme-color" content="#2746fb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Termy"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png">'
-      '<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/app/sw.js",{scope:"/app"}).catch(function(){});});</script>'
+      '<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});});</script>'
       '<script>(function(){if(!(window.matchMedia&&matchMedia("(min-width:900px)").matches&&screen.width>=900))return;'
       'var R=' + json.dumps(REV) + ',h=(location.hash||"").slice(1);'
       'location.replace(R[h]||(h.indexOf("/t/")===0?"/web-app/teacher-home":h.indexOf("/a/")===0?"/web-app/admin-home":"/login"));})();</script>')
 a = '<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/assets/mark.png">' + GO + '</head>' + a
 open(OUT + 'app/index.html', 'w').write(a)
 shutil.copy(SC + 'shared/pwa/apple-touch-icon.png', OUT + 'apple-touch-icon.png')
+shutil.copy(SC + 'shared/pwa/sw.js', OUT + 'sw.js')
 shutil.copy(SC + 'shared/pwa/apple-touch-icon.png', OUT + 'apple-touch-icon-precomposed.png')
 for f in os.listdir(SC + 'shared/pwa'):
     shutil.copy(SC + 'shared/pwa/' + f, OUT + 'app/' + f)
 
 json.dump({'cleanUrls': True, 'trailingSlash': False,
            'redirects': [{'source': '/web-app', 'destination': '/login', 'permanent': False}],
-           'headers': [{'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=86400'}]}, {'source': '/app/sw.js', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}, {'key': 'Service-Worker-Allowed', 'value': '/app'}]}]},
+           'headers': [{'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=86400'}]}, {'source': '/(app/)?sw.js', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}, {'key': 'Service-Worker-Allowed', 'value': '/'}]}]},
           open(OUT + 'vercel.json', 'w'), indent=2)
 open(OUT + 'robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
 print(len(WEB), 'web-app screens;', sorted(os.listdir(OUT)))
