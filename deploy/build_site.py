@@ -164,7 +164,7 @@ for n, r in APP.items(): REV.setdefault(r, WEB[n])
 a = open(SC + 'mobileapp/index.html').read()
 a = a.replace('<title>Termy app</title>', '<title>Termy app demo</title>', 1)
 GO = ('<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-      '<link rel="manifest" href="/app/manifest.webmanifest"><meta name="theme-color" content="#2746fb"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Termy"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png">'
+      '<link rel="manifest" href="/app/manifest.webmanifest"><meta name="theme-color" content="#f4f6fa"><meta name="color-scheme" content="light"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Termy"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png">'
       '<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});});</script>'
       '<script>(function(){if(!(window.matchMedia&&matchMedia("(min-width:900px)").matches&&screen.width>=900))return;'
       'var R=' + json.dumps(REV) + ',h=(location.hash||"").slice(1);'

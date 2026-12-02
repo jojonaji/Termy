@@ -475,6 +475,8 @@ body{background-image:none;background:#dfe5f3}
 #shell .bub.sms{background:#e5e7ef;border-radius:14px}
 #shell .bt{display:block;text-align:right;font-size:11px;color:#5f6577;margin-top:2px}
 #shell .bt i{font-style:normal;color:#34b7f1;letter-spacing:-3px;margin-left:2px}
+/* phone: no blue bands (comment 02/12). Page ground = app ground, so the browser's top and bottom bars blend in and nothing blue covers the list. The blue backdrop stays on laptops, around the phone frame. */
+@media (max-width:499px){html,body{background:#f4f6fa!important;background-image:none!important}#shell{box-shadow:none!important}}
 </style>
 <div id="shell" data-nav="a"><div id="app"></div><div id="tabs"></div></div>
 <script>
