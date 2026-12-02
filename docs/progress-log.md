@@ -90,3 +90,4 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - 02/12 PWA live (/app installable, offline via shared/pwa/sw.js; tested on Pixel 7 emulation). Round 1 test plan doc: https://claude.ai/artifact/11jEX3gavHqY4BDWmPJCTH. Boarding discussed, not built.
 - 02/12 Jojo confirmed on real iPhone: wordmark icon + offline (airplane mode) work. Root /sw.js (termy-v3) covers whole site; manifest scope / start /app.
 - 02/12 Mock parent alerts in mobile app register: card after save + WhatsApp/SMS preview sheet (parentAlerts/alertCard/alertSheet). Demo only, nothing sent.
+- 02/12 Cloudflare Workers live: https://termy.studiosbeon.workers.dev (auto-deploys from GitHub main via Workers Builds, wrangler.jsonc static assets). Full check passed: 33 screens, 42 links, redirects, offline (iPhone+Pixel emulation), parent alerts. SW termy-v4 stores clean copies of redirected pages. Vercel still live in parallel.
