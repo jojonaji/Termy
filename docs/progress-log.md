@@ -87,3 +87,4 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - 30/11 Project at /home/user/termy (canonical). Audit (impeccable method) + fixes: aria-pressed runtime, table roles, contrast; desktop web app soft layer app/soft.py; TeacherHome line chart. Canvas V134, app V16, redeployed.
 - 30/11 Fluid gooey-follow buttons (shared/fluid.js): main buttons only, injected by build_site into site, web app, /m; inlined in mobileapp. Not in canvas boards (canvas runtime disallows script-built UI).
 - 02/12 Live site was empty: Vercel got connected to GitHub and built an empty repo root. Added root vercel.json (build python3 deploy/build_site.py, output deploy/site). Deploy is now git push.
+- 02/12 PWA live (/app installable, offline via shared/pwa/sw.js; tested on Pixel 7 emulation). Round 1 test plan doc: https://claude.ai/artifact/11jEX3gavHqY4BDWmPJCTH. Boarding discussed, not built.
