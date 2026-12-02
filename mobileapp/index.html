@@ -460,6 +460,21 @@ body{background-image:none;background:#dfe5f3}
 #shell .g>.c.k:not(.bl):not(.nv) .sub{color:#454b5c}
 #shell .cal div{color:#5f6577}
 #shell .cal .o{color:#5f6577}
+/* parent alert preview (round 1 demo) */
+#shell .alc{padding:14px 16px;margin:0 0 14px}
+#shell .alc-h{display:flex;align-items:center;gap:8px;color:var(--ink);margin-bottom:4px}
+#shell .alc-h svg{color:#0a7a4b;flex:none}
+#shell .alc-demo{font-size:12px;color:#5f6577;margin-top:8px;text-align:center}
+#shell .chat{background:#eef1f6;border-radius:18px;padding:10px;max-height:46vh;overflow:auto}
+#shell .chat.wa{background:#efeae2}
+#shell .chat-h{display:flex;align-items:center;gap:10px;padding:4px 4px 10px;border-bottom:1px solid rgba(0,0,0,.06);margin-bottom:8px}
+#shell .chat-av{width:34px;height:34px;border-radius:50%;background:#0a7a4b;color:#fff;font:700 12px var(--sg);display:flex;align-items:center;justify-content:center;flex:none}
+#shell .alm{margin:8px 0}
+#shell .alm-to{font-size:11px;color:#5f6577;margin:0 0 4px 6px}
+#shell .bub{background:#fff;border-radius:4px 14px 14px 14px;padding:9px 11px 6px;font-size:14px;line-height:20px;color:#111;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+#shell .bub.sms{background:#e5e7ef;border-radius:14px}
+#shell .bt{display:block;text-align:right;font-size:11px;color:#5f6577;margin-top:2px}
+#shell .bt i{font-style:normal;color:#34b7f1;letter-spacing:-3px;margin-left:2px}
 </style>
 <div id="shell" data-nav="a"><div id="app"></div><div id="tabs"></div></div>
 <script>
@@ -556,17 +571,28 @@ V['/t/home']=function(){var nL=left0();
   +'<a class="c k" href="#/t/timetable"><span class="lb">NEXT LESSON</span><div><div class="big">10:20</div><div class="sub">English, JSS 2B<br>Period 3, Room 12</div></div></a></div>'
   +'<div class="card">'+link('/t/exam','file','n','Continue exam draft','English first term exam, '+S.exam.qs.length+' questions')+link('/t/reports','card','gr','Report cards','3 of 26 approved')+link('/t/pupils','users','t','Pupils','26 in JSS 1A')+'</div>',tab:'/t/home'};};
 function left0(){var n=0;for(var i=0;i<26;i++){var k='0-'+i+'-1';var v=k in S.sc?S.sc[k]:base(i,0,1);if(v==='')n++;}return n;}
+function parentAlerts(){var out=[];PUPILS.forEach(function(n,i){var m=S.marks[i];if(m==='A'||m==='L'){var sur=n.split(' ').slice(-1)[0];out.push({n:n,m:m,par:(i%3===1?'Mr ':'Mrs ')+sur,ph:'080'+(3+i%5)+' *** '+String(4100+i*37).slice(-4)});}});return out;}
+function alertCard(){var a=parentAlerts();if(!a.length)return '<div class="card alc"><div class="alc-h">'+ic('tick',18,2.4)+'<b>Everyone is in. No parent alerts today.</b></div></div>';
+  return '<div class="card alc"><div class="alc-h">'+ic('bell',18,2.2)+'<b>'+a.length+' parent alert'+(a.length>1?'s':'')+' sent on WhatsApp</b></div><div class="sub">'+a.map(function(x){return x.par+' ('+(x.m==='A'?'absent':'late')+')';}).join(', ')+'</div><button class="btn gh full" data-a="sheet" data-v="alerts" style="margin-top:10px">Preview what parents see</button><div class="alc-demo">Demo only: no real messages are sent.</div></div>';}
+function alertSheet(){var a=parentAlerts();var wa=S.alch!=='sms';
+  var msgs=a.map(function(x){var first=x.n.split(' ')[0];var body=x.m==='A'?('Good morning. <b>'+x.n+'</b> was marked <b>absent</b> in JSS 1A today, Tue 17/11/2026 (register taken 08:12 by Mrs Okonkwo).<br><br>If this is unexpected, please call the school office on 0803 555 0100.'):('Good morning. <b>'+x.n+'</b> arrived <b>late</b> to JSS 1A today, Tue 17/11/2026, at 08:22.<br><br>Please help '+first+' get to school by 07:45.');
+    var sms=x.m==='A'?('Model College: '+x.n+' was ABSENT from JSS 1A today 17/11. If unexpected call 08035550100.'):('Model College: '+x.n+' was LATE to JSS 1A today 17/11 (08:22).');
+    return '<div class="alm"><div class="alm-to">To '+x.par+' &middot; '+x.ph+'</div>'+(wa?'<div class="bub">'+body+'<span class="bt">08:13 <i aria-label="Delivered">&#10003;&#10003;</i></span></div>':'<div class="bub sms">'+sms+'<span class="bt">'+sms.length+'/160 characters</span></div>')+'</div>';}).join('');
+  return '<div class="sheet-bg"><div class="sheet" role="dialog" aria-label="Parent alert preview"><h2>What parents see</h2><div class="sub" style="margin:4px 0 12px">Sent automatically when you save the register. Demo only: nothing is really sent.</div>'
+   +'<div class="tabs fit" style="grid-template-columns:1fr 1fr"><button class="tab'+(wa?' on':'')+'" data-a="alch" data-v="wa">WhatsApp</button><button class="tab'+(!wa?' on':'')+'" data-a="alch" data-v="sms">SMS</button></div>'
+   +'<div class="chat'+(wa?' wa':'')+'"><div class="chat-h"><span class="chat-av">MC</span><div><b>Model College via Termy</b><div class="sub" style="font-size:12px">'+(wa?'Business account':'Text message')+'</div></div></div>'+msgs+'</div>'
+   +'<button class="btn full" data-a="sheet" data-v="" style="margin-top:14px">Done</button></div></div>';}
 V['/t/register']=function(){var P=cnt('P'),A=cnt('A'),L=cnt('L'),nU=26-P-A-L,f=S.rf;var NAMES={P:'Present',A:'Absent',L:'Late'};
   var list=PUPILS.map(function(n,i){return [n,i,S.marks[i]||''];}).filter(function(o){return f==='all'||(f==='todo'&&!o[2])||(f==='out'&&(o[2]==='A'||o[2]==='L'));});
   return {html:bar()+'<div class="eb">TAKE REGISTER &middot; TUE '+TODAY+'</div><h1>JSS 1A <span style="color:var(--mute);font-weight:700">&middot; 26</span></h1>'
-  +(S.saved?'<div class="ban ok" role="status">'+ic('tick',20,3)+'<span>Register saved. '+P+' present, '+A+' absent, '+L+' late. You can edit it until the end of today.</span></div>':'')
+  +(S.saved?'<div class="ban ok" role="status">'+ic('tick',20,3)+'<span>Register saved. '+P+' present, '+A+' absent, '+L+' late. You can edit it until the end of today.</span></div>':'')+(S.saved?alertCard():'')
   +'<div class="cnt" aria-live="polite"><div><span class="lb">PRESENT</span><b>'+P+'</b></div><div style="border-top-color:var(--red)"><span class="lb">ABSENT</span><b>'+A+'</b></div><div style="border-top-color:var(--gold)"><span class="lb">LATE</span><b>'+L+'</b></div><div style="border-top-color:#aab3c8"><span class="lb">TO MARK</span><b>'+nU+'</b></div></div>'
   +'<div class="bar10 gn" style="margin-bottom:12px"><i style="width:'+Math.round((26-nU)*100/26)+'%"></i></div>'
   +'<button class="btn bk full" data-a="markall" style="margin-bottom:12px">'+ic('tick',18,3)+'Mark all present</button>'
   +'<div class="tabs fit">'+[['all','All',26],['todo','To mark',nU],['out','Absent/late',A+L]].map(function(t){return '<button class="tab'+(f===t[0]?' on':'')+'" data-a="rf" data-v="'+t[0]+'">'+t[1]+' <b>'+t[2]+'</b></button>';}).join('')+'</div>'
   +'<div class="card">'+(list.length?list.map(function(o){var n=o[0],i=o[1],m=o[2];return '<div class="rr '+m+'"><span class="no">'+(i+1)+'</span><div class="grow" style="flex:1;min-width:0"><div class="nm">'+n+'</div><div class="st">'+(m?NAMES[m]:'Not marked')+'</div></div><div class="pa" role="group" aria-label="Mark for '+n+'">'+['P','A','L'].map(function(k){return '<button class="'+(m===k?k:'')+'" data-a="mark" data-i="'+i+'" data-v="'+k+'" aria-pressed="'+(m===k)+'" aria-label="'+NAMES[k]+'">'+k+'</button>';}).join('')+'</div></div>';}).join(''):empty('tick','gr',f==='todo'?'Everyone is marked.':'Nobody is absent or late.','Nothing to show in this view.','<button class="btn gh sm" data-a="rf" data-v="all">Show whole class</button>'))+'</div>'
   +'<div class="sub" style="text-align:center">P is present, A is absent, L is late. Tap a mark again to clear it.</div>'
-  +'<div class="stick"><button class="btn lg full" data-a="savereg" '+(nU>0||S.saved?'disabled':'')+'>'+(S.saved?'Register saved':nU>0?'Mark '+nU+' more to save':'Save register')+'</button></div>',tab:'/t/register',keep:1};};
+  +'<div class="stick"><button class="btn lg full" data-a="savereg" '+(nU>0||S.saved?'disabled':'')+'>'+(S.saved?'Register saved':nU>0?'Mark '+nU+' more to save':'Save register')+'</button></div>'+(S.sheet==='alerts'?alertSheet():''),tab:'/t/register',keep:1};};
 V['/t/grades']=function(){var nl=left();var rows=PUPILS.map(function(n,i){return '<div class="row" style="flex-wrap:wrap;padding:12px 14px"><div class="grow nm">'+(i+1)+'. '+n+'</div>'+gtag(i)+'<div style="display:flex;gap:8px;width:100%;margin-top:2px">'+[['CA 1',0,20],['CA 2',1,20],['EXAM',2,60]].map(function(f){var v=val(i,f[1]);return '<label style="flex:1;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--mute)">'+f[0]+' / '+f[2]+'<input class="in" style="height:46px;text-align:center;margin-top:3px;font-weight:700;padding:0'+(v===''?';background:#fff9e3;border-color:var(--gold)':'')+'" inputmode="numeric" maxlength="2" value="'+v+'" data-a="score" data-i="'+i+'" data-k="'+f[1]+'" data-max="'+f[2]+'" aria-label="'+f[0]+' out of '+f[2]+' for '+n+'"></label>';}).join('')+'</div></div>';}).join('');
   return {html:bar()+'<div class="eb">JSS 1A &middot; FIRST TERM</div><h1>Enter grades</h1><div class="tabs">'+SUBJ.map(function(s,i){return '<button class="tab'+(i===S.subj?' on':'')+'" data-a="subj" data-v="'+i+'">'+s+'</button>';}).join('')+'</div>'
   +'<div id="gsum">'+gsum()+'</div><div class="card">'+rows+'</div><div class="sub" style="text-align:center">A 70+ &middot; B 60 to 69 &middot; C 50 to 59 &middot; D 45 to 49 &middot; E 40 to 44 &middot; F below 40</div>'
@@ -686,6 +712,7 @@ document.addEventListener('click',function(ev){var bg=ev.target.classList&&ev.ta
   else if(a==='alert'){S.alerts[+v]=S.alerts[+v]?0:1;render(true);}
   else if(a==='cf'){S.cf=v;render(true);}else if(a==='tf'){S.tf=v;render(true);}else if(a==='term'){S.term=+v;render(true);}
   else if(a==='remind'){if(!S.sent[v]){S.sent[v]=true;flash('Reminder sent for '+v+'.');}}
+  else if(a==='alch'){S.alch=v;render(true);}
   else if(a==='sheet'){S.sheet=v;if(v==='invite'){S.invite='';S.inviteEmail='';}render(true);}
   else if(a==='sendinv'){S.invite='sent';render(true);}
   else if(a==='demo'){S.demo=true;S.sheet='';S.marks={};S.saved=false;render(true);}
