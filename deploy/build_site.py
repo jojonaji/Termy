@@ -124,6 +124,7 @@ def board(src, name, out, kind, title):
             '<title>' + title + '</title>'
             '<meta name="description" content="Termy is the school register for Nigerian schools: attendance, grades and report cards in one place.">'
             '<link rel="icon" href="/assets/mark.png">'
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy">'
             '<script>if(window.matchMedia&&matchMedia("(max-width:760px)").matches)location.replace(' + json.dumps(MOBILE[name]) + ');</script>'
             + head + css +
             '</head><body><div id="root"></div>' + extra +
@@ -149,6 +150,7 @@ INJ = (FLUID + '<style>' + FAB_CSS + '.demo-fab .tip{display:none}</style>' + fa
        'e.preventDefault();e.stopImmediatePropagation();location.href="/app#/"+(t?"t":"a")+"/home";},true);})();</script>')
 i = m.rindex('</body>') if '</body>' in m else len(m)
 m = m[:i] + INJ + m[i:]
+m = m.replace('<title>', '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy"><title>', 1)
 if '<meta name="viewport"' not in m:
     m = '<meta name="viewport" content="width=device-width,initial-scale=1">' + m
 if not m.lstrip().lower().startswith('<!doctype'):
@@ -168,6 +170,8 @@ GO = ('<meta name="viewport" content="width=device-width,initial-scale=1,viewpor
       'location.replace(R[h]||(h.indexOf("/t/")===0?"/web-app/teacher-home":h.indexOf("/a/")===0?"/web-app/admin-home":"/login"));})();</script>')
 a = '<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/assets/mark.png">' + GO + '</head>' + a
 open(OUT + 'app/index.html', 'w').write(a)
+shutil.copy(SC + 'shared/pwa/apple-touch-icon.png', OUT + 'apple-touch-icon.png')
+shutil.copy(SC + 'shared/pwa/apple-touch-icon.png', OUT + 'apple-touch-icon-precomposed.png')
 for f in os.listdir(SC + 'shared/pwa'):
     shutil.copy(SC + 'shared/pwa/' + f, OUT + 'app/' + f)
 

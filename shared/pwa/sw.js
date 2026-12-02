@@ -1,7 +1,7 @@
 /* Termy app service worker: makes /app installable and usable offline.
    Pages: network first, falling back to the cached copy (so a dropped connection at 8am still opens the register).
    Static files (icons, fonts, images): cache first. Bump VERSION on breaking changes. */
-const VERSION = 'termy-app-v1';
+const VERSION = 'termy-app-v2';
 const SHELL = ['/app', '/app/manifest.webmanifest', '/app/icon-192.png', '/app/icon-512.png', '/assets/mark.png'];
 
 self.addEventListener('install', (e) => {
