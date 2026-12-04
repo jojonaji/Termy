@@ -16,10 +16,10 @@ def admin_home():
     for i, c in enumerate(CLASSES):
         un = c in UNMARKED
         cls = 'hm u' if un else ('hm w' if ATT[i] < 91 else 'hm')
-        hm += '<a class="' + cls + '" href="' + ('AClass' if c == 'JSS 1C' else 'Classes') + '.dc.html" aria-label="' + c + (', register not marked' if un else ', ' + str(ATT[i]) + ' percent present') + '"><b>' + c + '</b><span>' + ('NOT MARKED' if un else str(ATT[i]) + '%') + '</span></a>'
+        hm += '<a class="' + cls + '" href="' + ('AClass' if c == 'JSS 1C' else 'Classes') + '.dc.html" aria-label="' + c + (', register not marked' if un else ', ' + str(ATT[i]) + ' percent present') + '"><b>' + c + '</b><span>' + ('Not marked' if un else str(ATT[i]) + '%') + '</span></a>'
     feed = ''.join('<div class="fd"><time>' + t + '</time>' + sq(icn, 't', 14) + '<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>' + who + '</b> ' + what + '</div></div>' for who, what, t, icn in [
         ('Mr Emeka Obi', 'saved the JSS 3B register', '08:31', 'check'), ('Mrs Zainab Musa', 'entered Biology CA 2 scores', '08:25', 'grade'), ('Mrs Funke Balogun', 'saved the JSS 2B register', '08:20', 'check'), ('Mr Segun Adeyemi', 'saved the JSS 2A register', '08:14', 'check')])
-    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:auto minmax(0,1.05fr) minmax(0,1fr)">'
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr)">'
       + kpi('REGISTERS MARKED', '14 / 18', '4 still open', 'bl', href='Classes', icon='check', style='grid-column:span 2')
       + kpi('ABSENT TODAY', '<span style="color:#b3261e">31</span>', 'in 9 classes', href='Absent', icon='alert', style='grid-column:span 2')
       + kpi('LATE TODAY', '6', 'marked late at the gate', href='Absent', icon='clock', style='grid-column:span 2')
@@ -27,7 +27,7 @@ def admin_home():
       + kpi('TERM ATTENDANCE', '92.5%', 'whole school, 640 pupils', 'nv2', href='AStats', icon='chart', style='grid-column:span 2') +
       '<div class="c" style="grid-column:span 6;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">ALL 18 CLASSES, PRESENT TODAY</span>'
       '<div class="lgd"><span><i style="background:#eef2ff;box-shadow:inset 0 0 0 1px #c9d2e8"></i>91% or more</span><span><i style="background:#fff4cf;box-shadow:inset 0 0 0 1px #efbc2c"></i>Below 91%</span><span><i style="background:#b3261e"></i>Not marked</span><a class="tl" href="Classes.dc.html">All classes &rarr;</a></div></div>'
-      '<div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:4px">' + hm + '</div></div>'
+      '<div class="hmg" style="display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:50px;gap:6px">' + hm + '</div></div>'
       '<div class="c" style="grid-column:span 4;padding:0;display:flex;flex-direction:column"><div style="padding:12px 16px 10px;display:flex;justify-content:space-between;align-items:center"><span class="lb">NEEDS YOU NOW</span><span class="tag t-r">4 registers open</span></div>'
       '<sc-for list="{{open}}" as="o" hint-placeholder-count="4"><div class="na"><div style="flex:1;min-width:0"><b class="nm">{{o.c}}</b><div class="sub" style="font-size:12px;line-height:15px">{{o.s}}</div></div><button type="button" class="{{o.bc}}" onClick="{{o.remind}}" disabled="{{o.sent}}">{{o.lab}}</button><a class="btn sm gh" href="ATakeover.dc.html">Cover</a></div></sc-for></div>'
       '<a class="c" href="AStats.dc.html" style="grid-column:span 6;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="lb">SCHOOL ATTENDANCE BY WEEK, FIRST TERM</span><span class="tl">Open statistics &rarr;</span></div>'

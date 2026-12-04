@@ -70,6 +70,15 @@ input.in,.in,select.in,textarea.in{border-radius:12px}
 .qstrip a.c.qa{border-radius:16px;background:#fff!important;transition:background .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1)}
 .qstrip a.c.qa:hover{background:#efbc2c!important;transform:translateY(-1px)}
 .qstrip a.c.qa:hover b,.qstrip a.c.qa:hover .sub,.qstrip a.c.qa:hover .sq{color:#0d1330!important}
+/* admin class tiles: shorter, smaller type, Apple-calm (Jojo 04/12) */
+.hm{padding:7px 9px!important;border-radius:12px!important;justify-content:space-between}
+.hm b{font:600 12px/14px 'Instrument Sans',system-ui,sans-serif!important;letter-spacing:0}
+.hm span{font:600 13px/15px 'Instrument Sans',system-ui,sans-serif!important;letter-spacing:0!important}
+.hm.u span{font-size:11px!important}
+/* smaller button text (Jojo 04/12) */
+.btn{font-size:13px!important}
+.btn.sm{font-size:12px!important;padding:0 12px}
+.btn.lg{font-size:14px!important}
 /* unread markers: round dots */
 .dot{border-radius:50%}
 """
