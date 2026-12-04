@@ -115,10 +115,12 @@ def board(src, name, out, kind, title):
         css = '<style>html{background:#f3f6fd}body{overflow-x:hidden}#root{width:100%;margin:0}' + FAB_CSS + '</style>'
         extra = fab('/login')
     else:  # fixed 1366x768 screen, scaled to fit the window and centred
-        fit = ('function fit(){var d=document.documentElement,z=Math.min(d.clientWidth/1366,d.clientHeight/768);'
-               'z=Math.max(.5,Math.min(z,1.6));var r=document.getElementById("root");r.style.zoom=z;}')
-        css = ('<style>html,body{height:100%}html{background:#e6ebf7}body{margin:0;display:flex;align-items:center;justify-content:center;overflow:auto}'
-               '#root{width:1366px;height:768px;flex:none;box-shadow:0 30px 80px -30px rgba(13,19,48,.35);border-radius:14px;overflow:hidden;background:#f3f6fd}</style>')
+        # full screen: scale to the window width, stretch the app to the window height (no frame, no rounded corners)
+        fit = ('function fit(){var d=document.documentElement,z=Math.max(.5,Math.min(d.clientWidth/1366,1.6)),r=document.getElementById("root");'
+               'r.style.zoom=z;r.style.height=Math.max(768,Math.floor(window.innerHeight/z))+"px";}')
+        css = ('<style>html,body{margin:0;background:#f4f6fa}body{overflow-x:hidden}'
+               '#root{width:1366px;height:768px;overflow:hidden;background:#f4f6fa}'
+               '#root .app,#root>.pg,#root>.pg>div{width:100%!important;height:100%!important}</style>')
         extra = ''
     html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
