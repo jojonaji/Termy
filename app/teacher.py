@@ -59,7 +59,20 @@ ATT_CSS = (".cnt{display:grid;grid-template-columns:repeat(4,96px);gap:2px;backg
   ".rw .no{font-size:12px;color:#5b6670;text-align:right;font-variant-numeric:tabular-nums}.rw .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
   ".mk{height:28px;width:74px;border:0;font-size:12px;font-weight:700;background:#fcfdff;color:#0d1330;box-shadow:inset 0 0 0 2px #d9e0f2;margin-left:4px;transition:background .4s cubic-bezier(.16,1,.3,1),color .4s,box-shadow .4s,transform .3s cubic-bezier(.16,1,.3,1)}"
   ".mk:hover{box-shadow:inset 0 0 0 2px #0d1330}.mk:active{transform:scale(.96)}"
-  ".mk.oP{background:#0a7a4b;color:#fff;box-shadow:none}.mk.oA{background:#b3261e;color:#fff;box-shadow:none}.mk.oL{background:#efbc2c;color:#0d1330;box-shadow:none}")
+  ".mk.oP{background:#0a7a4b;color:#fff;box-shadow:none}.mk.oA{background:#b3261e;color:#fff;box-shadow:none}.mk.oL{background:#efbc2c;color:#0d1330;box-shadow:none}"
+  # one roomy column that scrolls instead of two cramped columns (Jojo 04/12)
+  ".rg{grid-auto-flow:row!important;grid-template-rows:none!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:56px;overflow-y:auto;scrollbar-width:thin;scroll-behavior:smooth;background:#fff!important}"
+  ".rw{min-height:56px;padding:0 18px 0 14px;grid-template-columns:28px minmax(0,1fr) auto;box-shadow:inset 0 -1px 0 #eef1f8}"
+  ".rw .nm{font-size:15px;font-weight:500}.rw .no{font-size:13px}"
+  ".mk{height:38px;width:96px;border-radius:999px!important;font-size:13px;margin-left:6px}"
+  # count cards: no grey frame or top stripes, tinted by status (Jojo 04/12)
+  ".cnt{gap:8px!important;background:transparent!important;border:0!important}"
+  ".cnt>div{border:1px solid transparent!important;border-top-width:1px!important;border-radius:14px;padding:8px 14px 9px!important}"
+  ".cnt>div:nth-child(1){background:#ecfdf3;border-color:#c9f0d9!important}.cnt>div:nth-child(1) .big{color:#0a7a4b}"
+  ".cnt>div:nth-child(2){background:#fef1f0;border-color:#f8cfcb!important}.cnt>div:nth-child(2) .big{color:#b3261e}"
+  ".cnt>div:nth-child(3){background:#fff8e6;border-color:#f6e2a8!important}.cnt>div:nth-child(3) .big{color:#8a6300}"
+  ".cnt>div:nth-child(4){background:#f4f4f5;border-color:#e4e4e7!important}.cnt>div:nth-child(4) .big{color:#3f3f46}"
+  ".cnt .lb{color:#3d4256!important}")
 
 def attendance():
     logic = ("class Component extends DCLogic {\nconstructor(p){super(p);this.state={marks:{},saved:false,f:'all'};this.names=__N__;}\n"
