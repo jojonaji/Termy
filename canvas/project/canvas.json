@@ -466,7 +466,7 @@
     },
     "mobile/m-a-absent.dc.html": {
       "x": 3290,
-      "y": 7560,
+      "y": 7538,
       "w": 390,
       "h": 2979,
       "title": "Mobile: Admin: Absent today",
@@ -474,7 +474,7 @@
     },
     "mobile/m-a-class.dc.html": {
       "x": 940,
-      "y": 7560,
+      "y": 7538,
       "w": 390,
       "h": 1100,
       "title": "Mobile: Admin: Class",
@@ -482,7 +482,7 @@
     },
     "mobile/m-a-classes.dc.html": {
       "x": 470,
-      "y": 7560,
+      "y": 7538,
       "w": 390,
       "h": 1767,
       "title": "Mobile: Admin: Classes",
@@ -490,15 +490,15 @@
     },
     "mobile/m-a-cover.dc.html": {
       "x": 2820,
-      "y": 7560,
+      "y": 7538,
       "w": 390,
-      "h": 1135,
+      "h": 1113,
       "title": "Mobile: Admin: Cover a class",
       "page": "mobile-app"
     },
     "mobile/m-a-export.dc.html": {
       "x": 3760,
-      "y": 7560,
+      "y": 7538,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Export",
@@ -506,7 +506,7 @@
     },
     "mobile/m-a-history.dc.html": {
       "x": 0,
-      "y": 10739,
+      "y": 10717,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: History",
@@ -514,7 +514,7 @@
     },
     "mobile/m-a-home.dc.html": {
       "x": 0,
-      "y": 7560,
+      "y": 7538,
       "w": 390,
       "h": 1338,
       "title": "Mobile: Admin: School today",
@@ -522,7 +522,7 @@
     },
     "mobile/m-a-import.dc.html": {
       "x": 470,
-      "y": 10739,
+      "y": 10717,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Import",
@@ -530,7 +530,7 @@
     },
     "mobile/m-a-more.dc.html": {
       "x": 1880,
-      "y": 10739,
+      "y": 10717,
       "w": 390,
       "h": 1013,
       "title": "Mobile: Admin: More",
@@ -538,7 +538,7 @@
     },
     "mobile/m-a-notes.dc.html": {
       "x": 1410,
-      "y": 10739,
+      "y": 10717,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Notifications",
@@ -546,15 +546,15 @@
     },
     "mobile/m-a-setup.dc.html": {
       "x": 940,
-      "y": 10739,
+      "y": 10717,
       "w": 390,
-      "h": 926,
+      "h": 904,
       "title": "Mobile: Admin: Setup",
       "page": "mobile-app"
     },
     "mobile/m-a-stats.dc.html": {
       "x": 2350,
-      "y": 7560,
+      "y": 7538,
       "w": 390,
       "h": 1263,
       "title": "Mobile: Admin: Statistics",
@@ -562,7 +562,7 @@
     },
     "mobile/m-a-teacher.dc.html": {
       "x": 1880,
-      "y": 7560,
+      "y": 7538,
       "w": 390,
       "h": 1001,
       "title": "Mobile: Admin: Teacher",
@@ -570,7 +570,7 @@
     },
     "mobile/m-a-teachers.dc.html": {
       "x": 1410,
-      "y": 7560,
+      "y": 7538,
       "w": 390,
       "h": 1544,
       "title": "Mobile: Admin: Teachers",
@@ -620,7 +620,7 @@
       "x": 1880,
       "y": 1919,
       "w": 390,
-      "h": 2352,
+      "h": 2330,
       "title": "Mobile: Teacher: Exam paper",
       "page": "mobile-app"
     },
@@ -636,7 +636,7 @@
       "x": 940,
       "y": 1919,
       "w": 390,
-      "h": 3643,
+      "h": 3621,
       "title": "Mobile: Teacher: Grades",
       "page": "mobile-app"
     },
@@ -650,7 +650,7 @@
     },
     "mobile/m-t-more.dc.html": {
       "x": 1410,
-      "y": 5762,
+      "y": 5740,
       "w": 390,
       "h": 848,
       "title": "Mobile: Teacher: More",
@@ -658,7 +658,7 @@
     },
     "mobile/m-t-notes.dc.html": {
       "x": 940,
-      "y": 5762,
+      "y": 5740,
       "w": 390,
       "h": 844,
       "title": "Mobile: Teacher: Notifications",
@@ -668,13 +668,13 @@
       "x": 2350,
       "y": 1919,
       "w": 390,
-      "h": 938,
+      "h": 916,
       "title": "Mobile: Teacher: Print preview",
       "page": "mobile-app"
     },
     "mobile/m-t-pupil.dc.html": {
       "x": 0,
-      "y": 5762,
+      "y": 5740,
       "w": 390,
       "h": 1098,
       "title": "Mobile: Teacher: Pupil",
@@ -692,15 +692,15 @@
       "x": 470,
       "y": 1919,
       "w": 390,
-      "h": 2169,
+      "h": 2304,
       "title": "Mobile: Teacher: Take register",
       "page": "mobile-app"
     },
     "mobile/m-t-reports.dc.html": {
       "x": 470,
-      "y": 5762,
+      "y": 5740,
       "w": 390,
-      "h": 966,
+      "h": 944,
       "title": "Mobile: Teacher: Report cards",
       "page": "mobile-app"
     },
@@ -774,7 +774,7 @@
       "kind": "title1",
       "text": "Mobile app: admin",
       "x": 0,
-      "y": 7260,
+      "y": 7238,
       "w": 240,
       "maxW": 4150,
       "page": "mobile-app"

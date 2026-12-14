@@ -198,7 +198,7 @@ label.fl{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:
 @keyframes grow{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @keyframes sk{from{background-position:100% 0}to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-.sc{height:32px;width:64px;text-align:center;border:2px solid #d9e0f2;background:#fcfdff;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;transition:border-color .4s cubic-bezier(.16,1,.3,1),background .4s}.sc:hover{border-color:#0d1330}.sc:focus{border-color:#2746fb;background:#fff}.sc.mt{background:#fff9e3;border-color:#efbc2c}.sm4{display:grid;grid-template-columns:repeat(4,auto);gap:2px;background:#d9e0f2;border:2px solid #d9e0f2}.sm4>div{background:#fcfdff;padding:5px 14px 6px;min-width:104px}.sm4 b{font-family:'DM Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:24px;display:block}.sc{width:52px;font-size:13px}.tb .tr{font-size:13px}.tb .nm{font-size:14px}.sm4>div{min-width:88px;padding:5px 12px 6px}.sm4 b{font-size:21px}
+.sc{height:32px;width:64px;text-align:center;border:2px solid #d9e0f2;background:#fcfdff;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;transition:border-color .4s cubic-bezier(.16,1,.3,1),background .4s}.sc:hover{border-color:#0d1330}.sc:focus{border-color:#2746fb;background:#fff}.sc.mt{background:#fff9e3;border-color:#efbc2c}.sm4{display:grid;grid-template-columns:repeat(4,auto);gap:2px;background:#d9e0f2;border:2px solid #d9e0f2}.sm4>div{background:#fcfdff;padding:5px 14px 6px;min-width:104px}.sm4 b{font-family:'DM Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:24px;display:block}.sc{width:52px;font-size:13px}.tb .tr{font-size:13px}.tb .nm{font-size:14px}.sm4>div{min-width:88px;padding:5px 12px 6px}.sm4 b{font-size:21px}.card.scr,.card{border-radius:0!important}
 /* ===== shadcn shape layer ===== */
 :root{--rd:10px;--rs:8px;--bd:#e3e8f4;--sh:0 1px 2px rgba(13,19,48,.06),0 1px 3px rgba(13,19,48,.05);--ring:0 0 0 3px rgba(39,70,251,.28)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--ring)}
@@ -496,18 +496,18 @@ input.in,.in,select.in,textarea.in{border-radius:12px}
 .hm.u span{color:#b3261e!important}
 .hm.w{background:#fff8e6!important;border-color:#f6e2a8}
 .hm.w span{color:#8a6300!important}
-/* calendars: shadcn style, rounded cells, status as soft tints */
-.cal,.pc{background:transparent!important;gap:6px!important}
-.dy,.pd{border-radius:12px;border:1px solid transparent;box-shadow:none!important;background:#fff}
-.dy.f{background:#ecfdf3;border-color:#c9f0d9}
-.dy.b{background:#fff8e6;border-color:#f6e2a8}
-.dy.a{background:#fef1f0;border-color:#f8cfcb}
-.dy.t,.pd.t{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)}
+/* calendars: square cells, no gaps, thin lines in each cell's shade (Jojo 14/12; must win over the layers before this one) */
+.cal,.pc{background:#fff!important;gap:0!important;border-top:1px solid #d3d9e6;border-left:1px solid #d3d9e6}
+.dy,.pd{border-radius:0!important;border:0!important;border-right:1px solid #d3d9e6!important;border-bottom:1px solid #d3d9e6!important;box-shadow:none!important;background:#fff}
+.dy.f{background:#ecfdf3;border-right-color:#a9dfc2!important;border-bottom-color:#a9dfc2!important}
+.dy.b{background:#fff8e6;border-right-color:#ecd48a!important;border-bottom-color:#ecd48a!important}
+.dy.a{background:#fef1f0;border-right-color:#f2b3ad!important;border-bottom-color:#f2b3ad!important}
+.dy.t,.pd.t{background:var(--ink)!important;color:#fff!important}
 .dy.t .d,.dy.t .s,.dy.t .v small{color:#fff!important}
 .dy.o,.dy.h,.dy.x,.pd.o{background:#f4f4f5;color:#71717a}
-.pd.P{background:#ecfdf3;border-color:#c9f0d9}.pd.P b{background:none!important;color:#0a7a4b!important}
-.pd.A{background:#fef1f0;border-color:#f8cfcb}.pd.A b{background:none!important;color:#b3261e!important}
-.pd.L{background:#fff8e6;border-color:#f6e2a8}.pd.L b{background:none!important;color:#8a6300!important}
+.pd.P{background:#ecfdf3;border-right-color:#a9dfc2!important;border-bottom-color:#a9dfc2!important}.pd.P b{background:none!important;color:#0a7a4b!important}
+.pd.A{background:#fef1f0;border-right-color:#f2b3ad!important;border-bottom-color:#f2b3ad!important}.pd.A b{background:none!important;color:#b3261e!important}
+.pd.L{background:#fff8e6;border-right-color:#ecd48a!important;border-bottom-color:#ecd48a!important}.pd.L b{background:none!important;color:#8a6300!important}
 /* avatars stay round */
 .av{border-radius:50%;flex:none;aspect-ratio:1/1}
 /* Teacher home quick links: no strip background, own hover colour (comments 30/11) */
@@ -524,6 +524,10 @@ input.in,.in,select.in,textarea.in{border-radius:12px}
 .btn{font-size:13px!important}
 .btn.sm{font-size:12px!important;padding:0 12px}
 .btn.lg{font-size:14px!important}
+/* NO SHADOWS on cards and buttons (Jojo 14/12). Focus rings and inset hairlines stay; hover may lift. */
+:root{--sh:0 0 0 0 transparent}
+.btn:not(.gh),.bell,.g>.c,.g>a.c,.g>div,.card,.cnt>div,.mk.oP,.mk.oA,.mk.oL,.qc,.scard,.sc-in,.tab.on,.step.on,.sdd-t,.dlg .btn:not(.gh),.g>.c.bl,.g>.c.nv2,.sq,.sq.w,.sq.gd,.sq.n,.sq.gr,.sq.rd,a.nv.on .sq,.glass,.in,.hm,.c{box-shadow:none!important}
+.btn.gh{box-shadow:inset 0 0 0 1px #e4e4e7!important}.btn.gh.w{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important}.btn.gh.dng{box-shadow:inset 0 0 0 1px #b3261e!important}
 /* unread markers: round dots */
 .dot{border-radius:50%}
 </style>

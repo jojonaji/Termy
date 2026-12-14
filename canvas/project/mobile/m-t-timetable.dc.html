@@ -532,6 +532,28 @@ body{background-image:none;background:#dfe5f3}
 #shell .cal div b{font:700 13px/16px var(--dm)}
 #shell .cal .hd{font-size:10px;padding:5px 0;min-height:0}
 #shell .cal .t b{font-size:10px!important}
+/* every button flat: no shadow (Jojo 14/12) */
+#shell .btn:not(.gh),#shell .sheet .btn:not(.gh),.sheet .btn:not(.gh){box-shadow:none!important}
+/* positive buttons use the brand blue (Jojo 14/12); gold, dark and ghost variants keep their own look */
+#shell .btn:not(.gh):not(.y):not(.bk):not(.gn):not(.off){background:var(--blue);color:#fff}
+#shell .btn:not(.gh):not(.y):not(.bk):not(.gn):not(.off):active{background:#1c36d4}
+/* register counters use the same card as the exam papers cards (Jojo 14/12) */
+#shell .g.reg4{margin-bottom:10px}
+#shell .g>.c.k.rp{background:#d4f0e2!important}#shell .g>.c.k.ra{background:#fbd7d3!important}#shell .g>.c.k.rl{background:var(--py)!important}#shell .g>.c.k.rt{background:var(--pb)!important}
+#shell .g>.c.k.rp .big{color:#065c38}#shell .g>.c.k.ra .big{color:#8f1d17}
+/* no drop shadows on any card, button or bar (Jojo 14/12); focus rings and inset hairlines stay */
+#shell .card,#shell .c,#shell .c.bl,#shell .c.nv,#shell .c.bl .glass,#shell .g>.c,#shell .g>a.c,#shell .g>div,#shell .iconb,#shell .btn:not(.gh),#shell .fab,#shell .stick,#shell .tabbar,#shell[data-nav=b] .tabbar,#shell .in,.tabbar,.sq,.cnt>div,.stip,.btn:not(.gh),.glass{box-shadow:none!important}
+#shell .btn.gh,.btn.gh{box-shadow:inset 0 0 0 1px #c9d2e8!important}
+#shell .btn.gh.w,.btn.gh.w{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important}
+#shell .tabbar{border:1px solid #e3e8f4}
+/* grade boxes: flat, same rounding on every row, grey line to tell them from the row (Jojo 14/12) */
+#shell input.in[data-a=score]{border-radius:12px!important;border:1px solid #c3cadb!important;background:#f1f3f8!important;box-shadow:none!important}
+#shell input.in[data-a=score][style*="fff9e3"]{background:#fff9e3!important;border-color:var(--gold)!important}
+/* admin class tiles square; Remind / Cover row buttons text 20% smaller (Jojo 14/12) */
+#shell .hm a{border-radius:0!important}
+#shell .row .btn.sm{font-size:10.5px}
+/* sticky action bars: no background card, button as wide as the cards (Jojo 14/12) */
+#shell .stick{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
 
 /* canvas snapshot: whole screen unrolled, nav at the bottom */
 body{min-height:0;background:#dfe5f3}
