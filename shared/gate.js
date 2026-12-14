@@ -3,7 +3,7 @@
    - state "locked"  : lock screen, nothing is deleted (reversible)
    - state "wiped"   : lock screen, and the lock page clears caches, service worker and saved data on this device
    - lockAt <time>   : same as wiped once that moment passes (the link stops working for everyone)
-   - requireCode     : a valid, un-revoked invite code must be entered first
+   - requireCode     : a valid, un-revoked invite code must be entered first (with the Worker, the server tracks devices per code)
    Offline: the last gate.json seen is kept, and lockAt is still enforced from the device clock.
    If it has never been online with a gate.json, it stays open. No tokens, no secrets here. */
 (function () {
@@ -32,6 +32,9 @@
     if (g.state === 'locked') return cb('locked');
     if (g.lockAt && now() >= Date.parse(g.lockAt)) return cb('expired');
     if (!g.requireCode) return cb(null);
+    if (g.server) { // Worker mode: the server knows which devices hold a valid code
+      return fetch('/api/check', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) { cb(j.ok ? null : (j.why || 'code')); }, function () { cb(null); });
+    }
     var c = get(PK); if (!c) return cb('code');
     sha((g.salt || '') + ':' + c).then(function (h) {
       var m = (g.codes || []).filter(function (x) { return x.h === h; })[0];
@@ -43,7 +46,7 @@
   if (cached) {
     if (cached.state === 'wiped' || cached.state === 'locked') return stop(cached.state);
     if (cached.lockAt && now() >= Date.parse(cached.lockAt)) return stop('expired');
-    if (cached.requireCode && !get(PK)) return stop('code');
+    if (cached.requireCode && !cached.server && !get(PK)) return stop('code');
   }
   function check() {
     fetch('/gate.json?t=' + now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {

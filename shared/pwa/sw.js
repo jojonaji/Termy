@@ -1,7 +1,7 @@
 /* Termy service worker: whole site works offline once visited.
    Pages: network first, fall back to the cached copy of that page, else to the cached app.
    Static files (icons, fonts, images): cache first. Bump VERSION on breaking changes. */
-const VERSION = 'termy-v5';
+const VERSION = 'termy-v6';
 const SHELL = ['/app', '/m', '/', '/app/manifest.webmanifest', '/locked.html', '/apple-touch-icon.png', '/app/icon-192.png', '/app/icon-512.png', '/assets/mark.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) => fetch(u).then(clean).then((r) => { if (r.ok) return c.put(u === '/' ? self.location.origin + '/' : self.location.origin + u, r); }).catch(() => {})))).then(() => self.skipWaiting()));
@@ -16,7 +16,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.pathname === '/gate.json' || /^\/hq(\/|$)/.test(url.pathname)) return; // always live: access gate and staff console
+  if (url.pathname === '/gate.json' || /^\/(hq|api)(\/|$)/.test(url.pathname)) return; // always live: access gate and staff console
   if (req.mode === 'navigate') {
     const key = pageKey(req.url);
     e.respondWith(fetch(req).then((res) => { if (res.ok) { clean(res.clone()).then((copy) => caches.open(VERSION).then((c) => c.put(key, copy))); } return res; })

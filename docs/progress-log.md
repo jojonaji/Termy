@@ -104,3 +104,10 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Added `boarding/index.html`: a separate hostel-master app, not part of the website build and not deployed. Morning, prep and night roll calls (here, late, absent, exeat, sick bay), per-pupil remarks with quick phrases and a weekly "remarks done" ring, meal tickets and swipes (scan or type an ID, double swipes and empty tickets blocked, special diets flagged, guest meals), pocket-money wallets (deposit, spend, daily limit with override, lock). Two houses, 48 made-up pupils.
 - Records live in the browser. 29 browser checks pass on a phone-sized screen; not tested on a real phone or with a real card scanner.
 - Next: decide how it joins the main product (separate login, roles, parent view of remarks and wallet).
+
+## 14/12/2026: Worker for the gate
+
+- Added `worker/index.js` (Cloudflare Worker in front of the static site) and `docs/worker-setup.md`. Instant lock, server-enforced expiry and wipe, invite codes limited to a number of devices, brute-force slowdown. Falls back to the static site on any error or without KV.
+- HQ publishes through the Worker when given the admin key and shows devices used per code with reset.
+- Fixed: the service worker was caching `/api/check` (stale "allowed" answers); now excluded, service worker v6.
+- 41 unit checks, plus end-to-end runs in the real Workers runtime (wrangler dev): lock, panic, expiry, codes, revoke, reset, HQ to Worker. Not yet run on the live Cloudflare account: KV and ADMIN_KEY still need to be set up (docs/worker-setup.md).

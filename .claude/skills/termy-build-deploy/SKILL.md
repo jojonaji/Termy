@@ -71,3 +71,11 @@ The mobile app artifact is https://claude.ai/artifact/EuZkFqswxSuLPaGgSbBEQF.
 - End of prototype: `python3 -I deploy/build_site.py && python3 -I deploy/tombstone.py --yes`, then push. Every URL becomes the "removed" page and installed copies delete themselves. Bring it back by running `build_site.py` again.
 - Gate tests: serve `deploy/site`, then run the scratchpad `gatetest.js` pattern (edit `deploy/site/gate.json`, assert redirects, wipe, offline, codes). `hq/index.html` is a single file; edit it directly.
 - Not yet possible without a backend: counting devices per code, instant lock (needs the Cloudflare Worker + KV), real login for `/hq` (use Cloudflare Access, free for up to 50 users).
+
+## Cloudflare Worker for the gate (14/12)
+
+- `worker/index.js` runs first on every request (`run_worker_first: true` in `wrangler.jsonc`) and falls back to the static site on any error or when no KV is bound. With KV `GATE` and secret `ADMIN_KEY` it gives instant lock, server-side expiry (refuses pages with 403, serves a self-destruct service worker when wiped or expired) and invite codes tied to devices by an HttpOnly cookie (max devices per code). Setup steps for Jojo: `docs/worker-setup.md`.
+- HQ switches to "Instant (Worker)" when given the admin key (kept in the admin's browser only).
+- Never cache `/api/*` or `/gate.json` in the service worker (v6 excludes them).
+- Tests: `node worker/worker.test.mjs`; real runtime: `cd worker && npx wrangler dev -c wrangler.test.jsonc --local --port 8790 --var ADMIN_KEY:test...` (stop the process you started afterwards).
+- Android install: Chrome, open /app, menu, Install app. Not yet tried on a real Android phone.

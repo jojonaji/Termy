@@ -33,7 +33,7 @@ button:hover{background:var(--gold);color:var(--navy)}
 </div></main>
 <script>
 (function(){
-var q=new URLSearchParams(location.search),why=q.get('why')||'locked',from=q.get('from')||'/';
+var q=new URLSearchParams(location.search),why=q.get('why')||'locked',from=q.get('from')||(/^\/locked/.test(location.pathname)?'/':location.pathname+location.search+location.hash);
 if(from.charAt(0)!=='/'||from.charAt(1)==='/'||from.indexOf('\\')>-1||/^\/locked/.test(from))from='/';
 var PK='termy.pass',GK='termy.gate';
 var IC={lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',key:'<path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>'};
@@ -66,7 +66,7 @@ gate().then(function(g){
   if(g&&g.state==='wiped')wipe();
 });
 // lifted from HQ: go back in by itself
-if(!isCode)setInterval(function(){gate().then(function(g){if(ok(g)&&!(g.requireCode&&!get(PK))){try{localStorage.setItem(GK,JSON.stringify(g));}catch(e){}location.replace(from);}});},20000);
+if(!isCode)setInterval(function(){gate().then(function(g){if(ok(g)&&!(g.requireCode&&!g.server&&!get(PK))&&!(g.requireCode&&g.server&&isCode)){try{localStorage.setItem(GK,JSON.stringify(g));}catch(e){}location.replace(from);}});},20000);
 document.getElementById('f').addEventListener('submit',function(e){
   e.preventDefault();
   var err=document.getElementById('err'),raw=document.getElementById('code').value,c=raw.toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -75,6 +75,7 @@ document.getElementById('f').addEventListener('submit',function(e){
   gate().then(function(g){
     if(!g){err.textContent='Could not reach Termy. Check your connection and try again.';return;}
     if(!ok(g)){location.replace('/locked.html?why='+(g.state==='wiped'?'wiped':g.state==='locked'?'locked':'expired'));return;}
+    if(g.server){return fetch('/api/redeem',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c}),credentials:'same-origin'}).then(function(r){return r.json();}).then(function(j){if(j.ok){location.replace(from);return;}err.textContent=j.why==='limit'?'This code is already used on the maximum number of devices.':j.why==='slow'?'Too many tries. Wait an hour and try again.':'That code is not valid.';},function(){err.textContent='Could not reach Termy. Try again.';});}
     return sha((g.salt||'')+':'+c).then(function(h){
       var m=(g.codes||[]).filter(function(x){return x.h===h;})[0];
       if(!m||m.revoked||(m.exp&&Date.now()>=Date.parse(m.exp))){err.textContent='That code is not valid.';return;}

@@ -1,12 +1,17 @@
-// Cloudflare Workers (static assets only): serves the built site in deploy/site.
+// Cloudflare Workers: the Worker in worker/index.js sits in front of the static site in deploy/site.
 // Build: python3 deploy/build_site.py   Deploy: npx wrangler deploy
+// Instant lock, expiry and device-limited invite codes switch on once a KV namespace is bound as "GATE"
+// (see docs/worker-setup.md). Without it the Worker just passes every request to the static site.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "termy",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./deploy/site",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   }
 }
