@@ -265,12 +265,13 @@ show();
 """
 
 exec(open('mobile/extra.py').read())
+FLATM = '/* no drop shadows (Jojo 14/12) */\n.mbar,.mcard,.bC,.bc,.core,.cell,.plan,.calc,.demo form,.gi{box-shadow:none!important}\n.rng::-webkit-slider-thumb{box-shadow:none!important}\n.rng::-moz-range-thumb{box-shadow:none!important}\n'
 exec(open('mobile/shad_m.py').read())
 exec(open('mobile/menu_m.py').read())
 exec(open('mobile/bento_m.py').read())
 html=('<title>Termy Mobile Site</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'
  '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=DM+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">\n'
- '<style>'+CSS+'</style>\n'
+ '<style>'+CSS+'</style>\n<style>'+FLATM+'</style>\n'
  '<header class="top"><a href="#home" aria-label="Termy home"><img src="@@LOGO@@" alt="Termy"></a><button class="menu-btn" id="mb" type="button" aria-label="Open menu">Menu</button></header>\n'
  '<div class="menu" id="menu" hidden role="dialog" aria-label="Menu"><div class="mwrap"><button class="mbar" id="mx" type="button" aria-label="Close menu"><span class="xc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="xl">Close</span></button><div class="mcard"><nav><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#team">Team</a><a href="#contact">Contact</a></nav><div class="msub"><a href="#teacher">Teacher access</a><a href="#login">Admin log in</a><a href="#contact">Book a demo</a></div></div></div></div>\n'
  '<main>'+HOME+PRICING+ABOUT+TEAM.replace('@@PEOPLE@@',people_cards())+CONTACT+LOGIN+'</main>\n'+FOOT+'\n<script>'+JS+'</script>\n<script>'+JS2+'</script>\n')

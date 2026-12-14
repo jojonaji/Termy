@@ -83,6 +83,8 @@ input.in,.in,select.in,textarea.in{border-radius:12px}
 :root{--sh:0 0 0 0 transparent}
 .btn:not(.gh),.bell,.g>.c,.g>a.c,.g>div,.card,.cnt>div,.mk.oP,.mk.oA,.mk.oL,.qc,.scard,.sc-in,.tab.on,.step.on,.sdd-t,.dlg .btn:not(.gh),.g>.c.bl,.g>.c.nv2,.sq,.sq.w,.sq.gd,.sq.n,.sq.gr,.sq.rd,a.nv.on .sq,.glass,.in,.hm,.c{box-shadow:none!important}
 .btn.gh{box-shadow:inset 0 0 0 1px #e4e4e7!important}.btn.gh.w{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important}.btn.gh.dng{box-shadow:inset 0 0 0 1px #b3261e!important}
+/* NO SHADOWS, overlays and marketing included (Jojo 14/12). Hover may lift. */
+.toast,.dlg,.sdd-m,.dp,.sc-sw i,.sw::after,.ttg,.sb,.si,.ss,.sm,.stt.on,.sdl,.sto,.scal,.cc,.glass-sm,.glass.rv,form.glass,.bn:not(:hover),.bw:not(:hover),a.btn-blue:not(:hover),a.gbtn:not(:hover),.cht .pt{box-shadow:none!important}
 /* unread markers: round dots */
 .dot{border-radius:50%}
 """

@@ -77,6 +77,10 @@ input:focus,.gin:focus,textarea:focus{outline:none!important;box-shadow:0 0 0 3p
 /* contrast fix 30/11 (audit) */
 .bn .lab{opacity:1!important}
 .bn .chip{background:rgba(13,19,48,.3)!important}
+/* NO SHADOWS, overlays and marketing included (Jojo 14/12). Hover may lift. */
+.toast,.dlg,.sdd-m,.dp,.sc-sw i,.sw::after,.ttg,.sb,.si,.ss,.sm,.stt.on,.sdl,.sto,.scal,.cc,.glass-sm,.glass.rv,form.glass,.bn:not(:hover),.bw:not(:hover),a.btn-blue:not(:hover),a.gbtn:not(:hover),.cht .pt{box-shadow:none!important}
+div[style*="box-shadow"],form[style*="box-shadow"]{box-shadow:none!important}
+.glass:not(.glass-sm){box-shadow:inset 0 1px 0 #fff!important}.ssw i{box-shadow:none!important}
 </style>
 </helmet>
 <div class="pg" ref="{{rootRef}}">
