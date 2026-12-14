@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light">
+<title>Termy HQ</title>
+<link rel="icon" href="/assets/mark.png">
+<style>
+:root{--ink:#16181f;--navy:#0d1330;--blue:#2746fb;--gold:#efbc2c;--mute:#5f6577;--ground:#f4f6fa;--pb:#c9d6fd;--pb2:#dfe8fe;--py:#fbf1c7;--green:#0a7a4b;--red:#b3261e;--amber:#8a6300;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--navy);font:14px/1.5 'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Sans',system-ui,sans-serif;letter-spacing:-.04em;margin:0}
+h1{font-size:30px;line-height:34px;font-weight:800}h2{font-size:18px;font-weight:700;letter-spacing:-.03em}h3{font-size:15px;font-weight:700;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.sg{font-family:'Space Grotesk',ui-monospace,monospace}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{background:#fff;border-right:1px solid #eceef4;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+.brand{font:800 22px/1 'DM Sans',system-ui,sans-serif;letter-spacing:-.04em;padding:4px 10px 2px}.brand i{font-style:normal;color:var(--blue)}
+.staff{margin:2px 10px 18px;font:600 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;color:var(--mute)}
+.nv{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;font-weight:600;color:#3d4256;transition:background .35s var(--ease),color .35s var(--ease)}
+.nv:hover{background:var(--ground)}.nv.on{background:var(--ink);color:#fff}
+.ng{margin:16px 12px 4px;font:600 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;color:var(--mute)}
+.side .foot{margin-top:auto;padding:12px;font-size:12px;color:var(--mute)}
+main{padding:28px max(24px,3vw) 80px;min-width:0}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.eb{font:600 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;color:var(--mute);margin-bottom:8px;text-transform:uppercase}
+.sub{color:var(--mute)}
+.card{background:#fff;border-radius:20px;padding:18px 20px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.gm{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.kp{border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.kp:nth-child(1){background:var(--pb2)}.kp:nth-child(2){background:var(--py)}.kp:nth-child(3){background:var(--pb)}.kp:nth-child(4){background:var(--ink);color:#fff}
+.kp .lb{font:600 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;color:#3d4256;display:flex;gap:8px;align-items:center}.kp:nth-child(4) .lb{color:#c9ccd8}
+.kp:nth-child(4) .lb svg{color:var(--gold)}
+.kp b{font:800 34px/1 'DM Sans',sans-serif;letter-spacing:-.05em}.kp .s{font-size:13px;color:#454b5c}.kp:nth-child(4) .s{color:#c9ccd8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;border:1px solid transparent;background:var(--ink);color:#fff;font-weight:600;font-size:13px;white-space:nowrap;transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
+.btn:hover{background:var(--gold);color:var(--navy)}.btn:active{transform:scale(.98)}
+.btn.gh{background:#fff;border-color:#e2e5ee;color:var(--ink)}.btn.gh:hover{background:var(--ground);color:var(--ink)}
+.btn.bl{background:var(--blue)}.btn.bl:hover{background:var(--gold);color:var(--navy)}
+.btn.dn{background:#fef1f0;color:var(--red);border-color:#f8cfcb}.btn.dn:hover{background:var(--red);color:#fff}
+.btn.sm{height:32px;padding:0 12px;font-size:12px}.btn[disabled]{opacity:.45;pointer-events:none}
+.tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font:600 12px/1 'Instrument Sans',sans-serif;white-space:nowrap}
+.t-g{background:#ecfdf3;color:var(--green)}.t-r{background:#fef1f0;color:var(--red)}.t-y{background:#fff8e6;color:var(--amber)}.t-b{background:var(--pb2);color:#1a35c8}.t-n{background:#eef0f5;color:#454b5c}.t-k{background:var(--ink);color:#fff}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 4px}
+.tbl th{text-align:left;font:600 11px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;color:var(--mute);padding:6px 12px;text-transform:uppercase}
+.tbl td{padding:12px;background:#fff;vertical-align:middle}.tbl td:first-child{border-radius:14px 0 0 14px}.tbl td:last-child{border-radius:0 14px 14px 0}
+.tbl tr.r{cursor:pointer}.tbl tr.r:hover td{background:#fafbfd}
+.nm{font-weight:700}.nm small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.tab{height:34px;padding:0 14px;border-radius:999px;border:1px solid #e2e5ee;background:#fff;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+input,select,textarea{font:inherit;color:var(--navy);height:40px;border-radius:12px;border:1px solid #e2e5ee;background:#fff;padding:0 12px;width:100%;outline:none}
+textarea{height:80px;padding:10px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--pb2)}
+label.f{display:grid;gap:6px;font-weight:600;font-size:13px}label.f small{font-weight:500;color:var(--mute)}
+.row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}.wr{flex-wrap:wrap}.gap6{gap:6px}
+.sw{position:relative;width:44px;height:26px;border-radius:999px;background:#d5d9e4;border:0;padding:0;flex:none;transition:background .35s var(--ease)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .35s var(--ease)}
+.sw.on{background:var(--ink)}.sw.on::after{transform:translateX(18px)}.sw[disabled]{opacity:.4;pointer-events:none}
+.seg{display:inline-grid;grid-auto-flow:column;gap:4px;background:#eef0f5;border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;height:34px;padding:0 16px;border-radius:999px;font-weight:600;font-size:13px}.seg button.on{background:var(--ink);color:#fff}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--p)*1%),#e8ebf3 0);display:grid;place-items:center;flex:none}
+.ring span{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 15px/1 'DM Sans',sans-serif}
+.bar{height:8px;border-radius:99px;background:#e8ebf3;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.step{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid #f0f2f7}.step:first-child{border-top:0}
+.ck{width:26px;height:26px;border-radius:50%;border:2px solid #cfd4e2;background:#fff;display:grid;place-items:center;flex:none;color:#fff;padding:0}
+.ck.on{background:var(--green);border-color:var(--green)}
+.step .t{flex:1;min-width:0}.step b{display:block}
+.fr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #f0f2f7}.fr:first-child{border-top:0}
+.dt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dt input{width:auto;height:34px;font-size:13px}
+.plan{border:2px solid transparent;background:#fff;border-radius:20px;padding:16px;text-align:left;display:grid;gap:4px}
+.plan.on{border-color:var(--ink)}.plan b{font:800 18px/1 'DM Sans',sans-serif;letter-spacing:-.03em}
+.steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:6px;border-radius:9px;background:#dfe3ee}.steps i.on{background:var(--ink)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.mx{width:100%;border-collapse:separate;border-spacing:0 3px}.mx th{font:600 11px/1.2 'Instrument Sans',sans-serif;color:var(--mute);padding:6px 4px;text-align:center}.mx th:first-child,.mx td:first-child{text-align:left}
+.mx td{background:#fff;padding:8px 4px;text-align:center}.mx td:first-child{border-radius:12px 0 0 12px;padding-left:12px;font-weight:700}.mx td:last-child{border-radius:0 12px 12px 0}
+.cell{width:34px;height:28px;border-radius:9px;border:0;background:#eef0f5;color:#8a90a3;display:inline-grid;place-items:center;padding:0}.cell.on{background:var(--ink);color:#fff}.cell.sc{background:#fff8e6;color:var(--amber)}.cell.en{background:#fef1f0;color:var(--red)}.cell.lk{background:transparent;color:#c2c6d3;pointer-events:none}
+.code{font:700 15px 'Space Grotesk',monospace;letter-spacing:.1em}
+dialog{border:0;border-radius:24px;padding:24px;max-width:460px;width:calc(100% - 32px);box-shadow:0 30px 80px -30px rgba(13,19,48,.45)}dialog::backdrop{background:rgba(13,19,48,.4)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:all .5s var(--ease);z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.note{background:#fff8e6;border-radius:14px;padding:12px 14px;color:#6b4d00;display:flex;gap:10px;align-items:flex-start}.note.b{background:var(--pb2);color:#1a2a80}.note.r{background:#fef1f0;color:#8a1c14}
+.pre{background:var(--ink);color:#e9ecf6;border-radius:14px;padding:12px 14px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow:auto;white-space:pre}
+.big{width:100%;height:56px;font-size:15px}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.gm{grid-template-columns:1fr}}
+@media (max-width:860px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px;gap:4px;border-right:0;border-bottom:1px solid #eceef4}.brand,.staff,.ng,.side .foot{display:none}.nv{white-space:nowrap}.g2,.g3{grid-template-columns:1fr}.tbl .hm{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main id="main"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script>
+/* Termy HQ: staff console for Termy itself (not for principals or teachers).
+   Prototype: records live in this browser (export/import below) until the Cloudflare Worker + database backend exists.
+   Icons: Lucide (ISC). No tokens or personal data in this file. */
+var IC={"layout-dashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />","school":"<path d=\"M14 22v-4a2 2 0 1 0-4 0v4\" /><path d=\"m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10\" /><path d=\"M18 5v17\" /><path d=\"m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6\" /><path d=\"M6 5v17\" /><circle cx=\"12\" cy=\"9\" r=\"2\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />","toggle-right":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"6\" ry=\"6\" /><circle cx=\"16\" cy=\"12\" r=\"2\" />","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"m9 12 2 2 4-4\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","lock-open":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 9.9-1\" />","key-round":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","log-out":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" /><polyline points=\"16 17 21 12 16 7\" /><line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" />","search":"<circle cx=\"11\" cy=\"11\" r=\"8\" /><path d=\"m21 21-4.3-4.3\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><polyline points=\"12 6 12 12 16 14\" />","calendar-clock":"<path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\" /><path d=\"M16 2v4\" /><path d=\"M8 2v4\" /><path d=\"M3 10h5\" /><path d=\"M17.5 17.5 16 16.3V14\" /><circle cx=\"16\" cy=\"16\" r=\"6\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />","trash-2":"<path d=\"M3 6h18\" /><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /><line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /><line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" />","download":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><polyline points=\"7 10 12 15 17 10\" /><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" />","upload":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><polyline points=\"17 8 12 3 7 8\" /><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\" />","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /><path d=\"m21.854 2.147-10.94 10.939\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /><path d=\"M2 12h20\" />","rocket":"<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\" /><path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\" /><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\" /><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" />","archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" /><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" /><path d=\"M10 12h4\" />","power":"<path d=\"M12 2v10\" /><path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\" />","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" />","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","file-text":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" /><path d=\"M14 2v4a2 2 0 0 0 2 2h4\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />","wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />","settings":"<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m9 12 2 2 4-4\" />","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m4.9 4.9 14.2 14.2\" />","megaphone":"<path d=\"m3 11 18-5v12L3 14v-3z\" /><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\" />","hourglass":"<path d=\"M5 22h14\" /><path d=\"M5 2h14\" /><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />","sliders-horizontal":"<line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" /><line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" /><line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" /><line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" /><line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" /><line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" /><line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" /><line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" /><line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />","ticket":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" /><path d=\"M13 5v2\" /><path d=\"M13 17v2\" /><path d=\"M13 11v2\" />","map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" /><path d=\"M15 5.764v15\" /><path d=\"M9 3.236v15\" />"};
+var $=function(s,r){return (r||document).querySelector(s)};
+function ic(n,s){return '<svg width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[n]||'')+'</svg>'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var DAY=864e5;
+/* ---------- time: every schedule is West Africa Time (UTC+1, no daylight saving) ---------- */
+function watIso(local){return local?new Date(local+':00+01:00').toISOString():null}
+function toLocalInput(iso){if(!iso)return '';var d=new Date(Date.parse(iso)+36e5);return d.toISOString().slice(0,16)}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmt(iso,withTime){if(!iso)return 'Not set';var d=new Date(Date.parse(iso)+36e5),s=d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear();return withTime?s+', '+('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2)+' WAT':s}
+function dateIso(ymd){return ymd?new Date(ymd+'T00:00:00+01:00').toISOString():null}
+function ymdOf(ms){return new Date(ms+36e5).toISOString().slice(0,10)}
+function rel(iso){if(!iso)return '';var d=Date.parse(iso)-Date.now(),a=Math.abs(d),u=a<36e5?[Math.round(a/6e4),'min']:a<DAY?[Math.round(a/36e5),'h']:[Math.round(a/DAY),'d'];return d>0?'in '+u[0]+' '+u[1]:u[0]+' '+u[1]+' ago'}
+function naira(n){return '₦'+Math.round(n).toLocaleString('en-NG')}
+/* ---------- catalogue ---------- */
+var FEATS=[
+ {k:'attendance',n:'Daily attendance',core:1,plans:['Starter','School','Network']},
+ {k:'import',n:'Excel import',plans:['Starter','School','Network']},
+ {k:'grades',n:'Grades',plans:['School','Network']},
+ {k:'reports',n:'Report cards',plans:['School','Network']},
+ {k:'exams',n:'Exam papers',plans:['School','Network']},
+ {k:'timetable',n:'Timetable',plans:['School','Network']},
+ {k:'stats',n:'Statistics and term history',plans:['School','Network']},
+ {k:'notes',n:'Teacher notes',plans:['School','Network']},
+ {k:'alerts',n:'Parent alerts (WhatsApp)',plans:[],tip:'Pilot feature'},
+ {k:'multi',n:'Several campuses in one view',plans:['Network']},
+ {k:'boarding',n:'Boarding module',plans:[],locked:1,tip:'Built separately, not part of the product yet'}
+];
+var PLANS={Starter:{p:'Free',d:'Up to 60 pupils. Daily attendance and Excel import.',rate:0},School:{p:'₦1,500',d:'Per pupil, per term. Grades, report cards, timetable, statistics.',rate:1500},Network:{p:'Custom',d:'Several campuses, roll-up, on-site onboarding.',rate:1500}};
+var COUNTRIES={'Nigeria':['Lagos','Abuja (FCT)','Rivers','Kano','Oyo','Enugu','Kaduna','Ogun','Delta','Anambra','Edo','Other'],'Ghana':['Greater Accra','Ashanti','Other'],'Kenya':['Nairobi','Mombasa','Other'],'Rwanda':['Kigali','Other'],'Sierra Leone':['Western Area','Other'],'South Africa':['Gauteng','Western Cape','Other'],'Other':['Other']};
+var STATUS={lead:['Lead','t-n'],onboarding:['Onboarding','t-b'],pilot:['Pilot','t-y'],live:['Live','t-g'],suspended:['Suspended','t-r'],offboarding:['Offboarding','t-y'],archived:['Archived','t-n']};
+var ONB=[['agreement','Agreement signed','Service agreement on file.'],['invoice','First invoice sent','Bank transfer, before the term starts. Skip for Starter.'],['profile','School profile verified','Name, address, class list and term dates confirmed.'],['admin','Admin account created','Principal or bursar signed in with their class code.'],['import','Pupils and teachers imported','From the school’s Excel sheets.'],['classes','Classes and timetable set up','Teachers have class codes.'],['training','Training call done','One call for the admin, one for teachers.'],['alerts','Parent alerts connected','WhatsApp sender approved. Optional.',1],['golive','Go-live date confirmed','Everyone knows the first register day.']];
+var OFF=[['notice','Notice received in writing','Reason and date recorded.'],['export','Data export handed over','Pupils, attendance and grades as Excel and PDF.'],['readonly','Switched to read-only','Teachers can look, not mark.'],['revoke','Access revoked','Class codes and admin sign-ins ended.'],['retention','Deletion date agreed','These are children’s records: agree return or deletion with the school.'],['delete','Data deleted and confirmed in writing','Check retention rules with a Nigerian data-protection lawyer.']];
+/* ---------- data ---------- */
+var KEY='termy.hq.v1',CFG='termy.hq.cfg';
+function uid(){return 's'+Math.random().toString(36).slice(2,8)}
+function emptySteps(list){var o={};list.forEach(function(x){o[x[0]]={done:false,at:null}});return o}
+function featDefaults(plan){var f={};FEATS.forEach(function(x){f[x.k]={on:x.plans.indexOf(plan)>-1,from:null,to:null}});return f}
+function mk(o){var s={id:uid(),name:'',country:'Nigeria',region:'Lagos',city:'',type:'Primary + Secondary',pupils:0,teachers:0,campuses:1,plan:'School',status:'lead',contact:{name:'',role:'Proprietor',phone:''},goLive:null,suspendAt:null,readOnly:false,enforceTerms:false,graceDays:14,terms:[],notes:'',created:Date.now(),onb:emptySteps(ONB),off:emptySteps(OFF),offReason:'',deleteOn:null};for(var k in o)s[k]=o[k];if(!o.features)s.features=featDefaults(s.plan);return s}
+function doneSteps(s,list,n){list.slice(0,n).forEach(function(x){s[list===ONB?'onb':'off'][x[0]]={done:true,at:Date.now()-DAY*(n+2)}});return s}
+function seed(){
+ var t=Date.now(),terms=function(){return [{name:'First term',from:ymdOf(t-60*DAY),to:ymdOf(t+25*DAY)},{name:'Second term',from:ymdOf(t+60*DAY),to:ymdOf(t+150*DAY)}]};
+ var a=[
+  mk({name:'Bright Future Primary',city:'Ikeja',region:'Lagos',type:'Primary',pupils:420,teachers:22,status:'live',contact:{name:'Mrs Adaeze Obi',role:'Proprietor',phone:'+234 800 555 0101'},terms:terms(),enforceTerms:true}),
+  mk({name:'Hillcrest College',city:'Garki',region:'Abuja (FCT)',type:'Secondary',pupils:880,teachers:51,status:'live',contact:{name:'Mr Tunde Bello',role:'Principal',phone:'+234 800 555 0102'},terms:terms(),enforceTerms:true,notes:'Asked about WhatsApp alerts for JSS 1 to 3.'}),
+  mk({name:'Riverside Nursery and Primary',city:'Port Harcourt',region:'Rivers',type:'Primary',pupils:55,teachers:6,plan:'Starter',status:'live',contact:{name:'Mrs Ibiere Dokubo',role:'Head teacher',phone:'+234 800 555 0103'}}),
+  mk({name:'Savannah Model School',city:'Kano',region:'Kano',type:'Primary + Secondary',pupils:610,teachers:34,status:'pilot',contact:{name:'Alhaji Musa Danjuma',role:'Proprietor',phone:'+234 800 555 0104'},suspendAt:new Date(t+9*DAY).toISOString(),notes:'Pilot ends soon. Invoice not yet paid.',terms:terms()}),
+  mk({name:'Lakeview Group of Schools',city:'Ibadan',region:'Oyo',type:'Primary + Secondary',pupils:1540,teachers:88,campuses:3,plan:'Network',status:'onboarding',goLive:new Date(t+12*DAY).toISOString(),contact:{name:'Dr Folake Adeyemi',role:'Director',phone:'+234 800 555 0105'}}),
+  mk({name:'Cedar Heights Academy',city:'Enugu',region:'Enugu',type:'Secondary',pupils:390,teachers:27,status:'onboarding',goLive:new Date(t+30*DAY).toISOString(),contact:{name:'Mr Chidi Eze',role:'Principal',phone:'+234 800 555 0106'}}),
+  mk({name:'Osu Learning Centre',country:'Ghana',city:'Accra',region:'Greater Accra',type:'Primary',pupils:300,teachers:18,status:'pilot',contact:{name:'Ms Akosua Mensah',role:'Head teacher',phone:'+233 20 555 0107'},terms:terms()}),
+  mk({name:'Karura Ridge School',country:'Kenya',city:'Nairobi',region:'Nairobi',type:'Primary',pupils:260,teachers:15,status:'lead',contact:{name:'Ms Wanjiru Kamau',role:'Director',phone:'+254 700 555 108'}}),
+  mk({name:'Kigali Hills Academy',country:'Rwanda',city:'Kigali',region:'Kigali',type:'Secondary',pupils:340,teachers:21,status:'lead',contact:{name:'Mr Eric Habimana',role:'Principal',phone:'+250 780 555 109'}}),
+  mk({name:'Unity Grammar School',city:'Kaduna',region:'Kaduna',type:'Secondary',pupils:470,teachers:29,status:'offboarding',offReason:'Switching provider',deleteOn:new Date(t+20*DAY).toISOString(),contact:{name:'Mrs Hauwa Sani',role:'Principal',phone:'+234 800 555 0110'}})
+ ];
+ [['Lakeview Group of Schools',3],['Cedar Heights Academy',1]].forEach(function(p){var s=a.filter(function(x){return x.name===p[0]})[0];doneSteps(s,ONB,p[1])});
+ a.filter(function(s){return s.status==='live'||s.status==='pilot'}).forEach(function(s){ONB.forEach(function(x){s.onb[x[0]]={done:true,at:t-90*DAY}})});
+ var u=a[9];doneSteps(u,OFF,3);u.features.attendance.on=true;
+ a[1].features.alerts.on=true;a[1].features.reports.from=new Date(t-3*DAY).toISOString();a[1].features.reports.to=new Date(t+4*DAY).toISOString();
+ a[0].features.exams.on=false;
+ return {schools:a,log:[{t:t-2*DAY,text:'Demo data loaded. These schools are made up.'}]};
+}
+var DB=(function(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.schools)return d}catch(e){}return seed()})();
+var CF=(function(){try{return Object.assign({repo:'',branch:'main',path:'shared/gate.json',token:''},JSON.parse(localStorage.getItem(CFG))||{})}catch(e){return {repo:'',branch:'main',path:'shared/gate.json',token:''}}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function saveCfg(){try{localStorage.setItem(CFG,JSON.stringify(CF))}catch(e){}}
+function log(text){DB.log.unshift({t:Date.now(),text:text});DB.log=DB.log.slice(0,300);save()}
+function school(id){return DB.schools.filter(function(s){return s.id===id})[0]}
+/* ---------- rules ---------- */
+function access(s,t){
+ t=t||Date.now();
+ if(s.status==='archived')return ['blocked','Archived'];
+ if(s.status==='suspended')return ['blocked','Suspended'];
+ if(s.status==='lead')return ['blocked','Not signed up yet'];
+ if(s.suspendAt&&t>=Date.parse(s.suspendAt))return ['blocked','Auto-suspended since '+fmt(s.suspendAt)];
+ if(s.status==='offboarding')return s.off.revoke.done?['blocked','Access revoked']:['readonly','Offboarding: read-only'];
+ if(s.readOnly)return ['readonly','Read-only switch is on'];
+ if(s.enforceTerms&&s.terms.length){var inTerm=s.terms.some(function(x){return t>=Date.parse(dateIso(x.from))&&t<Date.parse(dateIso(x.to))+(1+(+s.graceDays||0))*DAY});if(!inTerm)return ['readonly','Between terms, grace period over']}
+ if(s.status==='onboarding')return ['setup','Setup mode: school admin only'];
+ return ['full','Full access'];
+}
+var ACC={full:['Full access','t-g'],readonly:['Read-only','t-y'],blocked:['Blocked','t-r'],setup:['Setup mode','t-b']};
+function fstate(s,k,t){t=t||Date.now();var f=s.features[k],d=FEATS.filter(function(x){return x.k===k})[0];if(d.locked)return 'lk';if(!f.on)return 'off';if(f.from&&t<Date.parse(f.from))return 'sc';if(f.to&&t>=Date.parse(f.to))return 'en';return 'on'}
+function progress(s,which){var L=which==='off'?OFF:ONB,st=which==='off'?s.off:s.onb,req=L.filter(function(x){return !x[3]&&!(s.plan==='Starter'&&x[0]==='invoice')}),d=req.filter(function(x){return st[x[0]].done}).length;return Math.round(100*d/req.length)}
+function perTerm(s){return s.plan==='Starter'?0:s.pupils*PLANS[s.plan].rate}
+function attention(){
+ var out=[],t=Date.now();
+ DB.schools.forEach(function(s){
+  if(s.suspendAt&&Date.parse(s.suspendAt)>t&&Date.parse(s.suspendAt)-t<14*DAY)out.push([s,'t-r','clock','Auto-suspends '+rel(s.suspendAt)+' ('+fmt(s.suspendAt)+')']);
+  if(s.status==='onboarding'&&s.goLive&&Date.parse(s.goLive)-t<21*DAY&&progress(s,'onb')<70)out.push([s,'t-y','rocket','Go-live '+rel(s.goLive)+' but only '+progress(s,'onb')+'% ready']);
+  if(s.status==='offboarding'&&s.deleteOn&&!s.off.delete.done&&Date.parse(s.deleteOn)-t<30*DAY)out.push([s,'t-y','trash-2','Agreed deletion date '+fmt(s.deleteOn)+' ('+rel(s.deleteOn)+')']);
+  FEATS.forEach(function(f){var x=s.features[f.k];if(x&&x.on&&x.to&&Date.parse(x.to)>t&&Date.parse(x.to)-t<7*DAY)out.push([s,'t-b','calendar-clock',f.n+' switches off '+rel(x.to)])});
+  var a=access(s);if(s.status==='live'&&a[0]==='readonly')out.push([s,'t-y','lock',a[1]]);
+ });
+ return out;
+}
+/* ---------- chrome ---------- */
+var NAV=[['#/','Overview','layout-dashboard'],['g','SCHOOLS'],['#/schools','All schools','school'],['#/onboard','Onboard a school','plus'],['#/features','Feature access','toggle-right'],['g','DEMO'],['#/demo','Demo control','shield-check'],['g','TEAM'],['#/log','Activity log','activity'],['#/data','Backup and import','download']];
+function side(r){return '<div class="brand">Termy<i>.</i></div><div class="staff">HQ · STAFF ONLY</div>'+NAV.map(function(n){return n[0]==='g'?'<div class="ng">'+n[1]+'</div>':'<a class="nv'+(('#'+r)===n[0]||(n[0]==='#/schools'&&/^\/school\//.test(r))?' on':'')+'" href="'+n[0]+'">'+ic(n[2],18)+n[1]+'</a>'}).join('')+'<div class="foot">Prototype. Records live in this browser until the HQ backend is set up. Times are West Africa Time.</div>'}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2600)}
+function ask(title,body,okLabel,fn,danger){var d=$('#dlg');d.innerHTML='<h2>'+esc(title)+'</h2><p class="sub">'+body+'</p><div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn gh" data-act="dclose">Cancel</button><button class="btn'+(danger?' dn':'')+'" data-act="dok">'+esc(okLabel)+'</button></div>';ask.fn=fn;d.showModal()}
+/* ---------- views ---------- */
+function stag(s){var x=STATUS[s.status];return '<span class="tag '+x[1]+'">'+x[0]+'</span>'}
+function atag(s){var a=access(s),x=ACC[a[0]];return '<span class="tag '+x[1]+'">'+x[0]+'</span>'}
+function vOverview(){
+ var live=DB.schools.filter(function(s){return s.status==='live'}),on=DB.schools.filter(function(s){return s.status==='onboarding'}),active=DB.schools.filter(function(s){return s.status==='live'||s.status==='pilot'});
+ var pup=active.reduce(function(a,s){return a+s.pupils},0),bill=live.reduce(function(a,s){return a+perTerm(s)},0),att=attention();
+ var byC={};active.forEach(function(s){byC[s.country]=(byC[s.country]||0)+1});
+ var stages=['lead','onboarding','pilot','live','offboarding'];
+ return '<div class="hd"><div><div class="eb">Termy HQ</div><h1>Schools across Nigeria and Africa</h1></div><a class="btn" href="#/onboard">'+ic('plus',16)+'Onboard a school</a></div>'+
+ '<div class="grid g4"><div class="kp"><span class="lb">'+ic('school',15)+'LIVE SCHOOLS</span><b>'+live.length+'</b><span class="s">'+DB.schools.filter(function(s){return s.status==='pilot'}).length+' more in pilot</span></div>'+
+ '<div class="kp"><span class="lb">'+ic('rocket',15)+'ONBOARDING</span><b>'+on.length+'</b><span class="s">'+DB.schools.filter(function(s){return s.status==='lead'}).length+' leads waiting</span></div>'+
+ '<div class="kp"><span class="lb">'+ic('users',15)+'PUPILS ON TERMY</span><b>'+pup.toLocaleString('en-NG')+'</b><span class="s">live and pilot schools</span></div>'+
+ '<div class="kp"><span class="lb">'+ic('wallet',15)+'BILLED PER TERM</span><b>'+naira(bill)+'</b><span class="s">live schools, in naira</span></div></div>'+
+ '<div class="grid gm" style="margin-top:12px"><div class="card"><div class="row sp"><h2>Needs attention</h2><span class="tag '+(att.length?'t-y':'t-g')+'">'+(att.length?att.length+' to look at':'All clear')+'</span></div>'+
+ (att.length?att.map(function(a){return '<a class="step" href="#/school/'+a[0].id+'"><span class="tag '+a[1]+'" style="padding:0 7px">'+ic(a[2],14)+'</span><div class="t"><b>'+esc(a[0].name)+'</b><span class="sub">'+esc(a[3])+'</span></div>'+ic('chevron-right',16)+'</a>'}).join(''):'<div class="empty">Nothing needs you right now.</div>')+'</div>'+
+ '<div class="card"><h2>Pipeline</h2><div style="display:grid;gap:10px;margin-top:12px">'+stages.map(function(k){var n=DB.schools.filter(function(s){return s.status===k}).length;return '<div class="row sp"><span class="tag '+STATUS[k][1]+'" style="min-width:104px">'+STATUS[k][0]+'</span><div class="bar" style="flex:1"><i style="width:'+Math.round(100*n/Math.max(1,DB.schools.length))+'%"></i></div><b style="width:20px;text-align:right">'+n+'</b></div>'}).join('')+'</div>'+
+ '<h3 style="margin-top:22px">Active schools by country</h3><div style="display:grid;gap:6px;margin-top:8px">'+Object.keys(byC).map(function(c){return '<div class="row sp"><span>'+esc(c)+'</span><b>'+byC[c]+'</b></div>'}).join('')+'</div></div></div>'
+}
+function vSchools(){
+ var q=(vSchools.q||'').toLowerCase(),st=vSchools.st||'all',list=DB.schools.filter(function(s){return (st==='all'||s.status===st)&&(!q||(s.name+' '+s.city+' '+s.region+' '+s.country).toLowerCase().indexOf(q)>-1)});
+ return '<div class="hd"><div><div class="eb">Schools</div><h1>All schools</h1></div><a class="btn" href="#/onboard">'+ic('plus',16)+'Onboard a school</a></div>'+
+ '<div class="row wr" style="margin-bottom:14px"><div style="position:relative;flex:1;min-width:220px"><input id="q" placeholder="Search name, city, country" value="'+esc(vSchools.q||'')+'" style="padding-left:38px"><span style="position:absolute;left:12px;top:11px;color:var(--mute)">'+ic('search',17)+'</span></div><div class="tabs" style="margin:0">'+['all'].concat(Object.keys(STATUS)).map(function(k){return '<button class="tab'+(st===k?' on':'')+'" data-act="filt" data-v="'+k+'">'+(k==='all'?'All':STATUS[k][0])+'</button>'}).join('')+'</div></div>'+
+ (list.length?'<table class="tbl"><thead><tr><th>School</th><th class="hm">Place</th><th>Status</th><th class="hm">Access now</th><th class="hm">Plan</th><th class="hm">Pupils</th></tr></thead><tbody>'+list.map(function(s){return '<tr class="r" data-go="#/school/'+s.id+'"><td><div class="nm">'+esc(s.name)+'<small>'+esc(s.type)+(s.campuses>1?' · '+s.campuses+' campuses':'')+'</small></div></td><td class="hm">'+esc(s.city)+'<br><span class="sub">'+esc(s.region)+', '+esc(s.country)+'</span></td><td>'+stag(s)+'</td><td class="hm">'+atag(s)+'</td><td class="hm">'+esc(s.plan)+'</td><td class="hm">'+s.pupils.toLocaleString('en-NG')+'</td></tr>'}).join('')+'</tbody></table>':'<div class="card empty">No schools match.</div>')
+}
+function tabsFor(id,cur){return '<div class="tabs">'+[['','Overview','school'],['features','Features','toggle-right'],['access','Access','lock'],['setup',school(id).status==='offboarding'||school(id).status==='archived'?'Offboarding':'Onboarding','file-text']].map(function(t){return '<a class="tab'+(cur===t[0]?' on':'')+'" href="#/school/'+id+(t[0]?'/'+t[0]:'')+'">'+ic(t[2],15)+t[1]+'</a>'}).join('')+'</div>'}
+function vSchool(id,tab){
+ var s=school(id);if(!s)return '<div class="card empty">School not found. <a href="#/schools" style="text-decoration:underline">Back to schools</a></div>';
+ var a=access(s),h='<div class="hd"><div><div class="eb"><a href="#/schools" style="text-decoration:underline">Schools</a> / '+esc(s.country)+'</div><h1>'+esc(s.name)+'</h1><div class="row gap6" style="margin-top:10px">'+stag(s)+atag(s)+'<span class="tag t-n">'+esc(s.plan)+'</span></div></div><div class="row wr">'+actions(s)+'</div></div>'+tabsFor(id,tab);
+ if(tab==='features'){h+='<div class="card"><div class="row sp wr"><div><h2>Features for this school</h2><div class="sub">Switch a feature on or off, or give it a start and end time (West Africa Time).</div></div><button class="btn gh sm" data-act="plandef" data-id="'+s.id+'">Reset to '+esc(s.plan)+' plan</button></div><div style="margin-top:8px">'+FEATS.map(function(f){var x=s.features[f.k],st=fstate(s,f.k),lab={on:['On now','t-g'],off:['Off','t-n'],sc:['Starts '+(x.from?rel(x.from):''),'t-y'],en:['Ended','t-r'],lk:['Coming later','t-n']}[st];
+  return '<div class="fr"><button class="sw'+(x.on?' on':'')+'" data-act="ftog" data-id="'+s.id+'" data-k="'+f.k+'"'+(f.core||f.locked?' disabled':'')+' aria-label="'+esc(f.n)+'"></button><div><b>'+esc(f.n)+'</b> <span class="tag '+lab[1]+'" style="margin-left:6px">'+esc(lab[0])+'</span>'+(f.tip?'<div class="sub">'+esc(f.tip)+'</div>':'')+'</div>'+(f.core||f.locked?'<span></span>':'<div class="dt"><label class="sub">From <input type="datetime-local" data-bind="ffrom" data-id="'+s.id+'" data-k="'+f.k+'" value="'+toLocalInput(x.from)+'"></label><label class="sub">Until <input type="datetime-local" data-bind="fto" data-id="'+s.id+'" data-k="'+f.k+'" value="'+toLocalInput(x.to)+'"></label></div>')+'</div>'}).join('')+'</div></div>'}
+ else if(tab==='access'){h+='<div class="grid gm"><div class="card"><h2>Access right now</h2><div class="row" style="margin:12px 0"><span class="tag '+ACC[a[0]][1]+'" style="height:30px;font-size:13px">'+ACC[a[0]][0]+'</span><span class="sub">'+esc(a[1])+'</span></div>'+
+  '<div class="step"><button class="sw'+(s.readOnly?' on':'')+'" data-act="rotog" data-id="'+s.id+'"></button><div class="t"><b>Read-only switch</b><span class="sub">Teachers can look but not mark registers or enter grades.</span></div></div>'+
+  '<div class="step"><div class="t"><b>Auto-suspend on a date</b><span class="sub">Blocks the whole school at that moment, for example when an invoice is overdue.</span><div class="dt" style="margin-top:8px"><input type="datetime-local" data-bind="suspendAt" data-id="'+s.id+'" value="'+toLocalInput(s.suspendAt)+'"><button class="btn gh sm" data-act="clearsus" data-id="'+s.id+'">Clear</button></div></div></div>'+
+  '<div class="step"><button class="sw'+(s.enforceTerms?' on':'')+'" data-act="termtog" data-id="'+s.id+'"></button><div class="t"><b>Only open during terms</b><span class="sub">Outside a term plus the grace days below, the school becomes read-only.</span><div class="dt" style="margin-top:8px"><label class="sub">Grace days after term <input type="number" min="0" max="90" data-bind="graceDays" data-id="'+s.id+'" value="'+(+s.graceDays||0)+'" style="width:84px"></label></div></div></div></div>'+
+  '<div class="card"><div class="row sp"><h2>Term dates</h2><button class="btn gh sm" data-act="addterm" data-id="'+s.id+'">'+ic('plus',14)+'Add term</button></div>'+(s.terms.length?s.terms.map(function(t,i){return '<div class="step"><div class="t"><input value="'+esc(t.name)+'" data-bind="tname" data-id="'+s.id+'" data-i="'+i+'" style="margin-bottom:8px"><div class="dt"><input type="date" data-bind="tfrom" data-id="'+s.id+'" data-i="'+i+'" value="'+esc(t.from)+'"><input type="date" data-bind="tto" data-id="'+s.id+'" data-i="'+i+'" value="'+esc(t.to)+'"></div></div><button class="btn gh sm" data-act="delterm" data-id="'+s.id+'" data-i="'+i+'" aria-label="Remove term">'+ic('x',14)+'</button></div>'}).join(''):'<div class="empty">No terms added.</div>')+'</div></div>'}
+ else if(tab==='setup'){var off=s.status==='offboarding'||s.status==='archived',L=off?OFF:ONB,st=off?s.off:s.onb,p=progress(s,off?'off':'onb');
+  h+='<div class="grid gm"><div class="card"><div class="row sp"><div class="row"><div class="ring" style="--p:'+p+'"><span>'+p+'%</span></div><div><h2>'+(off?'Offboarding checklist':'Onboarding checklist')+'</h2><div class="sub">'+(off?'Reason: '+esc(s.offReason||'not recorded'):'Go-live: '+fmt(s.goLive))+'</div></div></div></div><div style="margin-top:8px">'+L.map(function(x){var d=st[x[0]];return '<div class="step"><button class="ck'+(d.done?' on':'')+'" data-act="stepdone" data-id="'+s.id+'" data-w="'+(off?'off':'onb')+'" data-k="'+x[0]+'" aria-label="'+esc(x[1])+'">'+(d.done?ic('check',15):'')+'</button><div class="t"><b>'+esc(x[1])+(x[3]?' <span class="tag t-n">Optional</span>':'')+(s.plan==='Starter'&&x[0]==='invoice'?' <span class="tag t-n">Free plan</span>':'')+'</b><span class="sub">'+esc(x[2])+(d.done&&d.at?' · done '+fmt(new Date(d.at).toISOString()):'')+'</span></div></div>'}).join('')+'</div></div>'+
+  '<div class="card" style="align-self:start"><h2>'+(off?'Finish':'Ready to go?')+'</h2>'+(off?'<div class="field" style="margin:12px 0"><label class="f">Agreed deletion date<input type="date" data-bind="deleteOn" data-id="'+s.id+'" value="'+(s.deleteOn?ymdOf(Date.parse(s.deleteOn)):'')+'"></label></div><button class="btn big" data-act="archive" data-id="'+s.id+'" '+(p<100?'disabled':'')+'>'+ic('archive',18)+'Archive school</button><button class="btn gh big" style="margin-top:8px" data-act="reinstate" data-id="'+s.id+'">'+ic('refresh-cw',18)+'Reinstate as live</button>':
+  '<p class="sub">'+(p<100?'Finish the required steps first. '+(100-p)+'% to go.':'Everything required is done.')+'</p><button class="btn big" data-act="golive" data-id="'+s.id+'" '+(p<100||s.status==='live'?'disabled':'')+'>'+ic('rocket',18)+(s.status==='live'?'Already live':'Go live')+'</button>'+(s.status==='onboarding'?'<label class="f" style="margin-top:14px">Go-live date<input type="date" data-bind="goLive" data-id="'+s.id+'" value="'+(s.goLive?ymdOf(Date.parse(s.goLive)):'')+'"></label>':''))+'</div></div>'}
+ else{h+='<div class="grid gm"><div class="card"><h2>School details</h2><div class="grid g2" style="margin-top:14px">'+
+  [['name','School name',s.name],['city','City or town',s.city],['pupils','Pupils',s.pupils,'number'],['teachers','Teachers',s.teachers,'number'],['campuses','Campuses',s.campuses,'number']].map(function(f){return '<label class="f">'+f[1]+'<input type="'+(f[3]||'text')+'" data-bind="f_'+f[0]+'" data-id="'+s.id+'" value="'+esc(f[2])+'"></label>'}).join('')+
+  '<label class="f">Plan<select data-bind="plan" data-id="'+s.id+'">'+Object.keys(PLANS).map(function(p){return '<option'+(p===s.plan?' selected':'')+'>'+p+'</option>'}).join('')+'</select></label></div>'+
+  '<h3 style="margin-top:20px">Contact at the school</h3><div class="grid g3" style="margin-top:10px">'+[['name','Name'],['role','Role'],['phone','Phone']].map(function(f){return '<label class="f">'+f[1]+'<input data-bind="c_'+f[0]+'" data-id="'+s.id+'" value="'+esc(s.contact[f[0]])+'"></label>'}).join('')+'</div>'+
+  '<label class="f" style="margin-top:14px">Notes<textarea data-bind="notes" data-id="'+s.id+'">'+esc(s.notes)+'</textarea></label></div>'+
+  '<div class="card" style="align-self:start"><h2>At a glance</h2><div style="display:grid;gap:10px;margin-top:12px"><div class="row sp"><span class="sub">Billed per term</span><b>'+(s.plan==='Starter'?'Free':s.plan==='Network'&&!s.pupils?'Custom':naira(perTerm(s)))+'</b></div><div class="row sp"><span class="sub">Features on now</span><b>'+FEATS.filter(function(f){return fstate(s,f.k)==='on'}).length+' of '+FEATS.filter(function(f){return !f.locked}).length+'</b></div><div class="row sp"><span class="sub">Added</span><b>'+fmt(new Date(s.created).toISOString())+'</b></div><div class="row sp"><span class="sub">Progress</span><b>'+progress(s,s.status==='offboarding'?'off':'onb')+'%</b></div></div></div></div>'}
+ return h;
+}
+function actions(s){
+ var b='';
+ if(s.status==='suspended')b+='<button class="btn" data-act="setstatus" data-id="'+s.id+'" data-v="live">'+ic('lock-open',16)+'Unsuspend</button>';
+ else if(s.status==='live'||s.status==='pilot'||s.status==='onboarding')b+='<button class="btn gh" data-act="suspend" data-id="'+s.id+'">'+ic('ban',16)+'Suspend</button>';
+ if(s.status==='lead')b+='<button class="btn" data-act="setstatus" data-id="'+s.id+'" data-v="onboarding">'+ic('rocket',16)+'Start onboarding</button>';
+ if(s.status==='onboarding'||s.status==='live'||s.status==='pilot'||s.status==='suspended')b+='<button class="btn dn" data-act="offboard" data-id="'+s.id+'">'+ic('log-out',16)+'Offboard</button>';
+ return b;
+}
+function vFeatures(){
+ return '<div class="hd"><div><div class="eb">Access</div><h1>Feature access</h1><div class="sub">Every school and every feature. Click a cell to switch it. Amber = starts later, red = has ended.</div></div></div>'+
+ '<div class="card" style="overflow-x:auto"><table class="mx"><thead><tr><th>School</th>'+FEATS.map(function(f){return '<th title="'+esc(f.n)+'">'+esc(f.n.replace(' (WhatsApp)','').replace('Statistics and term history','Statistics').replace('Several campuses in one view','Campuses'))+'</th>'}).join('')+'</tr></thead><tbody>'+DB.schools.map(function(s){return '<tr><td><a href="#/school/'+s.id+'">'+esc(s.name)+'</a></td>'+FEATS.map(function(f){var st=fstate(s,f.k);return '<td><button class="cell '+st+'" data-act="ftog" data-id="'+s.id+'" data-k="'+f.k+'" aria-label="'+esc(f.n)+' for '+esc(s.name)+'"'+(f.core?' disabled':'')+'>'+(st==='on'?ic('check',14):st==='sc'?ic('clock',14):st==='en'?ic('x',14):st==='lk'?ic('lock',13):'')+'</button></td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'
+}
+/* ---------- onboarding wizard ---------- */
+var W={step:1,d:null};
+function wInit(){W.step=1;W.d={name:'',country:'Nigeria',region:'Lagos',city:'',type:'Primary + Secondary',pupils:'',teachers:'',campuses:1,cname:'',crole:'Proprietor',cphone:'',plan:'School',goLive:'',features:null,term1:'',term2:''};W.d.features=featDefaults('School')}
+function vOnboard(){
+ if(!W.d)wInit();var d=W.d,h='<div class="hd"><div><div class="eb">New school</div><h1>Onboard a school</h1></div></div><div class="steps">'+[1,2,3].map(function(n){return '<i class="'+(W.step>=n?'on':'')+'"></i>'}).join('')+'</div>';
+ if(W.step===1){h+='<div class="card" style="max-width:760px"><h2>1. About the school</h2><div class="grid g2" style="margin-top:14px">'+
+  '<label class="f" style="grid-column:1/-1">School name<input data-w="name" value="'+esc(d.name)+'" placeholder="e.g. Bright Future Primary"></label>'+
+  '<label class="f">Country<select data-w="country">'+Object.keys(COUNTRIES).map(function(c){return '<option'+(c===d.country?' selected':'')+'>'+c+'</option>'}).join('')+'</select></label>'+
+  '<label class="f">State or region<select data-w="region">'+COUNTRIES[d.country].map(function(c){return '<option'+(c===d.region?' selected':'')+'>'+c+'</option>'}).join('')+'</select></label>'+
+  '<label class="f">City or town<input data-w="city" value="'+esc(d.city)+'"></label>'+
+  '<label class="f">Type<select data-w="type">'+['Primary','Secondary','Primary + Secondary'].map(function(c){return '<option'+(c===d.type?' selected':'')+'>'+c+'</option>'}).join('')+'</select></label>'+
+  '<label class="f">Pupils<input type="number" min="0" data-w="pupils" value="'+esc(d.pupils)+'"></label><label class="f">Teachers<input type="number" min="0" data-w="teachers" value="'+esc(d.teachers)+'"></label>'+
+  '<label class="f">Contact name<input data-w="cname" value="'+esc(d.cname)+'"></label><label class="f">Contact role<input data-w="crole" value="'+esc(d.crole)+'"></label>'+
+  '<label class="f">Contact phone<input data-w="cphone" value="'+esc(d.cphone)+'" placeholder="+234 ..."></label></div><div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn" data-act="wnext">Next: plan and features'+ic('chevron-right',16)+'</button></div></div>'}
+ if(W.step===2){h+='<div class="card" style="max-width:860px"><h2>2. Plan and features</h2><div class="grid g3" style="margin-top:14px">'+Object.keys(PLANS).map(function(p){return '<button class="plan'+(d.plan===p?' on':'')+'" data-act="wplan" data-v="'+p+'"><b>'+p+'</b><span style="font-weight:700">'+PLANS[p].p+'</span><span class="sub">'+PLANS[p].d+'</span></button>'}).join('')+'</div>'+
+  '<h3 style="margin-top:22px">Features</h3><div>'+FEATS.map(function(f){return '<div class="fr" style="grid-template-columns:44px 1fr"><button class="sw'+(d.features[f.k].on?' on':'')+'" data-act="wf" data-k="'+f.k+'"'+(f.core||f.locked?' disabled':'')+'></button><div><b>'+esc(f.n)+'</b>'+(f.tip?'<div class="sub">'+esc(f.tip)+'</div>':'')+'</div></div>'}).join('')+'</div>'+
+  '<div class="grid g3" style="margin-top:14px"><label class="f">First go-live date<input type="date" data-w="goLive" value="'+esc(d.goLive)+'"></label><label class="f">Term 1 starts<input type="date" data-w="term1" value="'+esc(d.term1)+'"></label><label class="f">Term 1 ends<input type="date" data-w="term2" value="'+esc(d.term2)+'"></label></div>'+
+  '<div class="row sp" style="margin-top:18px"><button class="btn gh" data-act="wback">Back</button><button class="btn" data-act="wnext">Next: review'+ic('chevron-right',16)+'</button></div></div>'}
+ if(W.step===3){var on=FEATS.filter(function(f){return d.features[f.k].on});h+='<div class="card" style="max-width:760px"><h2>3. Check and create</h2><div style="display:grid;gap:10px;margin:14px 0"><div class="row sp"><span class="sub">School</span><b>'+esc(d.name)+'</b></div><div class="row sp"><span class="sub">Place</span><b>'+esc(d.city||'—')+', '+esc(d.region)+', '+esc(d.country)+'</b></div><div class="row sp"><span class="sub">Plan</span><b>'+esc(d.plan)+' · '+(+d.pupils||0).toLocaleString('en-NG')+' pupils</b></div><div class="row sp"><span class="sub">Go-live</span><b>'+(d.goLive?fmt(dateIso(d.goLive)):'Not set')+'</b></div><div class="row sp wr" style="align-items:flex-start"><span class="sub">Features</span><span style="text-align:right;max-width:70%">'+on.map(function(f){return '<span class="tag t-n" style="margin:2px">'+esc(f.n)+'</span>'}).join('')+'</span></div></div><div class="note b">'+ic('rocket',18)+'<span>This creates the school in <b>Onboarding</b> with a '+ONB.length+'-step checklist. They stay in setup mode (school admin only) until you press Go live.</span></div><div class="row sp" style="margin-top:18px"><button class="btn gh" data-act="wback">Back</button><button class="btn" data-act="wcreate">'+ic('check',16)+'Create school</button></div></div>'}
+ return h;
+}
+/* ---------- demo control (gate) ---------- */
+var G={draft:null,live:null,liveErr:'',codes:{},busy:false};
+try{G.codes=JSON.parse(localStorage.getItem('termy.hq.codes')||'{}')}catch(e){}
+function saveCodes(){try{localStorage.setItem('termy.hq.codes',JSON.stringify(G.codes))}catch(e){}}
+function blankGate(){var a=new Uint8Array(8);crypto.getRandomValues(a);return {v:1,state:'open',lockAt:null,requireCode:false,salt:Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join(''),codes:[],message:'',updated:null}}
+function loadLive(){return fetch('/gate.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(g){G.live=g;G.liveErr='';if(!G.draft)G.draft=JSON.parse(JSON.stringify(g))}).catch(function(e){G.liveErr='Could not read the live /gate.json here ('+e.message+').';if(!G.draft)G.draft=blankGate()}).then(function(){if(/^#\/demo/.test(location.hash))render()})}
+function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
+function newCode(){var al='ABCDEFGHJKMNPQRSTUVWXYZ23456789',a=new Uint8Array(10);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(x){return al[x%al.length]}).join('')}
+function dirty(){return JSON.stringify(strip(G.draft))!==JSON.stringify(strip(G.live))}
+function strip(g){if(!g)return null;var c=JSON.parse(JSON.stringify(g));delete c.updated;return c}
+function liveWord(g){if(!g)return ['Unknown','t-n'];if(g.state==='wiped')return ['Wiped','t-r'];if(g.state==='locked')return ['Locked','t-r'];if(g.lockAt&&Date.parse(g.lockAt)<=Date.now())return ['Expired','t-r'];if(g.lockAt)return ['Open, expires '+fmt(g.lockAt,1),'t-y'];return [g.requireCode?'Open with invite codes':'Open to anyone with the link',g.requireCode?'t-b':'t-g']}
+function vDemo(){
+ if(!G.draft){loadLive();return '<div class="hd"><h1>Demo control</h1></div><div class="card empty">Reading the live state…</div>'}
+ var g=G.draft,lw=liveWord(G.live),dw=liveWord(g),codes=g.codes;
+ var qa=function(l,ms){return '<button class="btn gh sm" data-act="lockin" data-ms="'+ms+'">'+l+'</button>'};
+ return '<div class="hd"><div><div class="eb">Demo control</div><h1>Lock, expire or wipe the demo</h1><div class="sub">Controls the live prototype for everyone who opened the link or installed it. Round 1 testers are unaffected until you publish a change.</div></div></div>'+
+ '<div class="grid g2"><div class="card"><div class="row sp"><h2>Live right now</h2><span class="tag '+lw[1]+'">'+esc(lw[0])+'</span></div><p class="sub">'+(G.liveErr?esc(G.liveErr):'This is what testers get. Updated '+(G.live&&G.live.updated?fmt(G.live.updated,1):'never')+'.')+'</p>'+
+  '<button class="btn dn big" data-act="panic">'+ic('power',18)+'Lock everyone out now</button><p class="sub" style="margin-top:8px">Publishes straight away. Takes about two minutes to reach the live site, then every open copy locks within a minute.</p></div>'+
+  '<div class="card"><div class="row sp"><h2>Your draft</h2><span class="tag '+dw[1]+'">'+esc(dw[0])+'</span></div><p class="sub">'+(dirty()?'Changes below are not live yet.':'Matches what is live.')+'</p><div class="row wr"><button class="btn" data-act="publish" '+(dirty()?'':'disabled')+'>'+ic('send',16)+'Publish changes</button><button class="btn gh" data-act="discard" '+(dirty()?'':'disabled')+'>Discard</button></div></div></div>'+
+ '<div class="grid g2" style="margin-top:12px"><div class="card"><h2>1. State</h2><div class="seg" style="margin:12px 0">'+[['open','Open'],['locked','Locked'],['wiped','Wiped']].map(function(x){return '<button class="'+(g.state===x[0]?'on':'')+'" data-act="gstate" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  '<p class="sub"><b>Open</b>: works normally. <b>Locked</b>: shows a lock screen, nothing is deleted, you can reopen it. <b>Wiped</b>: lock screen, and the saved copy, offline cache and data are cleared from every device the next time it connects.</p>'+
+  '<label class="f" style="margin-top:12px">Message on the lock screen <small>Optional. Shown under the title.</small><textarea data-bind="gmsg" placeholder="e.g. Round 1 has ended. Thank you for testing.">'+esc(g.message)+'</textarea></label></div>'+
+  '<div class="card"><h2>2. Link expiry</h2><p class="sub" style="margin:6px 0 12px">At this moment the link stops working for everyone, including copies installed on phones and laptops, even offline.</p><div class="dt"><input type="datetime-local" data-bind="glockAt" value="'+toLocalInput(g.lockAt)+'" style="width:auto"><span class="sub">WAT</span><button class="btn gh sm" data-act="clearlock">No expiry</button></div><div class="row wr gap6" style="margin-top:12px">'+qa('In 1 hour',36e5)+qa('Tonight 23:59',-1)+qa('In 24 hours',DAY)+qa('In 7 days',7*DAY)+qa('In 30 days',30*DAY)+'</div>'+(g.lockAt?'<p class="sub" style="margin-top:12px">'+esc(fmt(g.lockAt,1))+' · '+esc(rel(g.lockAt))+'</p>':'')+'</div></div>'+
+ '<div class="card" style="margin-top:12px"><div class="row sp wr"><div><h2>3. Invite codes</h2><div class="sub">Stops sharing the link on its own. Without a code the link opens nothing. Revoke one person without affecting the rest.</div></div><div class="row"><span class="sub">Require a code</span><button class="sw'+(g.requireCode?' on':'')+'" data-act="greq" aria-label="Require an invite code"></button></div></div>'+
+  '<div class="row wr" style="margin:14px 0"><input id="clabel" placeholder="Who is it for? e.g. Mr Bello, Hillcrest" style="max-width:320px"><button class="btn" data-act="newcode">'+ic('key-round',16)+'Create code</button></div>'+
+  (codes.length?'<table class="tbl"><thead><tr><th>For</th><th>Code</th><th>Status</th><th></th></tr></thead><tbody>'+codes.map(function(c,i){var pl=G.codes[c.h];return '<tr><td class="nm">'+esc(c.label)+'<small>made '+fmt(new Date(c.at||Date.now()).toISOString())+'</small></td><td>'+(pl?'<span class="code">'+esc(pl.slice(0,5)+'-'+pl.slice(5))+'</span> <button class="btn gh sm" data-act="copycode" data-h="'+c.h+'">'+ic('copy',14)+'Copy</button>':'<span class="sub">only on the browser that made it</span>')+'</td><td>'+(c.revoked?'<span class="tag t-r">Revoked</span>':'<span class="tag t-g">Active</span>')+'</td><td style="text-align:right"><button class="btn gh sm" data-act="revoke" data-i="'+i+'">'+(c.revoked?'Restore':'Revoke')+'</button> <button class="btn gh sm" data-act="delcode" data-i="'+i+'" aria-label="Delete">'+ic('trash-2',14)+'</button></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">No codes yet.</div>')+
+  '<div class="note" style="margin-top:12px">'+ic('triangle-alert',18)+'<span>Honest limit: a code can still be passed on to a friend, and with only a static site we cannot see who used it. Revoke it if that happens. Counting devices per code needs the Cloudflare Worker backend (next step).</span></div></div>'+
+ '<div class="grid g2" style="margin-top:12px"><div class="card"><h2>4. Publishing</h2><p class="sub" style="margin:6px 0 12px">Publishing saves the gate file into the project, and the site rebuilds itself. This browser keeps the access token; it is never put in the project.</p><div class="grid" style="gap:10px"><label class="f">GitHub repository <small>owner/name</small><input data-bind="cfrepo" value="'+esc(CF.repo)+'" placeholder="owner/name"></label><div class="grid g2"><label class="f">Branch<input data-bind="cfbranch" value="'+esc(CF.branch)+'"></label><label class="f">File<input data-bind="cfpath" value="'+esc(CF.path)+'"></label></div><label class="f">Access token <small>Fine-grained, this repository only, Contents: read and write. Stays in this browser.</small><input type="password" data-bind="cftoken" value="'+esc(CF.token)+'" autocomplete="off" placeholder="paste once"></label></div></div>'+
+  '<div class="card"><h2>5. Delete everything</h2><p class="sub" style="margin:6px 0 12px">When prototyping is over, replace the whole site with a single “removed” page and make installed copies delete themselves. Run these from the project, then push:</p><div class="pre">python3 -I deploy/build_site.py\npython3 -I deploy/tombstone.py --yes\ngit add -A &amp;&amp; git commit -m "Remove demo" &amp;&amp; git push</div><p class="sub" style="margin-top:10px">Ask Claude to do it and it will. “Wiped” above does the same to devices without taking the site down.</p><div class="row wr gap6"><a class="btn gh sm" href="/locked.html?why=locked" target="_blank" rel="noopener">Preview locked</a><a class="btn gh sm" href="/locked.html?why=expired" target="_blank" rel="noopener">Preview ended</a><a class="btn gh sm" href="/locked.html?why=code" target="_blank" rel="noopener">Preview code entry</a></div></div></div>'
+}
+function publish(then){
+ if(!CF.repo||!CF.token){toast('Add the repository and token under Publishing first');return}
+ if(G.busy)return;G.busy=true;render();
+ var g=JSON.parse(JSON.stringify(G.draft));g.updated=new Date().toISOString();
+ var api='https://api.github.com/repos/'+CF.repo+'/contents/'+CF.path.split('/').map(encodeURIComponent).join('/'),H={Authorization:'Bearer '+CF.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+ fetch(api+'?ref='+encodeURIComponent(CF.branch),{headers:H}).then(function(r){if(r.status===404)return {};if(!r.ok)throw new Error('read '+r.status);return r.json()}).then(function(cur){
+  var body={message:'HQ: update access gate ('+g.state+(g.lockAt?', expires '+g.lockAt:'')+')',content:btoa(unescape(encodeURIComponent(JSON.stringify(g,null,2)+'\n'))),branch:CF.branch};if(cur.sha)body.sha=cur.sha;
+  return fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify(body)})}).then(function(r){if(!r.ok)throw new Error('write '+r.status);return r.json()}).then(function(){
+  G.live=g;G.draft=JSON.parse(JSON.stringify(g));G.busy=false;log('Published demo gate: '+liveWord(g)[0]);toast('Published. Live in about two minutes.');render()}).catch(function(e){G.busy=false;toast('Publish failed ('+e.message+'). Check the repository and token.');render()})
+}
+function vLog(){return '<div class="hd"><div><div class="eb">Team</div><h1>Activity log</h1></div></div><div class="card">'+(DB.log.length?DB.log.map(function(l){return '<div class="step"><span class="tag t-n" style="min-width:120px;justify-content:center">'+esc(fmt(new Date(l.t).toISOString(),1))+'</span><div class="t">'+esc(l.text)+'</div></div>'}).join(''):'<div class="empty">Nothing yet.</div>')+'</div>'}
+function vData(){return '<div class="hd"><div><div class="eb">Team</div><h1>Backup and import</h1></div></div><div class="grid g2"><div class="card"><h2>Download a backup</h2><p class="sub" style="margin:6px 0 14px">School records are stored in this browser only for now. Download a copy regularly. The file has no tokens in it.</p><button class="btn" data-act="export">'+ic('download',16)+'Download backup</button></div><div class="card"><h2>Restore a backup</h2><p class="sub" style="margin:6px 0 14px">Replaces everything here with the file you choose.</p><input type="file" id="imp" accept="application/json"></div><div class="card"><h2>Reset demo data</h2><p class="sub" style="margin:6px 0 14px">Back to the made-up example schools.</p><button class="btn dn" data-act="reset">Reset</button></div></div>'}
+/* ---------- router ---------- */
+function route(){var h=location.hash.replace(/^#/,'')||'/',p=h.split('/').filter(Boolean);return {r:h,p:p}}
+function render(){
+ var R=route(),p=R.p,html;
+ if(!p.length)html=vOverview();else if(p[0]==='schools')html=vSchools();else if(p[0]==='school')html=vSchool(p[1],p[2]||'');else if(p[0]==='onboard')html=vOnboard();else if(p[0]==='features')html=vFeatures();else if(p[0]==='demo')html=vDemo();else if(p[0]==='log')html=vLog();else if(p[0]==='data')html=vData();else html=vOverview();
+ var ae=document.activeElement,id=ae&&ae.id,ss=ae&&ae.selectionStart;
+ $('#side').innerHTML=side(R.r);$('#main').innerHTML=html;
+ if(id&&$('#'+id)){var n=$('#'+id);n.focus();try{n.setSelectionRange(ss,ss)}catch(e){}}
+}
+addEventListener('hashchange',function(){window.scrollTo(0,0);render()});
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+ var g=e.target.closest('[data-go]');var a=e.target.closest('[data-act]');
+ if(!a){if(g&&!e.target.closest('a,button,input'))location.hash=g.getAttribute('data-go');return}
+ var act=a.dataset.act,id=a.dataset.id,s=id&&school(id),d=a.dataset;
+ if(act==='dclose'){$('#dlg').close();return}
+ if(act==='dok'){$('#dlg').close();if(ask.fn)ask.fn();return}
+ if(act==='filt'){vSchools.st=d.v;render();return}
+ if(act==='ftog'){var f=s.features[d.k];f.on=!f.on;log((f.on?'Turned on ':'Turned off ')+d.k+' for '+s.name);save();render();return}
+ if(act==='plandef'){s.features=featDefaults(s.plan);log('Reset features to the '+s.plan+' plan for '+s.name);save();render();return}
+ if(act==='rotog'){s.readOnly=!s.readOnly;log((s.readOnly?'Read-only on for ':'Read-only off for ')+s.name);save();render();return}
+ if(act==='termtog'){s.enforceTerms=!s.enforceTerms;log((s.enforceTerms?'Terms-only access on for ':'Terms-only access off for ')+s.name);save();render();return}
+ if(act==='clearsus'){s.suspendAt=null;log('Cleared auto-suspend for '+s.name);save();render();return}
+ if(act==='addterm'){var last=s.terms[s.terms.length-1];s.terms.push({name:'Term '+(s.terms.length+1),from:last?last.to:ymdOf(Date.now()),to:ymdOf((last?Date.parse(dateIso(last.to)):Date.now())+90*DAY)});save();render();return}
+ if(act==='delterm'){s.terms.splice(+d.i,1);save();render();return}
+ if(act==='stepdone'){var st=s[d.w==='off'?'off':'onb'][d.k];st.done=!st.done;st.at=st.done?Date.now():null;log((st.done?'Ticked ':'Unticked ')+d.k+' for '+s.name);save();render();return}
+ if(act==='golive'){ask('Go live?',esc(s.name)+' moves to <b>Live</b> and gets full access to the features you switched on.','Go live',function(){s.status='live';log(s.name+' went live');save();toast(s.name+' is live');location.hash='#/school/'+s.id;render()});return}
+ if(act==='setstatus'){s.status=d.v;log(s.name+' is now '+STATUS[d.v][0]);save();render();return}
+ if(act==='suspend'){ask('Suspend '+s.name+'?','Teachers and the admin are blocked straight away. Their data is kept. You can unsuspend at any time.','Suspend',function(){s.status='suspended';log('Suspended '+s.name);save();render()},1);return}
+ if(act==='offboard'){var o=['Non-payment','Switching provider','School closing','Pilot ended','Other'];ask('Offboard '+s.name+'?','Starts the offboarding checklist and makes the school read-only. Nothing is deleted yet.<label class="f" style="margin-top:12px">Reason<select id="offr">'+o.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select></label>','Start offboarding',function(){s.offReason=$('#offr').value||'Other';s.status='offboarding';s.off=emptySteps(OFF);s.off.notice={done:true,at:Date.now()};s.deleteOn=new Date(Date.now()+90*DAY).toISOString();log('Started offboarding '+s.name+' ('+s.offReason+')');save();location.hash='#/school/'+s.id+'/setup';render()},1);return}
+ if(act==='archive'){ask('Archive '+s.name+'?','Marks the school as finished. Confirm the data is deleted or returned as agreed.','Archive',function(){s.status='archived';log('Archived '+s.name);save();render()},1);return}
+ if(act==='reinstate'){s.status='live';log('Reinstated '+s.name);save();toast('Reinstated');render();return}
+ /* wizard */
+ if(act==='wnext'){if(W.step===1&&!W.d.name.trim()){toast('Add the school name first');return}W.step++;render();return}
+ if(act==='wback'){W.step--;render();return}
+ if(act==='wplan'){W.d.plan=d.v;W.d.features=featDefaults(d.v);render();return}
+ if(act==='wf'){var x=W.d.features[d.k];x.on=!x.on;render();return}
+ if(act==='wcreate'){var w=W.d,n=mk({name:w.name.trim(),country:w.country,region:w.region,city:w.city.trim(),type:w.type,pupils:+w.pupils||0,teachers:+w.teachers||0,campuses:+w.campuses||1,plan:w.plan,status:'onboarding',goLive:w.goLive?dateIso(w.goLive):null,contact:{name:w.cname,role:w.crole,phone:w.cphone},features:w.features,terms:w.term1&&w.term2?[{name:'First term',from:w.term1,to:w.term2}]:[]});n.onb.agreement={done:false,at:null};DB.schools.unshift(n);log('Onboarding started for '+n.name);save();W.d=null;toast(n.name+' added');location.hash='#/school/'+n.id+'/setup';return}
+ /* demo control */
+ if(act==='gstate'){G.draft.state=d.v;render();return}
+ if(act==='greq'){G.draft.requireCode=!G.draft.requireCode;render();return}
+ if(act==='clearlock'){G.draft.lockAt=null;render();return}
+ if(act==='lockin'){var ms=+d.ms,t;if(ms===-1){var z=new Date(Date.now()+36e5);z.setUTCHours(23,59,0,0);t=z.getTime()-36e5}else t=Date.now()+ms;G.draft.lockAt=new Date(t).toISOString();render();return}
+ if(act==='newcode'){var lab=($('#clabel').value||'').trim();if(!lab){toast('Say who the code is for');return}var c=newCode();sha(G.draft.salt+':'+c).then(function(h){G.draft.codes.push({h:h,label:lab,revoked:false,exp:null,at:Date.now()});G.codes[h]=c;saveCodes();toast('Code made. Copy it, then publish.');render()});return}
+ if(act==='copycode'){var pl=G.codes[d.h];if(pl&&navigator.clipboard)navigator.clipboard.writeText(pl.slice(0,5)+'-'+pl.slice(5)).then(function(){toast('Code copied')},function(){toast('Copy failed')});return}
+ if(act==='revoke'){var cc=G.draft.codes[+d.i];cc.revoked=!cc.revoked;render();return}
+ if(act==='delcode'){G.draft.codes.splice(+d.i,1);render();return}
+ if(act==='discard'){G.draft=JSON.parse(JSON.stringify(G.live||blankGate()));render();return}
+ if(act==='publish'){ask('Publish this to the live demo?','Everyone who opens the link or has it installed will get: <b>'+esc(liveWord(G.draft)[0])+'</b>.','Publish',function(){publish()},G.draft.state!=='open');return}
+ if(act==='panic'){ask('Lock everyone out now?','The live demo locks for every tester, on every device, within about three minutes. You can reopen it later.','Lock now',function(){G.draft.state='locked';publish()},1);return}
+ /* data */
+ if(act==='export'){var b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='termy-hq-backup-'+ymdOf(Date.now())+'.json';l.click();setTimeout(function(){URL.revokeObjectURL(u)},500);return}
+ if(act==='reset'){ask('Reset to demo data?','Replaces all schools and the activity log here.','Reset',function(){DB=seed();save();toast('Demo data restored');render()},1);return}
+});
+function bind(e){
+ var t=e.target,k=t.dataset&&t.dataset.bind,w=t.dataset&&t.dataset.w;
+ if(w){W.d[w]=t.value;if(w==='country'){W.d.region=COUNTRIES[t.value][0];render()}return}
+ if(t.id==='q'){vSchools.q=t.value;render();return}
+ if(t.id==='imp'){var f=t.files[0];if(!f)return;f.text().then(function(x){var d=JSON.parse(x);if(!d.schools)throw 0;DB=d;save();toast('Backup restored');render()}).catch(function(){toast('That file is not a Termy HQ backup')});return}
+ if(!k)return;var s=t.dataset.id&&school(t.dataset.id),v=t.value;
+ if(k==='gmsg'){G.draft.message=v;return}
+ if(k==='glockAt'){G.draft.lockAt=watIso(v);render();return}
+ if(k==='cfrepo'){CF.repo=v.trim();saveCfg();return}if(k==='cfbranch'){CF.branch=v.trim()||'main';saveCfg();return}if(k==='cfpath'){CF.path=v.trim();saveCfg();return}if(k==='cftoken'){CF.token=v.trim();saveCfg();return}
+ if(!s)return;
+ if(k==='ffrom'||k==='fto'){s.features[t.dataset.k][k==='ffrom'?'from':'to']=watIso(v);log('Scheduled '+t.dataset.k+' for '+s.name);save();render();return}
+ if(k==='suspendAt'){s.suspendAt=watIso(v);log(v?'Auto-suspend set for '+s.name+': '+fmt(s.suspendAt,1):'Cleared auto-suspend for '+s.name);save();render();return}
+ if(k==='graceDays'){s.graceDays=+v||0;save();return}
+ if(k==='tname'||k==='tfrom'||k==='tto'){s.terms[+t.dataset.i][{tname:'name',tfrom:'from',tto:'to'}[k]]=v;save();return}
+ if(k==='deleteOn'){s.deleteOn=dateIso(v);save();return}if(k==='goLive'){s.goLive=dateIso(v);save();return}
+ if(k==='plan'){s.plan=v;s.features=featDefaults(v);log(s.name+' moved to '+v);save();render();return}
+ if(k==='notes'){s.notes=v;save();return}
+ if(k.indexOf('f_')===0){var n=k.slice(2);s[n]=(n==='name'||n==='city')?v:(+v||0);save();return}
+ if(k.indexOf('c_')===0){s.contact[k.slice(2)]=v;save();return}
+}
+document.addEventListener('input',function(e){if(e.target.id==='q'||(e.target.dataset&&e.target.dataset.w&&e.target.tagName!=='SELECT'&&e.target.type!=='date')||e.target.dataset&&/^(f_|c_|notes|gmsg|cf|tname)/.test(e.target.dataset.bind||'')&&e.target.type!=='datetime-local'&&e.target.type!=='date')bind(e)});
+document.addEventListener('change',bind);
+render();
+</script></body></html>

@@ -24,6 +24,19 @@
       ]
     },
     {
+      "source": "/(gate.json|hq|hq/(.*))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/(app/)?sw.js",
       "headers": [
         {

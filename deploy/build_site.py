@@ -49,6 +49,7 @@ TITLES = {'Landing': 'Termy: the school register, made simple', 'Pricing': 'Pric
 
 # engine: the local DC preview runtime, plus ref callbacks and focus keeping
 REG = "<link rel=\"manifest\" href=\"/app/manifest.webmanifest\"><script>if(\"serviceWorker\" in navigator)addEventListener(\"load\",function(){navigator.serviceWorker.register(\"/sw.js\",{scope:\"/\"}).catch(function(){});});</script>"
+GATE = '<script>' + open(SC + 'shared/gate.js').read() + '</script>'
 FLUID = '<script>' + open(SC + 'shared/fluid.js').read() + '</script>'
 ENG = open(SC + 'app/dcprev.js').read()
 ENG = ENG[ENG.index('const ENGINE=`') + len('const ENGINE=`'):ENG.index('`;\n(async()')].replace('\\\\', '\\')
@@ -127,7 +128,7 @@ def board(src, name, out, kind, title):
             '<title>' + title + '</title>'
             '<meta name="description" content="Termy is the school register for Nigerian schools: attendance, grades and report cards in one place.">'
             '<link rel="icon" href="/assets/mark.png">'
-            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy">' + REG +
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy">' + GATE + REG +
             '<script>if(window.matchMedia&&matchMedia("(max-width:760px)").matches)location.replace(' + json.dumps(MOBILE[name]) + ');</script>'
             + head + css +
             '</head><body><div id="root"></div>' + extra +
@@ -153,7 +154,7 @@ INJ = (FLUID + '<style>' + FAB_CSS + '.demo-fab .tip{display:none}</style>' + fa
        'e.preventDefault();e.stopImmediatePropagation();location.href="/app#/"+(t?"t":"a")+"/home";},true);})();</script>')
 i = m.rindex('</body>') if '</body>' in m else len(m)
 m = m[:i] + INJ + m[i:]
-m = m.replace('<title>', '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy">' + REG + '<title>', 1)
+m = m.replace('<title>', '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy">' + GATE + REG + '<title>', 1)
 if '<meta name="viewport"' not in m:
     m = '<meta name="viewport" content="width=device-width,initial-scale=1">' + m
 if not m.lstrip().lower().startswith('<!doctype'):
@@ -165,7 +166,7 @@ REV = {}
 for n, r in APP.items(): REV.setdefault(r, WEB[n])
 a = open(SC + 'mobileapp/index.html').read()
 a = a.replace('<title>Termy app</title>', '<title>Termy app demo</title>', 1)
-GO = ('<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+GO = ('<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' + GATE +
       '<link rel="manifest" href="/app/manifest.webmanifest"><meta name="theme-color" content="#f4f6fa"><meta name="color-scheme" content="light"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Termy"><link rel="apple-touch-icon" href="/app/apple-touch-icon.png">'
       '<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){});});</script>'
       '<script>(function(){if(!(window.matchMedia&&matchMedia("(min-width:900px)").matches&&screen.width>=900))return;'
@@ -173,6 +174,12 @@ GO = ('<meta name="viewport" content="width=device-width,initial-scale=1,viewpor
       'location.replace(R[h]||(h.indexOf("/t/")===0?"/web-app/teacher-home":h.indexOf("/a/")===0?"/web-app/admin-home":"/login"));})();</script>')
 a = '<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/assets/mark.png">' + GO + '</head>' + a
 open(OUT + 'app/index.html', 'w').write(a)
+g = json.load(open(SC + 'shared/gate.json')); assert g.get('v') == 1
+shutil.copy(SC + 'shared/gate.json', OUT + 'gate.json')
+shutil.copy(SC + 'shared/locked.html', OUT + 'locked.html')
+if os.path.exists(SC + 'hq/index.html'):  # Termy HQ (staff console): unlisted, never cached by the service worker
+    os.makedirs(OUT + 'hq', exist_ok=True)
+    shutil.copy(SC + 'hq/index.html', OUT + 'hq/index.html')
 shutil.copy(SC + 'shared/pwa/apple-touch-icon.png', OUT + 'apple-touch-icon.png')
 shutil.copy(SC + 'shared/pwa/sw.js', OUT + 'sw.js')
 shutil.copy(SC + 'shared/pwa/apple-touch-icon.png', OUT + 'apple-touch-icon-precomposed.png')
@@ -181,11 +188,11 @@ for f in os.listdir(SC + 'shared/pwa'):
 
 json.dump({'cleanUrls': True, 'trailingSlash': False,
            'redirects': [{'source': '/web-app', 'destination': '/login', 'permanent': False}],
-           'headers': [{'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=86400'}]}, {'source': '/(app/)?sw.js', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}, {'key': 'Service-Worker-Allowed', 'value': '/'}]}]},
+           'headers': [{'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=86400'}]}, {'source': '/(gate.json|hq|hq/(.*))', 'headers': [{'key': 'Cache-Control', 'value': 'no-store'}, {'key': 'X-Robots-Tag', 'value': 'noindex'}]}, {'source': '/(app/)?sw.js', 'headers': [{'key': 'Cache-Control', 'value': 'no-cache'}, {'key': 'Service-Worker-Allowed', 'value': '/'}]}]},
           open(OUT + 'vercel.json', 'w'), indent=2)
 # Cloudflare Pages reads these instead of vercel.json (Vercel ignores them)
 open(OUT + '.assetsignore', 'w').write('vercel.json\n')  # Cloudflare Workers: don't publish Vercel's config
 open(OUT + '_redirects', 'w').write('/web-app /login 302\n')
-open(OUT + '_headers', 'w').write('/assets/*\n  Cache-Control: public, max-age=86400\n/sw.js\n  Cache-Control: no-cache\n  Service-Worker-Allowed: /\n/app/sw.js\n  Cache-Control: no-cache\n  Service-Worker-Allowed: /\n')
+open(OUT + '_headers', 'w').write('/assets/*\n  Cache-Control: public, max-age=86400\n/sw.js\n  Cache-Control: no-cache\n  Service-Worker-Allowed: /\n/app/sw.js\n  Cache-Control: no-cache\n  Service-Worker-Allowed: /\n/gate.json\n  Cache-Control: no-store\n/hq\n  Cache-Control: no-store\n  X-Robots-Tag: noindex\n/hq/*\n  Cache-Control: no-store\n  X-Robots-Tag: noindex\n')
 open(OUT + 'robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
 print(len(WEB), 'web-app screens;', sorted(os.listdir(OUT)))

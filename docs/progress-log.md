@@ -91,3 +91,10 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - 02/12 Jojo confirmed on real iPhone: wordmark icon + offline (airplane mode) work. Root /sw.js (termy-v3) covers whole site; manifest scope / start /app.
 - 02/12 Mock parent alerts in mobile app register: card after save + WhatsApp/SMS preview sheet (parentAlerts/alertCard/alertSheet). Demo only, nothing sent.
 - 02/12 Cloudflare Workers live: https://termy.studiosbeon.workers.dev (auto-deploys from GitHub main via Workers Builds, wrangler.jsonc static assets). Full check passed: 33 screens, 42 links, redirects, offline (iPhone+Pixel emulation), parent alerts. SW termy-v4 stores clean copies of redirected pages. Vercel still live in parallel.
+
+## 14/12/2026: Termy HQ and the demo lock-out
+
+- Added `hq/index.html` (Termy HQ): overview and needs-attention list, school list, onboarding wizard with a 9-step checklist and readiness ring, offboarding checklist (notice, export, read-only, revoke, deletion date, archive), per-school features with start/end times, access rules (read-only switch, auto-suspend date, term-only access with grace days), feature matrix, activity log, backup/restore. Records live in the browser until a backend exists.
+- Added the access gate (`shared/gate.js`, `gate.json`, `locked.html`): lock, wipe, link-expiry time, invite codes with revoke. Service worker v5 never caches the gate. 14 browser checks pass (lock, unlock, expiry, wipe, offline, codes, revoked code).
+- Added `deploy/tombstone.py` to delete the site and make installed copies remove themselves.
+- Tested in a desktop browser with mocked GitHub; not tested on a real phone, and not yet tested with a real GitHub token.

@@ -62,3 +62,12 @@ The mobile app artifact is https://claude.ai/artifact/EuZkFqswxSuLPaGgSbBEQF.
 - The same build works on Cloudflare Pages: build command `python3 deploy/build_site.py`, output `deploy/site`, framework preset None.
 - Cloudflare ignores `vercel.json`; the build also writes `deploy/site/_redirects` and `deploy/site/_headers` with the same rules. Change both when changing one.
 - Cloudflare serves `pricing.html` at `/pricing` automatically and may add a trailing slash to `/app/`; the service worker strips trailing slashes when caching.
+
+## Access gate, HQ and tombstone (14/12)
+
+- `shared/gate.js` is inlined into every public page by `build_site.py`. It reads `/gate.json` (source: `shared/gate.json`, written by Termy HQ) and locks the page: `state` open / locked / wiped, `lockAt` (link expiry, enforced from the device clock offline), `requireCode` + hashed invite `codes`. Lock screen: `shared/locked.html` (clears caches, service worker and saved data for wiped/expired). Open pages re-check every 60s. Never inject it into `/hq` or `/locked`.
+- Default `gate.json` is open, so deploys never lock testers by accident. Change it only through HQ (Demo control, publishes via the GitHub contents API with a token kept in the admin's browser) or by editing `shared/gate.json` and pushing. Takes about 2 minutes to reach both hosts.
+- The service worker never caches `/gate.json` or `/hq`.
+- End of prototype: `python3 -I deploy/build_site.py && python3 -I deploy/tombstone.py --yes`, then push. Every URL becomes the "removed" page and installed copies delete themselves. Bring it back by running `build_site.py` again.
+- Gate tests: serve `deploy/site`, then run the scratchpad `gatetest.js` pattern (edit `deploy/site/gate.json`, assert redirects, wipe, offline, codes). `hq/index.html` is a single file; edit it directly.
+- Not yet possible without a backend: counting devices per code, instant lock (needs the Cloudflare Worker + KV), real login for `/hq` (use Cloudflare Access, free for up to 50 users).

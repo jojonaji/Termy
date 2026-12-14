@@ -13,7 +13,7 @@ School register app for Nigerian schools: attendance first, then grades, exams, 
 - Be honest about what was checked in a browser versus on a real phone.
 - Free tools and image generation only; don't sign up for paid services.
 - Never put tokens, keys or personal emails in the repo. The Vercel token lives in the cloud environment's network secrets.
-- Boarding schools are out of scope for now. The "NORI STUDIO" footer link goes nowhere on purpose.
+- Boarding (hostel roll call, prep, remarks, meals, pocket money) is built separately in `boarding/` and is NOT part of the website build or the live demo until Jojo says so. The "NORI STUDIO" footer link goes nowhere on purpose.
 
 ## Layout
 
@@ -23,4 +23,7 @@ School register app for Nigerian schools: attendance first, then grades, exams, 
 - `mobileapp/`: the mobile app demo (single `index.html`) and its tests.
 - `deploy/`: site builder, Vercel deploy, local server, checks, mobile board snapshots.
 - `media/`, `logos/`, `icon/`, `icons3d/`, `fonts/`: assets (fonts are local copies for offline screenshots).
+- `hq/`: Termy HQ, the staff console for managing schools, features and the demo lock-out (`hq/index.html`, deployed unlisted at `/hq`).
+- `shared/gate.js`, `gate.json`, `locked.html`: the access gate injected into every public page; `deploy/tombstone.py` replaces the site with a "removed" page.
+- `boarding/`: standalone hostel module prototype (not deployed).
 - `docs/`: progress log, audits, saved hand edits.
