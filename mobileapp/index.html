@@ -481,8 +481,7 @@ body{background-image:none;background:#dfe5f3}
 /* ===== comments 14/12: header always visible, tab bar locked to the bottom, glass count cards ===== */
 #shell .bar{background:rgba(243,246,253,.96);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);position:sticky;top:0;z-index:7}
 @media (max-width:500px){#shell{position:fixed;top:0;left:0;right:0;bottom:0;height:auto;max-width:none;margin:0}}
-#shell[data-nav=a] .tabbar{margin-bottom:max(8px,calc(env(safe-area-inset-bottom) - 22px))}
-#shell[data-nav=b] .tabbar{margin-bottom:max(8px,calc(env(safe-area-inset-bottom) - 22px))}
+#shell[data-nav=a] .tabbar,#shell[data-nav=b] .tabbar{margin-bottom:max(8px,calc(env(safe-area-inset-bottom) - 12px));margin-left:max(14px,calc(env(safe-area-inset-bottom) - 14px));margin-right:max(14px,calc(env(safe-area-inset-bottom) - 14px))}
 #shell[data-nav=a]:has(.tabbar) #app,#shell[data-nav=b]:has(.tabbar) #app{padding-bottom:88px}
 .cnt>div{border:1px solid;border-top-width:1px!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
 .cnt>div:nth-child(1){background:rgba(10,122,75,.14);border-color:rgba(10,122,75,.3)!important;color:#065c38}
