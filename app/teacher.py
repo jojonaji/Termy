@@ -126,7 +126,9 @@ def pupils():
 # ---------------- Grades ----------------
 GR_CSS = (".sc{height:32px;width:64px;text-align:center;border:2px solid #d9e0f2;background:#fcfdff;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;transition:border-color .4s cubic-bezier(.16,1,.3,1),background .4s}"
   ".sc:hover{border-color:#0d1330}.sc:focus{border-color:#2746fb;background:#fff}.sc.mt{background:#fff9e3;border-color:#efbc2c}"
-  ".sm4{display:grid;grid-template-columns:repeat(4,auto);gap:2px;background:#d9e0f2;border:2px solid #d9e0f2}.sm4>div{background:#fcfdff;padding:5px 14px 6px;min-width:104px}.sm4 b{font-family:'DM Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:24px;display:block}")
+  ".sm4{display:grid;grid-template-columns:repeat(4,auto);gap:2px;background:#d9e0f2;border:2px solid #d9e0f2}.sm4>div{background:#fcfdff;padding:5px 14px 6px;min-width:104px}.sm4 b{font-family:'DM Sans',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:24px;display:block}"
+  # narrower cards, text 1px smaller (Jojo 14/12)
+  ".sc{width:52px;font-size:13px}.tb .tr{font-size:13px}.tb .nm{font-size:14px}.sm4>div{min-width:88px;padding:5px 12px 6px}.sm4 b{font-size:21px}")
 
 def grades():
     logic = ("class Component extends DCLogic {\nconstructor(p){super(p);this.state={subj:0,cls:0,sc:{},toast:''};this.names0=__N__;this.subjects=['English','Mathematics','Basic Science','Civic Education','Social Studies','Agricultural Science','Computer Studies','Yoruba'];this.classes=[['JSS 1A','Your class · 26'],['JSS 1B','English · 26'],['JSS 2A','English · 26']];}\nget names(){const k=this.state.cls*7;const n=this.names0;return n.map((_,i)=>n[(i+k)%n.length]);}\n" + TOAST_JS + "\n" + DD_JS + "\n"
@@ -142,7 +144,7 @@ def grades():
     inp = lambda k, lab, mx: '<span class="ov"><input class="{{r.c' + k + '}}" inputMode="numeric" maxLength="2" value="{{r.' + k + '}}" onInput="{{r.on' + k.upper() + '}}" aria-label="' + lab + ' out of ' + mx + ' for {{r.name}}"></span>'
     body = ('<div style="display:flex;gap:12px;flex:none;align-items:center;justify-content:space-between"><div class="ddrow">' + dropdown('cls', 'Class', 'Classes you teach', align='left', width=250) + dropdown('subj', 'Subject', 'Subjects', align='left', width=230) + '</div>'
       '<div class="sm4"><div><span class="lb">ENTERED</span><b>{{nDone}} / 26</b></div><div><span class="lb">CLASS AVERAGE</span><b>{{avg}}</b></div><div><span class="lb">HIGHEST</span><b>{{hi}}</b></div><div><span class="lb">BELOW 40</span><b>{{fail}}</b></div></div></div>'
-      '<div class="card" style="flex:1;min-height:0;display:flex;flex-direction:column"><div class="scr" style="flex:1"><div class="tb" style="--cols:56px minmax(0,1fr) 108px 108px 108px 230px 130px"><div class="tr hdr"><span class="n">NO.</span><span>PUPIL</span><span>CA 1 / 20</span><span>CA 2 / 20</span><span>EXAM / 60</span><span>TOTAL / 100</span><span>GRADE</span></div>'
+      '<div class="card" style="flex:1;min-height:0;display:flex;flex-direction:column"><div class="scr" style="flex:1"><div class="tb" style="--cols:56px minmax(0,1fr) 94px 94px 94px 230px 130px"><div class="tr hdr"><span class="n">NO.</span><span>PUPIL</span><span>CA 1 / 20</span><span>CA 2 / 20</span><span>EXAM / 60</span><span>TOTAL / 100</span><span>GRADE</span></div>'
       '<sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><div class="tr" style="min-height:42px"><span class="n q">{{r.no}}</span><span class="nm">{{r.name}}</span>'
       + inp('a', 'CA 1', '20') + inp('b', 'CA 2', '20') + inp('c', 'Exam', '60') +
       '<div style="display:flex;align-items:center;gap:10px"><b style="width:26px;text-align:right;font-variant-numeric:tabular-nums">{{r.t}}</b><div class="bar th" style="flex:1"><i style="{{r.tw}}"></i></div></div><span><span class="{{r.gc}}">{{r.g}}</span></span></div></sc-for></div></div>'
