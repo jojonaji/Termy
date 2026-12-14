@@ -98,3 +98,9 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Added the access gate (`shared/gate.js`, `gate.json`, `locked.html`): lock, wipe, link-expiry time, invite codes with revoke. Service worker v5 never caches the gate. 14 browser checks pass (lock, unlock, expiry, wipe, offline, codes, revoked code).
 - Added `deploy/tombstone.py` to delete the site and make installed copies remove themselves.
 - Tested in a desktop browser with mocked GitHub; not tested on a real phone, and not yet tested with a real GitHub token.
+
+## 14/12/2026: Boarding module (standalone)
+
+- Added `boarding/index.html`: a separate hostel-master app, not part of the website build and not deployed. Morning, prep and night roll calls (here, late, absent, exeat, sick bay), per-pupil remarks with quick phrases and a weekly "remarks done" ring, meal tickets and swipes (scan or type an ID, double swipes and empty tickets blocked, special diets flagged, guest meals), pocket-money wallets (deposit, spend, daily limit with override, lock). Two houses, 48 made-up pupils.
+- Records live in the browser. 29 browser checks pass on a phone-sized screen; not tested on a real phone or with a real card scanner.
+- Next: decide how it joins the main product (separate login, roles, parent view of remarks and wallet).
