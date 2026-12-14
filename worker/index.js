@@ -94,7 +94,7 @@ async function handle(req, env, ctx) {
 
   /* ---- staff only: Termy HQ ---- */
   if (p.startsWith('/api/admin/')) {
-    if (!env.ADMIN_KEY) return json({ error: 'ADMIN_KEY is not set on the Worker' }, 503);
+    if (!env.ADMIN_KEY) return json({ error: 'ADMIN_KEY is not set on the Worker', seen: Object.keys(env).map((k) => k + (typeof env[k] === 'string' ? ':str' + env[k].length : ':' + typeof env[k])) }, 503);
     const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
     if (!eq(tok, env.ADMIN_KEY)) return json({ error: 'unauthorized' }, 401);
     if (p === '/api/admin/gate' && req.method === 'GET') {
