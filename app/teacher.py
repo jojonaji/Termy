@@ -72,7 +72,9 @@ ATT_CSS = (".cnt{display:grid;grid-template-columns:repeat(4,96px);gap:2px;backg
   ".cnt>div:nth-child(2){background:#fef1f0;border-color:#f8cfcb!important}.cnt>div:nth-child(2) .big{color:#b3261e}"
   ".cnt>div:nth-child(3){background:#fff8e6;border-color:#f6e2a8!important}.cnt>div:nth-child(3) .big{color:#8a6300}"
   ".cnt>div:nth-child(4){background:#f4f4f5;border-color:#e4e4e7!important}.cnt>div:nth-child(4) .big{color:#3f3f46}"
-  ".cnt .lb{color:#3d4256!important}")
+  ".cnt .lb{color:#3d4256!important}"
+  # no borders or shadows on the count cards (Jojo 14/12)
+  ".cnt>div{border:0!important;box-shadow:none!important}")
 
 def attendance():
     logic = ("class Component extends DCLogic {\nconstructor(p){super(p);this.state={marks:{},saved:false,f:'all'};this.names=__N__;}\n"
