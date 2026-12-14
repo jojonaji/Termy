@@ -7,6 +7,7 @@
   "name": "termy",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
+  "kv_namespaces": [{ "binding": "GATE", "id": "a23bf9f8c34d49bf9b9f58751de7297c" }],
   "assets": {
     "directory": "./deploy/site",
     "binding": "ASSETS",
