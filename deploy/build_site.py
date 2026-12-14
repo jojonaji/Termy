@@ -127,7 +127,7 @@ def board(src, name, out, kind, title):
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>' + title + '</title>'
             '<meta name="description" content="Termy is the school register for Nigerian schools: attendance, grades and report cards in one place.">'
-            '<link rel="icon" href="/assets/mark.png">'
+            '<link rel="icon" type="image/png" href="/favicon.png"><link rel="shortcut icon" href="/favicon.ico">'
             '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Termy">' + GATE + REG +
             '<script>if(window.matchMedia&&matchMedia("(max-width:760px)").matches)location.replace(' + json.dumps(MOBILE[name]) + ');</script>'
             + head + css +
@@ -158,7 +158,7 @@ m = m.replace('<title>', '<link rel="apple-touch-icon" href="/apple-touch-icon.p
 if '<meta name="viewport"' not in m:
     m = '<meta name="viewport" content="width=device-width,initial-scale=1">' + m
 if not m.lstrip().lower().startswith('<!doctype'):
-    m = '<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/assets/mark.png"></head>' + m
+    m = '<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="/favicon.png"><link rel="shortcut icon" href="/favicon.ico"></head>' + m
 open(OUT + 'm/index.html', 'w').write(m)
 
 # mobile app demo: laptops and desktops go to the desktop web app instead
@@ -172,7 +172,7 @@ GO = ('<meta name="viewport" content="width=device-width,initial-scale=1,viewpor
       '<script>(function(){if(!(window.matchMedia&&matchMedia("(min-width:900px)").matches&&screen.width>=900))return;'
       'var R=' + json.dumps(REV) + ',h=(location.hash||"").slice(1);'
       'location.replace(R[h]||(h.indexOf("/t/")===0?"/web-app/teacher-home":h.indexOf("/a/")===0?"/web-app/admin-home":"/login"));})();</script>')
-a = '<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="/assets/mark.png">' + GO + '</head>' + a
+a = '<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="/favicon.png"><link rel="shortcut icon" href="/favicon.ico">' + GO + '</head>' + a
 open(OUT + 'app/index.html', 'w').write(a)
 g = json.load(open(SC + 'shared/gate.json')); assert g.get('v') == 1
 shutil.copy(SC + 'shared/gate.json', OUT + 'gate.json')
@@ -181,6 +181,8 @@ if os.path.exists(SC + 'hq/index.html'):  # Termy HQ (staff console): unlisted, 
     os.makedirs(OUT + 'hq', exist_ok=True)
     shutil.copy(SC + 'hq/index.html', OUT + 'hq/index.html')
 shutil.copy(SC + 'shared/pwa/apple-touch-icon.png', OUT + 'apple-touch-icon.png')
+shutil.copy(SC + 'shared/pwa/favicon.png', OUT + 'favicon.png')
+shutil.copy(SC + 'shared/pwa/favicon.ico', OUT + 'favicon.ico')
 shutil.copy(SC + 'shared/pwa/sw.js', OUT + 'sw.js')
 shutil.copy(SC + 'shared/pwa/apple-touch-icon.png', OUT + 'apple-touch-icon-precomposed.png')
 for f in os.listdir(SC + 'shared/pwa'):

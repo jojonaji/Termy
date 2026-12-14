@@ -1,7 +1,7 @@
 /* Termy service worker: whole site works offline once visited.
    Pages: network first, fall back to the cached copy of that page, else to the cached app.
    Static files (icons, fonts, images): cache first. Bump VERSION on breaking changes. */
-const VERSION = 'termy-v6';
+const VERSION = 'termy-v7';
 const SHELL = ['/app', '/m', '/', '/app/manifest.webmanifest', '/locked.html', '/apple-touch-icon.png', '/app/icon-192.png', '/app/icon-512.png', '/assets/mark.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) => fetch(u).then(clean).then((r) => { if (r.ok) return c.put(u === '/' ? self.location.origin + '/' : self.location.origin + u, r); }).catch(() => {})))).then(() => self.skipWaiting()));
