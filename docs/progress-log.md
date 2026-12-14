@@ -113,3 +113,5 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - 41 unit checks, plus end-to-end runs in the real Workers runtime (wrangler dev): lock, panic, expiry, codes, revoke, reset, HQ to Worker. Not yet run on the live Cloudflare account: KV and ADMIN_KEY still need to be set up (docs/worker-setup.md).
 
 - Vercel retired (Dec 2026) at Jojo's request. Cloudflare (termy.studiosbeon.workers.dev) is the only live host. The Vercel project still exists until Jojo pauses or deletes it in the Vercel dashboard.
+
+- 14 Dec: Worker switched on (KV termy-gate bound as GATE, ADMIN_KEY set as a runtime secret; the Builds box does not count). HQ shows "Instant (Worker)"; lock test passed. Added Reopen button in HQ, hid the code box on the paused screen. Mobile: pinned header, tab bar lifted for iPhone corners, glass count cards. Not yet tested: invite codes on the live Worker, installs on real phones.
