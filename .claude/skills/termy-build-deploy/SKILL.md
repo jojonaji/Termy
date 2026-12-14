@@ -1,6 +1,6 @@
 ---
 name: termy-build-deploy
-description: How to rebuild, test and redeploy every part of Termy (desktop website, desktop web app, mobile website, mobile app demo, canvas boards) to termy-demo.vercel.app. Use whenever a Termy change needs to go live, when the user says "redeploy", or when the canvas or mobile app changed and the live site should follow.
+description: How to rebuild, test and redeploy every part of Termy (desktop website, desktop web app, mobile website, mobile app demo, canvas boards) to the live site. NOTE: Vercel is retired (Dec 2026); the live host is Cloudflare, https://termy.studiosbeon.workers.dev, which redeploys on every `git push` to main (no Vercel step). Use whenever a Termy change needs to go live, when the user says "redeploy", or when the canvas or mobile app changed and the live site should follow.
 ---
 
 # Termy: build and deploy
@@ -45,12 +45,12 @@ The mobile app artifact is https://claude.ai/artifact/EuZkFqswxSuLPaGgSbBEQF.
    NODE_PATH=$(npm root -g) node deploy/check2.js
    ```
    Expect: 33 web-app pages, 0 bad links, the right redirects for desktop and phone.
-6. **Deploy = push to GitHub.** Vercel is connected to jojonaji/Termy: every push to `main` runs `python3 deploy/build_site.py` on Vercel and serves `deploy/site` (see root `vercel.json`). So commit everything the build reads (`canvas/project`, `mobile/index.html`, `mobileapp/index.html`, assets) and `git push origin main`, then wait for the deployment to show READY (`curl https://api.vercel.com/v6/deployments?projectId=termy-demo&limit=1`; the network proxy adds the token) and re-run `check2.js` with `BASE=https://termy-demo.vercel.app`. Don't use `deploy/vercel_deploy.py` for production any more: the next Git build replaces it. Keep root `vercel.json` and the generated `deploy/site/vercel.json` in step (redirects, headers, cleanUrls).
+6. **Deploy = push to GitHub.** Cloudflare builds from jojonaji/Termy on every push to `main` and serves `deploy/site` (Vercel is retired, ignore the Vercel API). Commit everything the build reads (`canvas/project`, `mobile/index.html`, `mobileapp/index.html`, assets), `git push origin main`, wait about a minute, then run `node deploy/check2.js https://termy.studiosbeon.workers.dev` and check `/sw.js` shows the new version.
 7. Log what changed in `docs/progress-log.md`.
 
 ## Gotchas
 
-- Share only `termy-demo.vercel.app`; the per-deployment URL contains the owner's account name.
+- (Retired Vercel note) Share only the Cloudflare link now; the per-deployment URL contains the owner's account name.
 - The site's DC runtime is `app/dcprev.js` plus patches in `build_site.py` (ref callbacks, focus keeping). Fixed-size boards are zoomed to fit; marketing pages are fluid above 1366px.
 - Phone redirects must run after the viewport meta, or phones read a 980px layout and bounce between `/app` and `/web-app`.
 - Playwright's `request` API does not use the proxy; check live links with `curl`.

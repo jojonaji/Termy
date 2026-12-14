@@ -111,3 +111,5 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - HQ publishes through the Worker when given the admin key and shows devices used per code with reset.
 - Fixed: the service worker was caching `/api/check` (stale "allowed" answers); now excluded, service worker v6.
 - 41 unit checks, plus end-to-end runs in the real Workers runtime (wrangler dev): lock, panic, expiry, codes, revoke, reset, HQ to Worker. Not yet run on the live Cloudflare account: KV and ADMIN_KEY still need to be set up (docs/worker-setup.md).
+
+- Vercel retired (Dec 2026) at Jojo's request. Cloudflare (termy.studiosbeon.workers.dev) is the only live host. The Vercel project still exists until Jojo pauses or deletes it in the Vercel dashboard.
