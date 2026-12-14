@@ -182,6 +182,7 @@ if os.path.exists(SC + 'hq/index.html'):  # Termy HQ (staff console): unlisted, 
     shutil.copy(SC + 'hq/index.html', OUT + 'hq/index.html')
 shutil.copy(SC + 'shared/pwa/apple-touch-icon.png', OUT + 'apple-touch-icon.png')
 shutil.copy(SC + 'shared/pwa/favicon.png', OUT + 'favicon.png')
+shutil.copy(SC + 'shared/404.html', OUT + '404.html')
 shutil.copy(SC + 'shared/pwa/favicon.ico', OUT + 'favicon.ico')
 shutil.copy(SC + 'shared/pwa/sw.js', OUT + 'sw.js')
 shutil.copy(SC + 'shared/pwa/apple-touch-icon.png', OUT + 'apple-touch-icon-precomposed.png')
