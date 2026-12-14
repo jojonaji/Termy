@@ -85,6 +85,7 @@ input.in,.in,select.in,textarea.in{border-radius:12px}
 .btn.gh{box-shadow:inset 0 0 0 1px #e4e4e7!important}.btn.gh.w{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important}.btn.gh.dng{box-shadow:inset 0 0 0 1px #b3261e!important}
 /* NO SHADOWS, overlays and marketing included (Jojo 14/12). Hover may lift. */
 .toast,.dlg,.sdd-m,.dp,.sc-sw i,.sw::after,.ttg,.sb,.si,.ss,.sm,.stt.on,.sdl,.sto,.scal,.cc,.glass-sm,.glass.rv,form.glass,.bn:not(:hover),.bw:not(:hover),a.btn-blue:not(:hover),a.gbtn:not(:hover),.cht .pt{box-shadow:none!important}
+.card:has(.pc),.card:has(.cal){border-radius:0!important}
 /* unread markers: round dots */
 .dot{border-radius:50%}
 """
