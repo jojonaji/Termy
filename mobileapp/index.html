@@ -477,6 +477,19 @@ body{background-image:none;background:#dfe5f3}
 #shell .bt i{font-style:normal;color:#34b7f1;letter-spacing:-3px;margin-left:2px}
 /* phone: no blue bands (comment 02/12). Page ground = app ground, so the browser's top and bottom bars blend in and nothing blue covers the list. The blue backdrop stays on laptops, around the phone frame. */
 @media (max-width:499px){html,body{background:#f4f6fa!important;background-image:none!important}#shell{box-shadow:none!important}}
+
+/* ===== comments 14/12: header always visible, tab bar locked to the bottom, glass count cards ===== */
+#shell .bar{background:rgba(243,246,253,.96);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);position:sticky;top:0;z-index:7}
+@media (max-width:500px){#shell{position:fixed;top:0;left:0;right:0;bottom:0;height:auto;max-width:none;margin:0}}
+#shell[data-nav=a] .tabbar{margin-bottom:max(8px,calc(env(safe-area-inset-bottom) - 22px))}
+#shell[data-nav=b] .tabbar{margin-bottom:max(8px,calc(env(safe-area-inset-bottom) - 22px))}
+#shell[data-nav=a]:has(.tabbar) #app,#shell[data-nav=b]:has(.tabbar) #app{padding-bottom:88px}
+.cnt>div{border:1px solid;border-top-width:1px!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.cnt>div:nth-child(1){background:rgba(10,122,75,.14);border-color:rgba(10,122,75,.3)!important;color:#065c38}
+.cnt>div:nth-child(2){background:rgba(179,38,30,.12);border-color:rgba(179,38,30,.28)!important;color:#8f1d17}
+.cnt>div:nth-child(3){background:rgba(239,188,44,.26);border-color:rgba(190,140,0,.38)!important;color:#6b4a00}
+.cnt>div:nth-child(4){background:rgba(91,102,112,.12);border-color:rgba(91,102,112,.26)!important;color:#323c52}
+.cnt .lb{color:inherit;opacity:.85;font-weight:700}
 </style>
 <div id="shell" data-nav="a"><div id="app"></div><div id="tabs"></div></div>
 <script>

@@ -465,260 +465,260 @@
       "y": 5400
     },
     "mobile/m-a-absent.dc.html": {
-      "h": 2991,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Absent today",
-      "w": 390,
       "x": 3290,
-      "y": 7663
+      "y": 7627,
+      "w": 390,
+      "h": 2979,
+      "title": "Mobile: Admin: Absent today",
+      "page": "mobile-app"
     },
     "mobile/m-a-class.dc.html": {
-      "h": 1112,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Class",
-      "w": 390,
       "x": 940,
-      "y": 7663
+      "y": 7627,
+      "w": 390,
+      "h": 1100,
+      "title": "Mobile: Admin: Class",
+      "page": "mobile-app"
     },
     "mobile/m-a-classes.dc.html": {
-      "h": 1779,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Classes",
-      "w": 390,
       "x": 470,
-      "y": 7663
+      "y": 7627,
+      "w": 390,
+      "h": 1767,
+      "title": "Mobile: Admin: Classes",
+      "page": "mobile-app"
     },
     "mobile/m-a-cover.dc.html": {
-      "h": 1147,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Cover a class",
-      "w": 390,
       "x": 2820,
-      "y": 7663
+      "y": 7627,
+      "w": 390,
+      "h": 1135,
+      "title": "Mobile: Admin: Cover a class",
+      "page": "mobile-app"
     },
     "mobile/m-a-export.dc.html": {
-      "h": 844,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Export",
-      "w": 390,
       "x": 3760,
-      "y": 7663
+      "y": 7627,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Admin: Export",
+      "page": "mobile-app"
     },
     "mobile/m-a-history.dc.html": {
-      "h": 860,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: History",
-      "w": 390,
       "x": 0,
-      "y": 10854
+      "y": 10806,
+      "w": 390,
+      "h": 848,
+      "title": "Mobile: Admin: History",
+      "page": "mobile-app"
     },
     "mobile/m-a-home.dc.html": {
-      "h": 1350,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: School today",
-      "w": 390,
       "x": 0,
-      "y": 7663
+      "y": 7627,
+      "w": 390,
+      "h": 1338,
+      "title": "Mobile: Admin: School today",
+      "page": "mobile-app"
     },
     "mobile/m-a-import.dc.html": {
-      "h": 844,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Import",
-      "w": 390,
       "x": 470,
-      "y": 10854
+      "y": 10806,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Admin: Import",
+      "page": "mobile-app"
     },
     "mobile/m-a-more.dc.html": {
-      "h": 1025,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: More",
-      "w": 390,
       "x": 1880,
-      "y": 10854
+      "y": 10806,
+      "w": 390,
+      "h": 1013,
+      "title": "Mobile: Admin: More",
+      "page": "mobile-app"
     },
     "mobile/m-a-notes.dc.html": {
-      "h": 844,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Notifications",
-      "w": 390,
       "x": 1410,
-      "y": 10854
+      "y": 10806,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Admin: Notifications",
+      "page": "mobile-app"
     },
     "mobile/m-a-setup.dc.html": {
-      "h": 938,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Setup",
-      "w": 390,
       "x": 940,
-      "y": 10854
+      "y": 10806,
+      "w": 390,
+      "h": 926,
+      "title": "Mobile: Admin: Setup",
+      "page": "mobile-app"
     },
     "mobile/m-a-stats.dc.html": {
-      "h": 1275,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Statistics",
-      "w": 390,
       "x": 2350,
-      "y": 7663
+      "y": 7627,
+      "w": 390,
+      "h": 1263,
+      "title": "Mobile: Admin: Statistics",
+      "page": "mobile-app"
     },
     "mobile/m-a-teacher.dc.html": {
-      "h": 1013,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Teacher",
-      "w": 390,
       "x": 1880,
-      "y": 7663
+      "y": 7627,
+      "w": 390,
+      "h": 1001,
+      "title": "Mobile: Admin: Teacher",
+      "page": "mobile-app"
     },
     "mobile/m-a-teachers.dc.html": {
-      "h": 1556,
-      "page": "mobile-app",
-      "title": "Mobile: Admin: Teachers",
-      "w": 390,
       "x": 1410,
-      "y": 7663
+      "y": 7627,
+      "w": 390,
+      "h": 1544,
+      "title": "Mobile: Admin: Teachers",
+      "page": "mobile-app"
     },
     "mobile/m-forgot.dc.html": {
-      "h": 844,
-      "page": "mobile-app",
-      "title": "Mobile: Forgot password",
-      "w": 390,
       "x": 470,
-      "y": 300
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Forgot password",
+      "page": "mobile-app"
     },
     "mobile/m-help.dc.html": {
-      "h": 844,
-      "page": "mobile-app",
-      "title": "Mobile: Help",
-      "w": 390,
       "x": 1410,
-      "y": 300
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Help",
+      "page": "mobile-app"
     },
     "mobile/m-login.dc.html": {
-      "h": 844,
-      "page": "mobile-app",
-      "title": "Mobile: Sign in",
-      "w": 390,
       "x": 0,
-      "y": 300
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Sign in",
+      "page": "mobile-app"
     },
     "mobile/m-profile.dc.html": {
-      "h": 931,
-      "page": "mobile-app",
-      "title": "Mobile: Profile and settings",
-      "w": 390,
       "x": 1880,
-      "y": 300
+      "y": 300,
+      "w": 390,
+      "h": 919,
+      "title": "Mobile: Profile and settings",
+      "page": "mobile-app"
     },
     "mobile/m-signup.dc.html": {
-      "h": 844,
-      "page": "mobile-app",
-      "title": "Mobile: Create account",
-      "w": 390,
       "x": 940,
-      "y": 300
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Create account",
+      "page": "mobile-app"
     },
     "mobile/m-t-exam.dc.html": {
-      "h": 2332,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Exam paper",
-      "w": 390,
       "x": 1880,
-      "y": 1931
+      "y": 1919,
+      "w": 390,
+      "h": 2320,
+      "title": "Mobile: Teacher: Exam paper",
+      "page": "mobile-app"
     },
     "mobile/m-t-exams.dc.html": {
-      "h": 942,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Exams",
-      "w": 390,
       "x": 1410,
-      "y": 1931
+      "y": 1919,
+      "w": 390,
+      "h": 930,
+      "title": "Mobile: Teacher: Exams",
+      "page": "mobile-app"
     },
     "mobile/m-t-grades.dc.html": {
-      "h": 3655,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Grades",
-      "w": 390,
       "x": 940,
-      "y": 1931
+      "y": 1919,
+      "w": 390,
+      "h": 3643,
+      "title": "Mobile: Teacher: Grades",
+      "page": "mobile-app"
     },
     "mobile/m-t-home.dc.html": {
-      "h": 1246,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Today",
-      "w": 390,
       "x": 0,
-      "y": 1931
+      "y": 1919,
+      "w": 390,
+      "h": 1234,
+      "title": "Mobile: Teacher: Today",
+      "page": "mobile-app"
     },
     "mobile/m-t-more.dc.html": {
-      "h": 860,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: More",
-      "w": 390,
       "x": 1410,
-      "y": 5786
+      "y": 5762,
+      "w": 390,
+      "h": 848,
+      "title": "Mobile: Teacher: More",
+      "page": "mobile-app"
     },
     "mobile/m-t-notes.dc.html": {
-      "h": 844,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Notifications",
-      "w": 390,
       "x": 940,
-      "y": 5786
+      "y": 5762,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Teacher: Notifications",
+      "page": "mobile-app"
     },
     "mobile/m-t-print.dc.html": {
-      "h": 950,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Print preview",
-      "w": 390,
       "x": 2350,
-      "y": 1931
+      "y": 1919,
+      "w": 390,
+      "h": 938,
+      "title": "Mobile: Teacher: Print preview",
+      "page": "mobile-app"
     },
     "mobile/m-t-pupil.dc.html": {
-      "h": 1177,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Pupil",
-      "w": 390,
       "x": 0,
-      "y": 5786
+      "y": 5762,
+      "w": 390,
+      "h": 1165,
+      "title": "Mobile: Teacher: Pupil",
+      "page": "mobile-app"
     },
     "mobile/m-t-pupils.dc.html": {
-      "h": 2044,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Pupils",
-      "w": 390,
       "x": 3760,
-      "y": 1931
+      "y": 1919,
+      "w": 390,
+      "h": 2032,
+      "title": "Mobile: Teacher: Pupils",
+      "page": "mobile-app"
     },
     "mobile/m-t-register.dc.html": {
-      "h": 2184,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Take register",
-      "w": 390,
       "x": 470,
-      "y": 1931
+      "y": 1919,
+      "w": 390,
+      "h": 2169,
+      "title": "Mobile: Teacher: Take register",
+      "page": "mobile-app"
     },
     "mobile/m-t-reports.dc.html": {
-      "h": 978,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Report cards",
-      "w": 390,
       "x": 470,
-      "y": 5786
+      "y": 5762,
+      "w": 390,
+      "h": 966,
+      "title": "Mobile: Teacher: Report cards",
+      "page": "mobile-app"
     },
     "mobile/m-t-stats.dc.html": {
-      "h": 1639,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Class stats",
-      "w": 390,
       "x": 3290,
-      "y": 1931
+      "y": 1919,
+      "w": 390,
+      "h": 1627,
+      "title": "Mobile: Teacher: Class stats",
+      "page": "mobile-app"
     },
     "mobile/m-t-timetable.dc.html": {
-      "h": 1010,
-      "page": "mobile-app",
-      "title": "Mobile: Teacher: Timetable",
-      "w": 390,
       "x": 2820,
-      "y": 1931
+      "y": 1919,
+      "w": 390,
+      "h": 998,
+      "title": "Mobile: Teacher: Timetable",
+      "page": "mobile-app"
     }
   },
   "createdOnFiles": {
@@ -754,30 +754,30 @@
   "notes": {
     "ma0": {
       "kind": "title1",
-      "maxW": 4150,
-      "page": "mobile-app",
       "text": "Mobile app: sign in and shared",
-      "w": 240,
       "x": 0,
-      "y": 0
+      "y": 0,
+      "w": 240,
+      "maxW": 4150,
+      "page": "mobile-app"
     },
     "ma1": {
       "kind": "title1",
-      "maxW": 4150,
-      "page": "mobile-app",
       "text": "Mobile app: teacher",
-      "w": 240,
       "x": 0,
-      "y": 1631
+      "y": 1619,
+      "w": 240,
+      "maxW": 4150,
+      "page": "mobile-app"
     },
     "ma2": {
       "kind": "title1",
-      "maxW": 4150,
-      "page": "mobile-app",
       "text": "Mobile app: admin",
-      "w": 240,
       "x": 0,
-      "y": 7363
+      "y": 7327,
+      "w": 240,
+      "maxW": 4150,
+      "page": "mobile-app"
     },
     "t1": {
       "kind": "title1",
@@ -829,30 +829,30 @@
     },
     "wa0": {
       "kind": "title1",
-      "maxW": 5704,
-      "page": "web-app",
       "text": "Sign in",
-      "w": 240,
       "x": 0,
-      "y": 0
+      "y": 0,
+      "w": 240,
+      "maxW": 5704,
+      "page": "web-app"
     },
     "wa1": {
       "kind": "title1",
-      "maxW": 5704,
-      "page": "web-app",
       "text": "Teacher web app",
-      "w": 240,
       "x": 0,
-      "y": 1468
+      "y": 1468,
+      "w": 240,
+      "maxW": 5704,
+      "page": "web-app"
     },
     "wa2": {
       "kind": "title1",
-      "maxW": 5704,
-      "page": "web-app",
       "text": "Admin web app",
-      "w": 240,
       "x": 0,
-      "y": 5840
+      "y": 5840,
+      "w": 240,
+      "maxW": 5704,
+      "page": "web-app"
     }
   },
   "order": [

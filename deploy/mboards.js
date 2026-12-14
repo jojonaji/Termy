@@ -21,11 +21,11 @@ for(const [r,title] of R){await p.evaluate(h=>{location.hash=h;try{localStorage.
   c.querySelectorAll('[style]').forEach(e=>{if(/animation/.test(e.getAttribute('style')))e.style.animation='none';});
   return c.outerHTML;});
  // measure full height with scrolling content unrolled
- const h=await p.evaluate(()=>{const sh=document.getElementById('shell'),ap=document.getElementById('app');const old=[sh.style.height,ap.style.overflow,ap.style.flex];sh.style.height='auto';ap.style.overflow='visible';ap.style.flex='none';const hh=Math.ceil(sh.getBoundingClientRect().height);sh.style.height=old[0];ap.style.overflow=old[1];ap.style.flex=old[2];return Math.max(844,hh);});
+ const h=await p.evaluate(()=>{const sh=document.getElementById('shell'),ap=document.getElementById('app');const old=[sh.style.height,ap.style.overflow,ap.style.flex];sh.style.height='auto';sh.style.position='relative';ap.style.overflow='visible';ap.style.flex='none';const hh=Math.ceil(sh.getBoundingClientRect().height);sh.style.height=old[0];sh.style.position='';ap.style.overflow=old[1];ap.style.flex=old[2];return Math.max(844,hh);});
  const stem='m'+r.replace(/\//g,'-');
  const doc='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Termy mobile: '+title+'</title>\n<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n<helmet>\n'
   +(imp?'<link rel="stylesheet" href="'+imp.replace(/&/g,'&amp;')+'">\n':'')
-  +'<style>\n'+css2+'\n/* canvas snapshot: whole screen unrolled, nav at the bottom */\nbody{min-height:0;background:#dfe5f3}\n#shell{height:auto!important;margin:0!important;max-width:none;width:390px;min-height:844px}\n#app{overflow:visible!important;flex:none!important}\n.view{animation:none!important}\n</style>\n</helmet>\n'
+  +'<style>\n'+css2+'\n/* canvas snapshot: whole screen unrolled, nav at the bottom */\nbody{min-height:0;background:#dfe5f3}\n#shell{position:relative!important;height:auto!important;margin:0!important;max-width:none;width:390px;min-height:844px}\n#app{overflow:visible!important;flex:none!important}\n.view{animation:none!important}\n</style>\n</helmet>\n'
   +snap.replace(/\{\{/g,'{ {')+'\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{"$preview":{"width":390,"height":'+h+'}}\'>\nclass Component extends DCLogic {\nrenderVals() { return {}; }\n}\n</script>\n</body>\n</html>\n';
  fs.writeFileSync(OUT+stem+'.dc.html',doc);out.push({file:'mobile/'+stem+'.dc.html',title:'Mobile: '+title,h,r});}
 fs.writeFileSync(S+'deploy/mboards.json',JSON.stringify(out,null,1));console.log(out.length,'boards',out.map(o=>o.h).join(','));await b.close();})();
