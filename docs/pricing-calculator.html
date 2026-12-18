@@ -1,0 +1,232 @@
+<title>Termy price planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A private price planner for Termy, a school register app for Nigerian schools. Pick a school size and the modules a school wants, set the bundle discount, and see the price per term, the gross margin, and how it compares with other Nigerian school software. A table shows yearly revenue and profit for 5 to 100 schools.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: controls column on the left, live results on the right; stacks on phones. Hairline grid, square corners, Termy navy/blue/gold. */
+:root{
+  --bg:#f3f6fd; --surface:#fcfdff; --fg:#0d1330; --mute:#566075; --line:#d9e0f2;
+  --blue:#2746fb; --blue-soft:#e9edff; --gold:#efbc2c; --good:#0a7a4b; --bad:#b3261e; --bar:#c9d2e8;
+  --dm:'DM Sans',system-ui,sans-serif; --body:'Instrument Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a0f24; --surface:#121a38; --fg:#e8ecff; --mute:#a3acc8; --line:#27315c;
+  --blue:#7f98ff; --blue-soft:#1b2656; --gold:#efbc2c; --good:#3fd193; --bad:#ff8077; --bar:#34406e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0f24; --surface:#121a38; --fg:#e8ecff; --mute:#a3acc8; --line:#27315c;
+  --blue:#7f98ff; --blue-soft:#1b2656; --gold:#efbc2c; --good:#3fd193; --bad:#ff8077; --bar:#34406e; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--body);padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:800 clamp(30px,5vw,46px)/1.02 var(--dm);letter-spacing:-.045em;margin:0 0 6px;text-wrap:balance}
+h2{font:800 13px var(--dm);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:2px;background:var(--line);border:2px solid var(--line)}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--surface);padding:20px;min-width:0}
+.field{display:grid;gap:6px;margin-bottom:16px}
+label,.lbl{font-weight:600;font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.val{font:700 15px var(--dm);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue)}
+input[type=number]{width:100%;height:40px;padding:0 10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 15px var(--body);font-variant-numeric:tabular-nums}
+input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.mod{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.mod input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--blue)}
+.mod b{display:block;font-weight:600}
+.mod small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
+.mod .p{font:700 13px var(--dm);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.sub-in{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:12px;color:var(--mute)}
+.sub-in input[type=number]{width:96px;height:32px}
+.hero{display:grid;gap:4px;padding-bottom:18px;border-bottom:2px solid var(--line);margin-bottom:18px}
+.big{font:800 clamp(38px,6vw,60px)/1 var(--dm);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{font:600 12px var(--body);padding:5px 10px;background:var(--blue-soft);color:var(--blue);font-variant-numeric:tabular-nums}
+.chip.gold{background:var(--gold);color:#0d1330}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-bottom:22px}
+.kv div{background:var(--surface);padding:12px}
+.kv span{display:block;font-size:12px;color:var(--mute)}
+.kv b{font:800 20px var(--dm);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kv .good{color:var(--good)}
+.bars{display:grid;gap:8px;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 96px;gap:10px;align-items:center;font-size:13px}
+.bar .t{height:16px;background:var(--bg);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--bar)}
+.bar.me .t i{background:var(--blue)}
+.bar.me{font-weight:700}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.bar .na{color:var(--mute);font-size:12px}
+@media (max-width:520px){.bar{grid-template-columns:84px minmax(0,1fr) 78px;font-size:12px}}
+.note{font-size:12px;color:var(--mute);margin:8px 0 22px;max-width:70ch}
+.tbl{overflow-x:auto;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}
+th:first-child,td:first-child{text-align:left}
+th{font:700 12px var(--dm);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+td.hi{font-weight:700}
+.warn{border-left:4px solid var(--gold);padding:8px 12px;background:var(--blue-soft);font-size:13px;margin-bottom:18px}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style>
+
+<div class="wrap">
+  <h1>Termy price planner</h1>
+  <p class="lede">Pick a school and the modules it wants. Prices, costs and competitor figures are working assumptions, so change any number and watch the result move.</p>
+
+  <div class="grid">
+    <div class="col" id="controls">
+      <h2>The school</h2>
+      <div class="field">
+        <div class="row"><label for="pupils">Pupils</label><span class="val" id="pupilsV">700</span></div>
+        <input id="pupils" type="range" min="20" max="2500" step="10" value="700">
+      </div>
+      <div class="fx">
+        <div class="field"><label for="staff">Staff</label><input id="staff" type="number" min="0" value="30"></div>
+        <div class="field"><label for="boarders">Boarders</label><input id="boarders" type="number" min="0" value="0"></div>
+        <div class="field"><label for="tested">Pupils sitting CBT</label><input id="tested" type="number" min="0" value="210"></div>
+        <div class="field"><label for="campuses">Campuses</label><input id="campuses" type="number" min="1" value="1"></div>
+      </div>
+
+      <h2 style="margin-top:8px">Modules (per term)</h2>
+      <div id="mods"></div>
+
+      <div class="field" style="margin-top:16px">
+        <div class="row"><label for="disc">Bundle discount</label><span class="val" id="discV">15%</span></div>
+        <input id="disc" type="range" min="0" max="20" step="1" value="15">
+        <small style="color:var(--mute);font-size:12px">Applies when Parent Connect, Fees and Homework are all switched on (Termy Complete).</small>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="hero">
+        <h2 id="planName">Termy Complete</h2>
+        <div class="big" id="total">₦0</div>
+        <div id="sub" style="color:var(--mute)"></div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="kv" id="kv"></div>
+
+      <h2>Against other Nigerian platforms</h2>
+      <div class="bars" id="bars"></div>
+      <p class="note">Total per term for a school of this size, base product only, from the August 2026 listings in two promotional articles. Most rivals charge extra for messaging, setup and some modules, and none of it is verified with the vendors.</p>
+
+      <h2>If you had 5 to 100 schools like this one</h2>
+      <div class="tbl"><table id="scale"></table></div>
+      <div class="fx" style="margin-top:14px">
+        <div class="field"><label for="team">Team and running costs a year (₦)</label><input id="team" type="number" min="0" step="500000" value="12000000"></div>
+        <div class="field"><label for="fx">Naira per US dollar</label><input id="fx" type="number" min="1" value="1450"></div>
+        <div class="field"><label for="msgs">Parent messages per pupil per term</label><input id="msgs" type="number" min="0" step="0.5" value="17.5"></div>
+        <div class="field"><label for="mcost">Cost per message (₦)</label><input id="mcost" type="number" min="0" step="0.5" value="10.3"></div>
+        <div class="field"><label for="host">Hosting per pupil per term (₦)</label><input id="host" type="number" min="0" value="15"></div>
+        <div class="field"><label for="onb">Onboarding fee, first year (₦)</label><input id="onb" type="number" min="0" step="10000" value="150000"></div>
+      </div>
+      <div class="warn" id="be"></div>
+      <p class="note">Gross profit here is revenue minus messaging and hosting. Payment gateway fees are paid by parents or schools and are not counted. Staff, support, onboarding time and tax are inside the team cost you set above. Assumes every school pays on time.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var MODS=[
+    {id:'parent',name:'Parent Connect',desc:'Weekly digest plus daily late and absent alerts by WhatsApp or SMS',unit:'pupil',price:350,on:true},
+    {id:'fees',name:'Fees and Payments',desc:'Invoices, receipts, part payments, arrears, receipt photo capture, Paystack links',unit:'pupil',price:150,on:true},
+    {id:'hw',name:'Homework and lesson notes',desc:'Assignments feed the weekly digest',unit:'pupil',price:100,on:true},
+    {id:'cbt',name:'CBT and online exams',desc:'Timed tests, auto-marking, results into grades',unit:'tested',price:250,on:false},
+    {id:'staffpay',name:'Staff payments tracking',desc:'Record and import what was paid to staff (Excel or bank statement)',unit:'staff',price:1200,on:false},
+    {id:'adm',name:'Admissions',desc:'Online enrolment form and applicant list',unit:'flat',price:40000,on:false},
+    {id:'ops',name:'Operations pack',desc:'Expenses, stores, transport, library',unit:'flat',price:60000,on:false},
+    {id:'board',name:'Boarding',desc:'Dorm roll call, exeat, prep, remarks, meals',unit:'boarder',price:300,on:false},
+    {id:'insight',name:'Insight Pro',desc:'Written summaries and suggested teacher remarks',unit:'pupil',price:100,on:false},
+    {id:'net',name:'Network console',desc:'One view across campuses (each extra campus)',unit:'campus',price:40000,on:false}
+  ];
+  var UNIT={pupil:'per pupil',tested:'per pupil tested',staff:'per staff',flat:'flat',boarder:'per boarder',campus:'per extra campus'};
+  var BANDS=[[150,75000],[400,180000],[800,350000],[1500,600000]];
+  var $=function(id){return document.getElementById(id)};
+  var N=function(x){return Math.round(x).toLocaleString('en-NG')};
+  var naira=function(x){return '₦'+N(x)};
+  var short=function(x){return x>=1e6?'₦'+(x/1e6).toFixed(x>=1e8?0:1).replace(/\.0$/,'')+'M':naira(x)};
+
+  var box=$('mods');
+  MODS.forEach(function(m){
+    var d=document.createElement('div');d.className='mod';
+    d.innerHTML='<input type="checkbox" id="m_'+m.id+'"'+(m.on?' checked':'')+' aria-label="'+m.name+'"><div><b>'+m.name+'</b><small>'+m.desc+'</small>'+
+      '<div class="sub-in"><label for="p_'+m.id+'">Price (₦)</label><input type="number" id="p_'+m.id+'" value="'+m.price+'" min="0" step="'+(m.price>=10000?5000:10)+'"></div></div>'+
+      '<div class="p">'+UNIT[m.unit]+'</div>';
+    box.appendChild(d);
+  });
+
+  function base(p){
+    for(var i=0;i<BANDS.length;i++){if(p<=BANDS[i][0])return BANDS[i][1];}
+    return p*400;
+  }
+  function comp(p){
+    function band(t){for(var i=0;i<t.length;i++){if(p<=t[i][0])return t[i][1];}return null}
+    return [
+      ['Nersapp',230*p,'results only; core free'],
+      ['SchoolKit',p<=100?0:band([[200,45000],[600,90000],[1200,180000]])],
+      ['SchoolOS',180000],
+      ['Akada',p<=100?55000:band([[300,115000],[600,190000],[1000,280000]])],
+      ['Edunile',band([[150,100000],[500,275000],[1000,500000],[2000,800000]])],
+      ['SchoolViewers',p<=100?0:600*p,'Growth plan'],
+      ['FlexiSAF',p<=50?0:2000*p,'Standard, "from"']
+    ];
+  }
+  function calc(){
+    var p=+$('pupils').value, staff=+$('staff').value||0, boarders=+$('boarders').value||0, tested=+$('tested').value||0, camps=Math.max(1,+$('campuses').value||1);
+    var disc=+$('disc').value/100;
+    var on={};MODS.forEach(function(m){on[m.id]=$('m_'+m.id).checked});
+    var b=base(p), lines=[['Base ('+N(p)+' pupils)',b]], sum=b;
+    MODS.forEach(function(m){
+      if(!on[m.id])return;
+      var pr=+$('p_'+m.id).value||0, q=1;
+      if(m.unit==='pupil')q=p; else if(m.unit==='tested')q=Math.min(tested,p); else if(m.unit==='staff')q=staff; else if(m.unit==='boarder')q=boarders; else if(m.unit==='campus')q=camps-1;
+      if(q<=0)return;
+      var v=pr*q; lines.push([m.name,v]); sum+=v;
+    });
+    var complete=on.parent&&on.fees&&on.hw;
+    var off=complete?Math.round(sum*disc):0, total=sum-off;
+    var cogs=p*(+$('host').value||0)+(on.parent?p*(+$('msgs').value||0)*(+$('mcost').value||0):0);
+    var free=(p<=100&&sum===b&&!MODS.some(function(m){return on[m.id]}));
+    return {p:p,lines:lines,sum:sum,off:off,total:free?0:total,cogs:free?p*(+$('host').value||0):cogs,complete:complete,free:free,on:on};
+  }
+  function render(){
+    $('pupilsV').textContent=N($('pupils').value);$('discV').textContent=$('disc').value+'%';
+    var r=calc(), perPupil=r.p?r.total/r.p:0, gp=r.total-r.cogs, gm=r.total?gp/r.total:0, fx=+$('fx').value||1;
+    var nAdd=MODS.filter(function(m){return r.on[m.id]}).length;
+    $('planName').textContent=r.free?'Free tier (attendance only)':(r.complete?'Termy Complete'+(nAdd>3?' plus extras':''):(nAdd?'Base plus '+nAdd+' module'+(nAdd>1?'s':''):'Base only'));
+    $('total').textContent=r.free?'₦0':naira(r.total);
+    $('sub').textContent=r.free?'Up to 100 pupils: daily attendance and absent list, no parent messages.':'per term, '+naira(perPupil)+' per pupil per term, about '+naira(perPupil/4)+' per pupil a month';
+    var chips='';
+    if(r.off)chips+='<span class="chip gold">'+Math.round(+$('disc').value)+'% bundle saving '+naira(r.off)+'</span>';
+    chips+='<span class="chip">'+naira(r.total*3)+' a year</span><span class="chip">about $'+N(r.total*3/fx)+' a year</span>';
+    $('chips').innerHTML=chips;
+    $('kv').innerHTML=
+      '<div><span>Direct costs per term</span><b>'+naira(r.cogs)+'</b></div>'+
+      '<div><span>Gross profit per term</span><b class="good">'+naira(gp)+'</b></div>'+
+      '<div><span>Gross margin</span><b>'+Math.round(gm*100)+'%</b></div>'+
+      '<div><span>Itemised price before discount</span><b>'+naira(r.sum)+'</b></div>';
+    // bars
+    var rows=comp(r.p), mx=r.total;
+    rows.forEach(function(x){if(x[1]!=null&&x[1]>mx)mx=x[1]});
+    var h='<div class="bar me"><span>Termy</span><div class="t"><i style="width:'+(mx?r.total/mx*100:0)+'%"></i></div><em>'+(r.free?'free':naira(r.total))+'</em></div>';
+    rows.forEach(function(x){
+      if(x[1]==null){h+='<div class="bar"><span>'+x[0]+'</span><div class="na">custom quote at this size</div><em></em></div>';return;}
+      h+='<div class="bar"><span>'+x[0]+'</span><div class="t"><i style="width:'+(mx?x[1]/mx*100:0)+'%"></i></div><em>'+(x[1]?naira(x[1]):'free')+'</em></div>';
+    });
+    $('bars').innerHTML=h;
+    // scale table
+    var yrRev=r.total*3, yrGP=gp*3, onb=+$('onb').value||0, team=+$('team').value||0;
+    var t='<tr><th>Schools</th><th>Pupils</th><th>Revenue a year</th><th>Gross profit</th><th>After team cost</th><th>In US dollars</th></tr>';
+    [5,10,20,50,100].forEach(function(n){
+      var rev=yrRev*n+onb*n, g=yrGP*n+onb*n, left=g-team;
+      t+='<tr><td>'+n+'</td><td>'+N(n*r.p)+'</td><td>'+short(rev)+'</td><td class="hi">'+short(g)+'</td><td style="color:'+(left<0?'var(--bad)':'var(--good)')+'">'+(left<0?'-':'')+short(Math.abs(left))+'</td><td>'+(left<0?'-':'')+'$'+N(Math.abs(left)/fx)+'</td></tr>';
+    });
+    $('scale').innerHTML=t;
+    var per=yrGP; var be=per>0?Math.ceil((team-0)/(per+onb)):null;
+    $('be').textContent=be?'At this price and size, about '+be+' school'+(be>1?'s':'')+' cover a team cost of '+naira(team)+' a year (first-year onboarding fees included).':'This setup makes no gross profit, so no number of schools covers the team.';
+  }
+  document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',render)});
+  render();
+})();
+</script>
