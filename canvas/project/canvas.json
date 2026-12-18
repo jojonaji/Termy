@@ -719,6 +719,13 @@
       "h": 998,
       "title": "Mobile: Teacher: Timetable",
       "page": "mobile-app"
+    },
+    "NouricoIcons.dc.html": {
+      "x": -37,
+      "y": 18400,
+      "w": 1366,
+      "h": 640,
+      "title": "Nourico-style icon set (draft)"
     }
   },
   "createdOnFiles": {
@@ -940,7 +947,8 @@
     "Contact.dc.html",
     "TeamC.dc.html",
     "TeamA.dc.html",
-    "Compare.dc.html"
+    "Compare.dc.html",
+    "NouricoIcons.dc.html"
   ],
   "pages": [
     {
