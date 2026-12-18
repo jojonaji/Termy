@@ -41,6 +41,9 @@ input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 .hero{display:grid;gap:4px;padding-bottom:18px;border-bottom:2px solid var(--line);margin-bottom:18px}
 .big{font:800 clamp(38px,6vw,60px)/1 var(--dm);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.curtog{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}.curtog span{font:600 12px var(--body);opacity:.7;margin-right:4px}
+.curtog button{font:600 13px var(--body);padding:7px 12px;border:1px solid var(--line,#d9deea);background:transparent;color:inherit;border-radius:999px;cursor:pointer}
+.curtog button[aria-pressed=true]{background:var(--blue,#2746fb);color:#fff;border-color:transparent}
 .chip{font:600 12px var(--body);padding:5px 10px;background:var(--blue-soft);color:var(--blue);font-variant-numeric:tabular-nums}
 .chip.gold{background:var(--gold);color:#0d1330}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-bottom:22px}
@@ -74,6 +77,12 @@ td.hi{font-weight:700}
 
   <div class="grid">
     <div class="col" id="controls">
+      <div class="curtog" role="group" aria-label="Show prices in">
+        <span>Show prices in</span>
+        <button type="button" data-cur="NGN" aria-pressed="true">Naira</button>
+        <button type="button" data-cur="KES" aria-pressed="false">Kenyan shillings</button>
+      </div>
+      <p class="note" id="curnote" style="margin:0 0 10px"></p>
       <h2>The school</h2>
       <div class="field">
         <div class="row"><label for="pupils">Pupils</label><span class="val" id="pupilsV">700</span></div>
@@ -115,6 +124,7 @@ td.hi{font-weight:700}
       <div class="fx" style="margin-top:14px">
         <div class="field"><label for="team">Team and running costs a year (₦)</label><input id="team" type="number" min="0" step="500000" value="12000000"></div>
         <div class="field"><label for="fx">Naira per US dollar</label><input id="fx" type="number" min="1" value="1450"></div>
+        <div class="field"><label for="kes">Kenyan shillings per US dollar</label><input id="kes" type="number" min="1" step="0.5" value="129"></div>
         <div class="field"><label for="msgs">Parent messages per pupil per term</label><input id="msgs" type="number" min="0" step="0.5" value="17.5"></div>
         <div class="field"><label for="mcost">Cost per message (₦)</label><input id="mcost" type="number" min="0" step="0.5" value="10.3"></div>
         <div class="field"><label for="host">Hosting per pupil per term (₦)</label><input id="host" type="number" min="0" value="15"></div>
@@ -144,8 +154,12 @@ td.hi{font-weight:700}
   var BANDS=[[150,75000],[400,180000],[800,350000],[1500,600000]];
   var $=function(id){return document.getElementById(id)};
   var N=function(x){return Math.round(x).toLocaleString('en-NG')};
-  var naira=function(x){return '₦'+N(x)};
-  var short=function(x){return x>=1e6?'₦'+(x/1e6).toFixed(x>=1e8?0:1).replace(/\.0$/,'')+'M':naira(x)};
+  var cur='NGN';
+  var conv=function(x){return cur==='KES'?x/(+$('fx').value||1)*(+$('kes').value||0):x};
+  var sym=function(){return cur==='KES'?'KSh ':'₦'};
+  var money=function(x){return sym()+N(conv(x))};
+  var naira=function(x){return money(x)};
+  var short=function(x){var v=conv(x);return v>=1e6?sym()+(v/1e6).toFixed(v>=1e8?0:1).replace(/\.0$/,'')+'M':sym()+N(v)};
 
   var box=$('mods');
   MODS.forEach(function(m){
@@ -191,14 +205,17 @@ td.hi{font-weight:700}
     return {p:p,lines:lines,sum:sum,off:off,total:free?0:total,cogs:free?p*(+$('host').value||0):cogs,complete:complete,free:free,on:on};
   }
   function render(){
+    $('curnote').textContent=cur==='KES'?'Prices are set in naira and converted at the two dollar rates below (₦'+N(+$('fx').value||0)+' and KSh '+N(+$('kes').value||0)+' per US dollar). Kenya needs its own price test: local rivals, M-Pesa, and message costs differ.':'';
+    document.querySelectorAll('.curtog button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-cur')===cur))});
     $('pupilsV').textContent=N($('pupils').value);$('discV').textContent=$('disc').value+'%';
     var r=calc(), perPupil=r.p?r.total/r.p:0, gp=r.total-r.cogs, gm=r.total?gp/r.total:0, fx=+$('fx').value||1;
     var nAdd=MODS.filter(function(m){return r.on[m.id]}).length;
     $('planName').textContent=r.free?'Free tier (attendance only)':(r.complete?'Termy Complete'+(nAdd>3?' plus extras':''):(nAdd?'Base plus '+nAdd+' module'+(nAdd>1?'s':''):'Base only'));
-    $('total').textContent=r.free?'₦0':naira(r.total);
+    $('total').textContent=r.free?money(0):naira(r.total);
     $('sub').textContent=r.free?'Up to 100 pupils: daily attendance and absent list, no parent messages.':'per term, '+naira(perPupil)+' per pupil per term, about '+naira(perPupil/4)+' per pupil a month';
     var chips='';
     if(r.off)chips+='<span class="chip gold">'+Math.round(+$('disc').value)+'% bundle saving '+naira(r.off)+'</span>';
+    if(cur==='KES')chips+='<span class="chip">₦'+N(r.total)+' per term</span>';
     chips+='<span class="chip">'+naira(r.total*3)+' a year</span><span class="chip">about $'+N(r.total*3/fx)+' a year</span>';
     $('chips').innerHTML=chips;
     $('kv').innerHTML=
@@ -226,6 +243,7 @@ td.hi{font-weight:700}
     var per=yrGP; var be=per>0?Math.ceil((team-0)/(per+onb)):null;
     $('be').textContent=be?'At this price and size, about '+be+' school'+(be>1?'s':'')+' cover a team cost of '+naira(team)+' a year (first-year onboarding fees included).':'This setup makes no gross profit, so no number of schools covers the team.';
   }
+  document.querySelectorAll('.curtog button').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-cur');render()})});
   document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',render)});
   render();
 })();
