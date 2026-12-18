@@ -122,3 +122,12 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Swapped everywhere: mobile app (`ic()` in `mobileapp/index.html`), 32 mobile boards (rebuilt), 33 web boards (in place, hand edits kept), generator (`app/base.py` + `app/nourico.json`, CSS in `app/soft.py`). Arrows, chevrons, plus, tick, close and search stay as strokes.
 - Landing glossy app-icon tiles left alone on purpose (Jojo). Mobile timetable card left as is (Jojo).
 - Checked in desktop Chromium only (mobile app, TeacherHome, AdminHome, mobile More/Today); not on a real phone. Site build: 33 web-app screens, 0 bad links.
+
+## 18/12/2026: Pricing plan and Fees and Payments (mobile)
+
+- Added `docs/pricing-calculator.html` (private price planner, also an Artifact, not on the website), `docs/pricing-plan.md` (decisions so far) and `docs/competitor-quote-questions.md` (questions for other vendors). Competitor prices come from articles and are unverified.
+- Decisions: free tier capped at 100 pupils; Complete bundle discount 15% (up to 20%); payroll replaced by staff payments tracking (record or import, no bank licence); fees with part payments and receipt-photo capture.
+- Built Fees and Payments in the mobile app (`mobileapp/index.html`): admin Fees overview (collected, owed, by class, pupil list with Paid / Part paid / Unpaid tabs), teacher Fees for their class, pupil fee statement, Record payment sheet (method, amount, full or half balance, reference) and Receipt photo capture (camera or gallery, thumbnail kept with the payment). Links from Admin More, Admin Today and Teacher More. Mobile boards rebuilt (36, four new: Admin Fees, Admin Pupil fee, Teacher Fees, Teacher Pupil fee).
+- Demo data only: one class of 26 pupils, a flat N185,000 fee, school totals are a made-up base plus anything recorded. Reminders and payment links are flash messages (SMS, WhatsApp and Paystack are not connected). Photos stay in memory only.
+- Checked in desktop Chromium at 390px (all four routes, part payment, over-balance block, receipt photo upload, no page errors; `mobileapp/test.js` clean; site build 33 pages, 0 bad links). Not checked on a real phone or a real camera.
+- Next: web boards for Fees, then Parent Connect (weekly digest), Homework, Admissions.

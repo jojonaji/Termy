@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Termy mobile: Teacher: Fees</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=DM+Sans:wght@500;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+
+
+:root{--navy:#0d1330;--blue:#2746fb;--gold:#efbc2c;--ground:#f3f6fd;--white:#fcfdff;--line:#d9e0f2;--soft:#e6ebf7;--mute:#5b6670;--green:#0a7a4b;--red:#b3261e;--tint:#e9edff;--ease:cubic-bezier(.16,1,.3,1);--dm:'DM Sans',system-ui,sans-serif;--sg:'Space Grotesk',system-ui,sans-serif;--pad:max(16px,env(safe-area-inset-left))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--ground);color:var(--navy);font-family:'Instrument Sans',system-ui,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background-image:linear-gradient(#dde4f6 1px,transparent 1px),linear-gradient(90deg,#dde4f6 1px,transparent 1px);background-size:48px 48px}
+button,input,select,textarea{font-family:inherit;color:var(--navy);border-radius:0}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px;box-shadow:0 0 0 2px var(--gold)}
+#shell{max-width:430px;margin:0 auto;height:100vh;height:100dvh;background:var(--ground);position:relative;display:flex;flex-direction:column;box-shadow:0 0 0 2px var(--line);overflow:hidden}
+@media (min-width:500px){#shell{height:min(860px,100vh);margin-top:max(0px,calc((100vh - 860px)/2));box-shadow:0 0 0 2px var(--line),0 40px 90px -40px rgba(13,19,48,.45)}}
+#app{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 var(--pad);position:relative;scroll-behavior:smooth;overscroll-behavior:contain}
+.view{animation:vin .6s var(--ease) both;padding-bottom:28px;min-height:100%}
+.view.fwd{animation-name:vfwd}.view.back{animation-name:vback}
+@keyframes vin{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes vfwd{from{opacity:.2;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes vback{from{opacity:.2;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.bar{position:sticky;top:0;z-index:5;background:rgba(252,253,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin:0 calc(-1 * var(--pad));padding:calc(8px + env(safe-area-inset-top)) var(--pad) 8px;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--line);min-height:60px}
+.bar .sp{flex:1}
+.bar .ttl{font:700 15px var(--sg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chip{font-size:10px;font-weight:700;letter-spacing:.08em;padding:0 8px;height:26px;display:inline-flex;align-items:center;background:var(--tint);color:var(--blue);white-space:nowrap}
+.chip.gd{background:var(--gold);color:var(--navy)}
+.iconb{width:44px;height:44px;border:2px solid var(--line);background:var(--white);display:flex;align-items:center;justify-content:center;font:700 13px var(--sg);text-decoration:none;position:relative;flex:none;transition:background .5s var(--ease),transform .3s var(--ease)}
+.iconb:active{background:var(--gold);transform:scale(.94)}
+.iconb i{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;background:var(--red);color:#fff;font:700 10px 'Instrument Sans',sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center}
+.sq{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;background:linear-gradient(180deg,#5d78ff,var(--blue));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(13,19,48,.22),0 2px 5px rgba(39,70,251,.22)}
+.sq.t{background:linear-gradient(180deg,#f2f5ff,#e2e8ff);color:var(--blue);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 2px rgba(39,70,251,.12)}
+.sq.gd{background:linear-gradient(180deg,#f8d15c,var(--gold));color:var(--navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(120,80,0,.25)}
+.sq.n{background:linear-gradient(180deg,#27305c,var(--navy));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 3px rgba(0,0,0,.4)}
+.sq.gr{background:linear-gradient(180deg,#19a268,var(--green));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,40,20,.3)}
+.sq.rd{background:linear-gradient(180deg,#d6453c,var(--red));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 3px rgba(60,0,0,.3)}
+.sq.s{width:30px;height:30px;border-radius:10px}
+.eb{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--blue);margin-top:18px}
+h1{margin:4px 0 14px;font:800 32px/34px var(--dm);letter-spacing:-.045em}
+h2{margin:0;font:800 19px/22px var(--dm);letter-spacing:-.035em}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 8px}
+.lnk{font-size:13px;font-weight:600;color:var(--blue);text-decoration:none;padding:8px 0}
+.lb{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--mute)}
+.sub{font-size:13px;line-height:18px;color:var(--mute)}
+.big{font:800 32px/34px var(--dm);letter-spacing:-.045em}
+.g{display:grid;gap:2px;background:var(--line);border:2px solid var(--line);margin-bottom:14px}
+.c{background:var(--white);padding:14px;min-width:0;text-decoration:none;color:var(--navy);display:block;transition:background .6s var(--ease),color .6s var(--ease),transform .3s var(--ease);border:0;text-align:left;width:100%}
+a.c:active,button.c:active{background:var(--gold);color:var(--navy)}
+.c.bl{background:var(--blue);color:#fff}.c.bl .lb,.c.bl .sub,.c.nv .lb,.c.nv .sub{color:rgba(255,255,255,.82)}
+a.c.bl:active{background:var(--white);color:var(--navy)}a.c.bl:active .lb,a.c.bl:active .sub{color:var(--mute)}
+.c.nv{background:var(--navy);color:#fff}
+.k{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:92px}
+.k .kt{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.card{background:var(--white);border:2px solid var(--line);margin-bottom:14px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:56px;border-bottom:1px solid var(--soft);text-decoration:none;color:var(--navy);background:var(--white);transition:background .5s var(--ease)}
+a.row:active{background:var(--gold)}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1;min-width:0}
+.row .go{color:var(--mute);flex:none}
+.nm{font:600 15px/19px var(--sg);letter-spacing:-.01em}
+.av{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font:700 12px var(--sg);background:var(--tint);color:var(--blue);flex:none}
+.av.k{background:var(--navy);color:#fff}.av.b{background:var(--blue);color:#fff}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.t-g{background:var(--green);color:#fff}.t-r{background:var(--red);color:#fff}.t-y{background:var(--gold);color:var(--navy)}.t-b{background:var(--tint);color:var(--blue)}.t-n{background:var(--soft)}.t-k{background:var(--navy);color:#fff}
+.t-gs{background:#e3f4ec;color:#075c39}.t-ys{background:#fff4cf;color:var(--navy)}.t-rs{background:#fbe9e7;color:#8f1d17}
+.btn{min-height:48px;padding:0 20px;border:0;font-weight:600;font-size:15px;background:linear-gradient(180deg,#4a66ff,var(--blue));color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -10px rgba(39,70,251,.9);transition:background .5s var(--ease),color .5s,transform .3s var(--ease);white-space:nowrap}
+.btn:active{background:var(--navy);transform:scale(.97)}
+.btn.bk{background:var(--navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}.btn.bk:active{background:var(--gold);color:var(--navy)}
+.btn.gh{background:var(--white);color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}.btn.gh:active{background:var(--gold)}
+.btn.gh.w{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.btn.y{background:var(--gold);color:var(--navy);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}.btn.y:active{background:var(--navy);color:#fff}
+.btn.gn{background:var(--green);box-shadow:none}
+.btn.sm{min-height:40px;padding:0 12px;font-size:13px}
+.btn.lg{min-height:54px;font-size:16px}
+.btn.full{width:100%}
+.btn[disabled],.btn.off{background:var(--soft);color:var(--mute);box-shadow:none;transform:none;pointer-events:none}
+.tabs{display:flex;gap:0;overflow-x:auto;padding:2px 2px 12px;margin:0 calc(-1 * var(--pad));padding-left:var(--pad);padding-right:var(--pad);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--line);margin-right:-2px;background:var(--white);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:background .5s var(--ease),color .5s,border-color .5s}
+.tab:active{background:var(--gold)}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy);position:relative;z-index:1}
+.tab b{font-size:11px;padding:1px 6px;background:var(--tint);color:var(--blue)}.tab.on b{background:rgba(255,255,255,.2);color:#fff}
+.wrapt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}.wrapt .tab{margin:0;justify-content:center;padding:0 4px;position:relative}
+.wrapt .tab.u::after{content:'';position:absolute;top:5px;right:5px;width:7px;height:7px;background:var(--red)}
+.in{height:48px;border:2px solid var(--line);background:var(--white);padding:0 12px;font-size:16px;width:100%;transition:border-color .4s var(--ease)}
+.in:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px rgba(39,70,251,.18)}
+textarea.in{height:auto;padding:10px 12px;line-height:22px;resize:none}
+label.fl{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--mute);margin:12px 0 6px}
+.bar10{height:8px;background:var(--soft);position:relative;overflow:hidden}.bar10 i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);transition:width .9s var(--ease)}.bar10.r i{background:var(--red)}.bar10.gn i{background:var(--green)}.bar10.y i{background:var(--gold)}
+.c.bl .bar10{background:rgba(255,255,255,.25)}.c.bl .bar10 i{background:var(--gold)}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:4px 10px;align-items:center;margin-bottom:10px;font-size:13px}.hb b{text-align:right;font-variant-numeric:tabular-nums;grid-row:span 2;align-self:end}
+.bars{display:flex;gap:6px;align-items:flex-end}.bars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;min-width:0}
+.bars b{font-size:11px;font-variant-numeric:tabular-nums}.bars i{display:block;width:100%;background:var(--blue);transform-origin:bottom;animation:grow .9s var(--ease) both}.bars span{font-size:10px;color:var(--mute);white-space:nowrap}
+@keyframes grow{from{transform:scaleY(.25)}to{transform:none}}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute)}.lgd i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+/* register */
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border:2px solid var(--line);margin-bottom:10px}
+.cnt>div{background:var(--white);padding:7px 8px 8px;border-top:4px solid var(--green)}.cnt b{font:800 24px/26px var(--dm);letter-spacing:-.04em;font-variant-numeric:tabular-nums;display:block}.cnt .lb{font-size:10px;letter-spacing:.06em}
+.rr{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 12px;min-height:60px;border-bottom:1px solid var(--soft);background:var(--white);box-shadow:inset 4px 0 0 var(--line);transition:background .5s var(--ease),box-shadow .5s var(--ease)}
+.rr:last-child{border-bottom:0}.rr .no{width:20px;font-size:12px;color:var(--mute);text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.rr .st{font-size:12px;font-weight:600;color:var(--mute)}
+.rr.P{box-shadow:inset 4px 0 0 var(--green)}.rr.P .st{color:#075c39}.rr.A{box-shadow:inset 4px 0 0 var(--red);background:#fdf1f0}.rr.A .st{color:#8f1d17}.rr.L{box-shadow:inset 4px 0 0 var(--gold);background:#fffaea}.rr.L .st{color:var(--navy)}
+.pa{display:flex;gap:4px;flex:none}.pa button{width:46px;height:46px;font-size:16px;font-weight:700;border:0;background:var(--white);box-shadow:inset 0 0 0 2px var(--line);transition:background .4s var(--ease),color .4s,transform .3s var(--ease),box-shadow .4s}
+.pa button:active{transform:scale(.9)}
+.pa button.P{background:var(--green);color:#fff;box-shadow:none}.pa button.A{background:var(--red);color:#fff;box-shadow:none}.pa button.L{background:var(--gold);color:var(--navy);box-shadow:none}
+.tabbar{flex:none;display:flex;background:rgba(252,253,255,.97);border-top:2px solid var(--line);padding:0 4px env(safe-area-inset-bottom);position:relative;z-index:6}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 7px;min-height:58px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;position:relative;transition:color .5s var(--ease)}
+.tabbar a .ti{width:44px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:background .5s var(--ease),color .5s,transform .4s var(--ease),box-shadow .5s}
+.tabbar a:active .ti{transform:scale(.88)}
+.tabbar a.on{color:var(--navy)}
+.tabbar a.on .ti{background:linear-gradient(180deg,#5d78ff,var(--blue));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 3px rgba(13,19,48,.22),0 3px 8px rgba(39,70,251,.3)}
+.stick{position:sticky;bottom:0;margin:14px calc(-1 * var(--pad)) -28px;padding:10px var(--pad);background:rgba(243,246,253,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:2px solid var(--line);display:flex;gap:8px;align-items:center;z-index:4}
+.toast{position:absolute;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));background:var(--navy);color:#fff;padding:13px 16px;font-size:14px;font-weight:600;z-index:30;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px rgba(13,19,48,.35);animation:up .6s var(--ease) both}
+.toast i{width:8px;height:8px;background:var(--gold);flex:none}
+@keyframes up{from{transform:translateY(18px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet-bg{position:absolute;inset:0;background:rgba(13,19,48,.55);z-index:40;display:flex;align-items:flex-end;animation:fade .5s var(--ease) both}
+.sheet{background:var(--white);width:100%;padding:10px 16px calc(20px + env(safe-area-inset-bottom));border-top:6px solid var(--blue);animation:sheet .7s var(--ease) both;box-shadow:0 -20px 60px rgba(13,19,48,.3)}
+.sheet::before{content:'';display:block;width:44px;height:4px;background:var(--line);margin:0 auto 14px}
+.sw{width:52px;height:30px;background:#c9d2e8;border:0;position:relative;padding:0;flex:none;transition:background .5s var(--ease)}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;background:#fff;box-shadow:0 1px 3px rgba(13,19,48,.3);transition:transform .5s var(--ease)}
+.sw.on{background:var(--blue)}.sw.on::after{transform:translateX(22px)}
+.hm{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:2px solid var(--line);margin-bottom:14px}
+.hm a{background:#eef2ff;color:var(--navy);padding:9px 10px;min-height:56px;text-decoration:none;font:700 14px var(--sg);display:flex;flex-direction:column;justify-content:space-between;transition:background .5s var(--ease)}
+.hm a span{font:700 13px 'Instrument Sans',sans-serif;color:var(--blue)}
+.hm a.u{background:var(--red);color:#fff}.hm a.u span{color:#fff;font-size:11px;letter-spacing:.04em}.hm a.w{background:#fff4cf}.hm a.w span{color:var(--navy)}.hm a:active{background:var(--gold);color:var(--navy)}
+.paper{background:#fff;padding:22px 20px;font-family:Georgia,serif;font-size:13px;line-height:19px;color:#111;box-shadow:0 14px 40px rgba(13,19,48,.18);margin-bottom:14px}
+.auth{padding-top:calc(28px + env(safe-area-inset-top))}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:2px solid var(--line);margin:16px 0}
+.seg button{height:46px;border:0;background:var(--white);font-weight:600;font-size:14px;transition:background .5s var(--ease),color .5s}.seg button.on{background:var(--navy);color:#fff}
+.hero{background:var(--blue);color:#fff;margin:0 calc(-1 * var(--pad)) 14px;padding:20px var(--pad) 18px;position:relative;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:40px 40px}
+.hero::before{content:'';position:absolute;right:-110px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(239,188,44,.55),rgba(239,188,44,0));animation:drift 14s ease-in-out infinite}
+.hero>*{position:relative}.hero .eb{color:rgba(255,255,255,.85);margin-top:0}.hero h1{margin-bottom:0}
+@keyframes drift{0%,100%{transform:none}50%{transform:translate(-40px,30px)}}
+.glass{border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:12px 14px;margin-top:14px;font-size:13px;line-height:19px}
+.ban{padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:20px;display:flex;gap:10px;align-items:flex-start;animation:up .6s var(--ease) both}
+.ban.ok{background:var(--green);color:#fff;font-weight:600}.ban.warn{background:#fff4cf;box-shadow:inset 0 0 0 2px var(--gold)}.ban.info{background:var(--tint)}
+.empty{text-align:center;padding:30px 20px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty b{font:800 20px var(--dm);letter-spacing:-.04em}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border:2px solid var(--line);margin-bottom:14px}
+.steps div{background:var(--white);padding:8px 4px;text-align:center;font-size:11px;font-weight:700;color:var(--mute)}.steps div.on{background:var(--blue);color:#fff}.steps div.dn{color:var(--green)}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--line);border:2px solid var(--line);margin-bottom:14px}
+.cal div{background:var(--white);padding:6px 6px 7px;min-height:52px;font-size:11px;color:var(--mute);font-weight:700}.cal div b{display:block;font:800 17px/20px var(--dm);color:var(--navy);letter-spacing:-.03em}
+.cal .hd{min-height:0;background:var(--ground);text-align:center;letter-spacing:.08em}.cal .f{box-shadow:inset 0 3px 0 var(--green)}.cal .b{box-shadow:inset 0 3px 0 var(--gold)}.cal .a{box-shadow:inset 0 3px 0 var(--red);background:#fdf1f0}.cal .t{background:var(--blue);color:#fff}.cal .o{background:var(--ground)}
+.rv{animation:up .7s var(--ease) both}
+@media (max-width:374px){h1{font-size:28px;line-height:30px}.pa button{width:42px;height:44px}.rr{padding-left:10px;gap:6px}.big{font-size:28px;line-height:30px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+
+/* ===== shadcn shape layer (Termy colours) ===== */
+:root{--rd:12px;--rs:10px;--bd:#e3e8f4;--shd:0 1px 2px rgba(13,19,48,.06),0 1px 3px rgba(13,19,48,.05);--ring:0 0 0 3px rgba(39,70,251,.28)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--ring)}
+.bar{border-bottom-width:1px!important}
+.chip{border-radius:999px}
+.iconb{border:1px solid var(--bd);border-radius:var(--rs);box-shadow:var(--shd)}
+.g{gap:10px;background:transparent;border:0}
+.g>.c,.g>a.c,.g>div{border:1px solid var(--bd);border-radius:var(--rd);box-shadow:var(--shd)}
+.g>.c.bl,.g>.c.nv,.g>.c.nv2{border-color:transparent}
+.card{border:1px solid var(--bd);border-radius:var(--rd);box-shadow:var(--shd);overflow:hidden}
+.av{border-radius:50%}
+.tag{border-radius:6px;height:22px;font-weight:600;padding:0 8px}
+.btn{border-radius:var(--rs);box-shadow:var(--shd)}
+.btn.gh{box-shadow:inset 0 0 0 1px #c9d2e8,var(--shd)}
+.btn.gh.w{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.tabs{gap:2px}
+.tab{border:0;margin:0;border-radius:999px;background:#e9edf7;color:#3b4560;min-height:40px}
+.tab.on{background:var(--navy);color:#fff}
+.tab b{border-radius:999px}
+.wrapt .tab{border-radius:var(--rs)}
+.wrapt .tab.u::after{border-radius:50%}
+.in{border:1px solid #d3daea;border-radius:var(--rs);box-shadow:var(--shd)}
+.in:focus{border-color:var(--blue);box-shadow:var(--ring)}
+.cnt{gap:6px;background:transparent;border:0}
+.cnt>*{border:1px solid var(--bd);border-radius:var(--rs)}
+.pa button{border-radius:var(--rs);box-shadow:inset 0 0 0 1px #d3daea}
+.tabbar{border-top-width:1px}
+.toast{border-radius:var(--rd);box-shadow:0 10px 30px rgba(13,19,48,.25)}
+.toast i{border-radius:50%}
+.sheet{border-top:0;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(13,19,48,.2)}
+.sheet::before{border-radius:999px}
+.sw{border-radius:999px}.sw::after{border-radius:50%}
+.hm{gap:6px;background:transparent;border:0}
+.hm>*{border-radius:var(--rs)}
+.paper{border-radius:6px}
+.seg{gap:2px;background:#e9edf7;border:0;padding:3px;border-radius:var(--rd)}
+.seg>*{border-radius:9px}
+.ban{border-radius:var(--rd)}
+.ban.warn{box-shadow:inset 0 0 0 1px var(--gold)}
+.row:first-child{border-top-left-radius:inherit;border-top-right-radius:inherit}
+.bars i,.bars>div>div{border-radius:6px 6px 2px 2px}
+
+/* ===== pure shadcn: toasts, sheets, lists (Jojo 15/11) ===== */
+:root{--z9:#09090b;--z5:#71717a;--z2:#e4e4e7;--z1:#f4f4f5}
+.toast{background:#fff;color:var(--z9);border:1px solid var(--z2);border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.1);font-weight:500}
+.toast i{width:16px;height:16px;border-radius:50%;background:#16a34a;box-shadow:inset 0 0 0 4px #dcfce7}
+.sheet-bg{background:rgba(0,0,0,.5)}
+.sheet{background:#fff;border:1px solid var(--z2);border-bottom:0;border-radius:16px 16px 0 0;color:var(--z9)}
+.sheet::before{background:var(--z2);width:40px;height:5px}
+.sheet h2,.sheet h1{font-family:var(--body,inherit);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.sheet .sub{color:var(--z5)}
+.sheet .btn{border-radius:8px;background:#18181b;color:#fafafa;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.sheet .btn.gh{background:#fff;color:var(--z9);box-shadow:inset 0 0 0 1px var(--z2)}
+.sheet .in{border-color:var(--z2);border-radius:8px}
+.card{border-color:var(--z2)}
+.row{border-bottom:1px solid var(--z1);background:#fff}
+.row:active,a.row:hover{background:var(--z1)}
+.rr{border-bottom:1px solid var(--z1)}
+
+/* tab bar: all icons blue, active keeps its blue pill (Jojo 16/11) */
+.tabbar a .ti{color:var(--blue)}
+.tabbar a.on .ti{color:#fff}
+
+/* ===== soft bar chart (datachartpro style, Jojo 16/11) ===== */
+.sbar{position:relative;margin-top:4px}
+.sgl{position:absolute;left:22px;right:0;height:0;border-top:1px dashed #e6e9f2}
+.sgl em{position:absolute;left:-22px;top:-7px;width:18px;text-align:right;font:500 9px/1 var(--body);font-style:normal;color:#9aa1b2}
+.sgs{position:absolute;left:26px;right:0;top:0;bottom:0;display:flex;align-items:flex-end;gap:6px}
+.sg{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;outline:none;transition:opacity .35s ease}
+.sgc{display:flex;align-items:flex-end;gap:3px;width:100%;justify-content:center;margin-bottom:6px}
+.sb1,.sb2{display:block;flex:1;max-width:22px;border-radius:4px 4px 1px 1px;transform-origin:bottom;animation:sgrow .9s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d)}
+.sb1{background:#3d5afe}.sb2{background:#8aa0ff;animation-delay:calc(var(--d) + 60ms)}
+.sgx{font:500 10px/1 var(--body);color:#9aa1b2;height:14px;white-space:nowrap}
+@keyframes sgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.sgs:has(.sg:hover) .sg:not(:hover),.sgs:has(.sg:focus) .sg:not(:focus){opacity:.4}
+.stip{position:absolute;bottom:calc(100% - 26px);left:50%;transform:translate(-50%,6px);min-width:118px;background:#111827;color:#fff;border-radius:8px;padding:8px 10px;font:500 11px/1.5 var(--body);box-shadow:0 8px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .25s ease;z-index:5;text-align:left}
+.stip b{display:block;font-weight:600;margin-bottom:2px}
+.stip div{display:flex;align-items:center;gap:6px;white-space:nowrap}.stip div em{margin-left:auto;font-style:normal;font-weight:600;padding-left:10px}
+.stip s,.slg s{display:inline-block;width:7px;height:7px;border-radius:2px;text-decoration:none}
+.sg:hover .stip,.sg:focus .stip{opacity:1;transform:translate(-50%,0)}
+.sg:first-child .stip{left:0;transform:translate(0,6px)}.sg:first-child:hover .stip,.sg:first-child:focus .stip{transform:none}
+.sg:last-child .stip{left:auto;right:0;transform:translate(0,6px)}.sg:last-child:hover .stip,.sg:last-child:focus .stip{transform:none}
+.slg{display:flex;gap:14px;margin-top:8px;font:500 11px var(--body);color:var(--mute)}.slg span{display:flex;align-items:center;gap:6px}
+@media (prefers-reduced-motion:reduce){.sb1,.sb2{animation:none}}
+
+/* ===== floating pill nav (Jojo 16/11) ===== */
+.tabbar{margin:0 12px calc(10px + env(safe-area-inset-bottom));padding:6px;height:64px;border:1px solid rgba(255,255,255,.95);border-top-width:1px;border-radius:999px;background:linear-gradient(180deg,#ffffff 0%,#f2f4f8 100%);box-shadow:0 12px 30px rgba(13,19,48,.14),0 2px 6px rgba(13,19,48,.06),inset 0 1px 0 #fff;display:flex;align-items:stretch;justify-content:space-between;gap:2px}
+.tabbar a{flex:0 0 auto;min-width:50px;min-height:0;padding:0 12px;flex-direction:row;justify-content:center;gap:8px;border-radius:999px;font-size:0;color:var(--navy);transition:background .45s var(--ease),flex-grow .45s var(--ease),padding .45s var(--ease)}
+.tabbar a .ti{width:auto;height:auto;background:none!important;box-shadow:none!important;color:var(--blue);border-radius:0}
+.tabbar a.on{flex:1 1 auto;background:#e9ecf2;font:600 14px var(--body);color:var(--navy);padding:0 18px 0 16px}
+.tabbar a.on .ti{color:var(--navy)}
+.tabbar a.on .ti svg{fill:currentColor;fill-opacity:.12}
+.tabbar a:active{background:#e9ecf2}
+
+/* ===== NAV PICKER: A soft pill / B liquid glass / C material 3 (data-nav on #shell) ===== */
+/* A and B float over the page so content scrolls underneath them */
+#shell[data-nav=a] #tabs,#shell[data-nav=b] #tabs{position:absolute;left:0;right:0;bottom:0;z-index:6;pointer-events:none}
+#shell[data-nav=a] .tabbar,#shell[data-nav=b] .tabbar{pointer-events:auto}
+#shell[data-nav=a]:has(.tabbar) #app,#shell[data-nav=b]:has(.tabbar) #app{padding-bottom:100px}
+#shell[data-nav=a]:has(.tabbar) .stick,#shell[data-nav=b]:has(.tabbar) .stick{bottom:84px;margin-bottom:0;border-radius:14px;margin-left:0;margin-right:0;border:1px solid var(--z2)}
+#shell[data-nav=a]:has(.tabbar)>.toast,#shell[data-nav=b]:has(.tabbar)>.toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+
+/* B: Liquid Glass. Translucent capsule that blurs and bends what scrolls under it; brighter lens on the open tab; shrinks while you scroll down (like iOS 26). */
+#shell[data-nav=b] .tabbar{height:62px;margin:0 14px calc(12px + env(safe-area-inset-bottom));padding:4px;gap:0;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.14));
+  -webkit-backdrop-filter:blur(14px) saturate(200%) brightness(1.06);backdrop-filter:blur(14px) saturate(200%) brightness(1.06);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 12px 34px rgba(13,19,48,.18),0 1px 3px rgba(13,19,48,.08),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(255,255,255,.4);
+  transition:height .5s var(--ease),margin .5s var(--ease),transform .5s var(--ease)}
+#shell[data-nav=b] .tabbar a{flex:1 1 0;min-width:0;padding:0;flex-direction:column;gap:2px;font:600 10px/12px var(--body);letter-spacing:.01em;color:rgba(28,28,30,.78);background:none;position:relative;isolation:isolate;transition:color .3s ease}
+#shell[data-nav=b] .tabbar a .ti{color:inherit;transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+#shell[data-nav=b] .tabbar a .ti svg{width:23px;height:23px}
+#shell[data-nav=b] .tabbar a.on{color:#0a6cff;font-weight:700}
+#shell[data-nav=b] .tabbar a.on .ti{color:#0a6cff}
+#shell[data-nav=b] .tabbar a.on .ti svg{fill:currentColor;fill-opacity:.16}
+#shell[data-nav=b] .tabbar a.on::before{content:"";position:absolute;inset:0 1px;border-radius:999px;z-index:-1;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.95),rgba(255,255,255,.5) 60%,rgba(255,255,255,.35));
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 2px rgba(255,255,255,.6),inset 0 0 0 .5px rgba(255,255,255,.8),0 3px 10px rgba(13,19,48,.12);
+  animation:lglens .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lglens{from{transform:scale(.6,.75);opacity:0}to{transform:none;opacity:1}}
+#shell[data-nav=b] .tabbar a:active .ti{transform:scale(1.18)}
+#shell[data-nav=b].navmin .tabbar{height:50px;margin-left:56px;margin-right:56px}
+#shell[data-nav=b].navmin .tabbar a{font-size:0;line-height:0;gap:0}
+#shell[data-nav=b].navmin .tabbar a .ti svg{width:21px;height:21px}
+
+/* C: Material 3 navigation bar. Flush, solid tonal surface, pill indicator behind the icon, labels always on. */
+#shell[data-nav=c] .tabbar{height:80px;margin:0;padding:12px 0 calc(16px + env(safe-area-inset-bottom));border:0;border-radius:0;gap:0;justify-content:space-around;
+  background:#eef0fb;box-shadow:none}
+#shell[data-nav=c] .tabbar a{flex:1 1 0;min-width:0;padding:0;flex-direction:column;justify-content:flex-start;gap:4px;border-radius:0;background:none!important;
+  font:500 12px/16px Roboto,var(--body);letter-spacing:.5px;color:#45464f}
+#shell[data-nav=c] .tabbar a .ti{width:64px!important;height:32px!important;border-radius:16px!important;color:#45464f;position:relative;overflow:hidden;transition:background .25s ease,width .3s var(--ease)}
+#shell[data-nav=c] .tabbar a .ti svg{width:24px;height:24px}
+#shell[data-nav=c] .tabbar a .ti::after{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity .2s}
+#shell[data-nav=c] .tabbar a:hover .ti::after{opacity:.08}
+#shell[data-nav=c] .tabbar a:active .ti::after{opacity:.12}
+#shell[data-nav=c] .tabbar a.on{color:#1a1b23;font-weight:700}
+#shell[data-nav=c] .tabbar a.on .ti{background:#dce1ff!important;color:#00105c}
+#shell[data-nav=c] .tabbar a.on .ti svg{fill:currentColor;fill-opacity:.2}
+#shell[data-nav=c] .tabbar a.on .ti{animation:m3ind .3s cubic-bezier(.2,0,0,1)}
+@keyframes m3ind{from{width:32px!important;background:transparent}to{}}
+
+
+/* the A/B/C switcher (prototype only) */
+.navpick{position:absolute;top:calc(66px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(13,19,48,.88);box-shadow:0 6px 18px rgba(13,19,48,.3)}
+.navpick button{all:unset;cursor:pointer;white-space:nowrap;font:700 12px/16px var(--body);color:rgba(255,255,255,.7);padding:5px 10px;border-radius:999px}
+.navpick button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.navpick button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){#shell .tabbar,#shell .tabbar *,#shell .tabbar a::before{transition:none!important;animation:none!important}}
+
+/* ===== SOFT LAYER (16/11): Fluentify / learning-timeline feel. Big round cards, pastel tiles, round icon buttons, dark pills. Nav bar untouched. ===== */
+#shell{--r-xl:28px;--r-lg:22px;--r-md:16px;--ink:#16181f;--ink2:#5f6577;--pb:#c9d6fd;--pb2:#dfe8fe;--py:#fbf1c7;--pp:#f6def2;--pm:#d9f1df;--wash:#f5f7fd;
+  background:radial-gradient(120% 60% at 0% 0%,#d6defb 0%,rgba(214,222,251,0) 60%),radial-gradient(90% 50% at 100% 30%,#e6ecfd 0%,rgba(230,236,253,0) 70%),#f6f8fe}
+body{background-image:none;background:#dfe5f3}
+#shell #app{background:transparent}
+#shell .view{padding-bottom:36px}
+/* header: no strip, round white buttons */
+#shell .bar{background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;min-height:68px}
+#shell .bar.stuck,#shell .bar{transition:background .4s var(--ease)}
+#shell .iconb{width:46px;height:46px;border:0!important;border-radius:50%!important;background:#fff;box-shadow:0 6px 16px rgba(39,70,251,.08),0 1px 2px rgba(22,24,31,.05)!important;color:var(--ink)}
+#shell .iconb[aria-label=Notifications]{background:#fff}
+#shell .iconb i{border-radius:999px;top:4px;right:4px;min-width:16px;height:16px;font-size:9px;background:#ff4d4f;box-shadow:0 0 0 2px #fff}
+#shell .bar .chip{border-radius:999px;height:30px;padding:0 12px;background:rgba(255,255,255,.7);color:var(--ink);font:600 12px 'Instrument Sans',system-ui,sans-serif;letter-spacing:.02em}
+#shell .bar .ttl{font:700 17px var(--dm);letter-spacing:-.02em;color:var(--ink)}
+/* hero: no blue band, just a big friendly heading */
+#shell .hero{background:none;color:var(--ink);margin:4px 0 18px;padding:0}
+#shell .hero::before{display:none}
+#shell .hero .eb{color:var(--ink2);font:500 13px 'Instrument Sans',system-ui,sans-serif;letter-spacing:0;text-transform:none}
+#shell .hero h1,#shell h1{font:800 30px/34px var(--dm);letter-spacing:-.035em;color:var(--ink)}
+#shell .eb{color:var(--blue);font-weight:600;letter-spacing:.02em}
+#shell .lb{color:var(--ink2);font:600 12px 'Instrument Sans',system-ui,sans-serif;letter-spacing:.01em}
+#shell .big{font:800 34px/36px var(--dm);letter-spacing:-.04em}
+#shell .sub{color:var(--ink2)}
+/* cards: big radius, no borders, airy shadow */
+#shell .g{gap:12px!important;background:transparent!important;border:0!important}
+#shell .card,#shell .c{border:0!important;border-radius:var(--r-xl)!important;background:#fff;box-shadow:0 10px 30px -12px rgba(39,70,251,.14),0 1px 2px rgba(22,24,31,.04)!important}
+#shell .card{overflow:hidden;margin-bottom:14px}
+#shell .c{padding:18px}
+#shell .c:active{transform:scale(.985)}
+#shell .c.bl{background:linear-gradient(160deg,#4a68ff,#2746fb 60%);color:#fff;box-shadow:0 18px 36px -16px rgba(39,70,251,.6)!important}
+#shell .c.bl .lb{color:rgba(255,255,255,.85)}
+#shell .c.bl .glass{border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.25)}
+/* pastel tiles: alternate through the grid like the reference */
+#shell .g>.c.k:not(.bl):not(.nv):nth-of-type(3n+2){background:var(--py)}
+#shell .g>.c.k:not(.bl):not(.nv):nth-of-type(3n){background:var(--pb2)}
+#shell .g>.c.k:not(.bl):not(.nv):nth-of-type(3n+1){background:var(--pb)}
+#shell .g>.c.k:not(.bl):not(.nv){box-shadow:none!important}
+#shell .g>.c.k:not(.bl):not(.nv) .lb{color:#3d4256}
+/* progress: dark fill on a hatched track */
+#shell .bar10{height:10px;border-radius:999px;background:repeating-linear-gradient(135deg,rgba(22,24,31,.10) 0 4px,rgba(22,24,31,.03) 4px 8px);overflow:hidden}
+#shell .bar10 i{border-radius:999px;background:var(--ink)}
+/* rows */
+#shell .row{background:transparent;border-bottom:1px solid #eef1f8;min-height:64px;padding:12px 16px}
+#shell .card .row:last-child{border-bottom:0}
+#shell .row:active{background:#f3f6ff}
+#shell .nm{font:600 15px/20px 'Instrument Sans',system-ui,sans-serif;color:var(--ink)}
+#shell .sq{width:44px;height:44px;border-radius:50%!important}
+#shell .av{border-radius:50%;background:var(--pb2);color:var(--blue)}
+/* buttons: pills, dark primary like "Join now" */
+#shell .btn{border-radius:999px!important;min-height:50px;background:var(--ink);color:#fff;box-shadow:0 8px 18px -10px rgba(22,24,31,.6)!important;font-weight:600}
+#shell .btn.y{background:var(--gold);color:var(--ink);box-shadow:0 8px 18px -10px rgba(140,100,0,.6)!important}
+#shell .btn.gh{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #dfe3ee!important}
+#shell .btn.gh.w{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important}
+#shell .btn.sm{min-height:40px}
+#shell .btn:active{transform:scale(.97)}
+/* chips, tags, filter tabs, segmented */
+#shell .tag{border-radius:999px!important;height:26px;padding:0 11px;font-weight:600}
+#shell .tabs{gap:8px}
+#shell .tab{border:1px solid #dfe3ee!important;border-radius:999px!important;background:rgba(255,255,255,.75)!important;color:var(--ink)!important;min-height:42px;padding:0 16px}
+#shell .tab.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+#shell .seg{border-radius:999px!important;background:rgba(255,255,255,.7)!important;padding:4px;border:1px solid #e4e8f2!important}
+#shell .seg>*{border-radius:999px!important}
+#shell .seg button.on,#shell .seg .on{background:var(--ink)!important;color:#fff!important}
+/* banners, inputs, sheets, toasts */
+#shell .ban{border-radius:var(--r-lg)!important;border:0!important}
+#shell input:not([type=checkbox]):not([type=radio]),#shell select,#shell textarea{border-radius:var(--r-md)!important;border:1px solid #e1e5ef!important;background:#fff!important}
+#shell .sheet{border-radius:var(--r-xl) var(--r-xl) 0 0!important}
+#shell>.toast{border-radius:var(--r-lg)}
+#shell .stick{border-radius:var(--r-lg)!important;border:0!important;background:rgba(255,255,255,.85)!important;box-shadow:0 10px 30px -12px rgba(22,24,31,.25)}
+#shell .sbar,#shell .sg{border-radius:inherit}
+#shell .c.nv{background:var(--ink)!important;color:#fff}
+#shell .c.bl .sub,#shell .c.nv .sub,#shell .c.nv .lb{color:rgba(255,255,255,.82)!important}
+/* stat tile icons: no bubble, just a coloured icon with enough contrast for its tile */
+#shell .c .kt .sq{width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:2px 0 0;color:#1f3ad8!important}
+#shell .c .kt .sq svg{width:22px;height:22px;stroke-width:2.2}
+#shell .g>.c.k:not(.bl):not(.nv):nth-of-type(3n+2) .kt .sq{color:#7a5600!important}
+#shell .c.bl .kt .sq{color:#fff!important}
+#shell .c.nv .kt .sq{color:var(--gold)!important}
+#shell .hrow2{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#shell .hrow2 h1{margin-bottom:14px}
+#shell .fab{all:unset;cursor:pointer;flex:none;width:52px;height:52px;margin-bottom:10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;box-shadow:0 10px 22px -10px rgba(39,70,251,.8);transition:transform .3s var(--ease)}
+#shell .fab:active{transform:scale(.92)}
+#shell .fab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#shell .auth .iconb.back{margin-bottom:6px}
+#shell .demo-note{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;padding:12px 14px;border-radius:18px;background:var(--py);color:#4a3a00;font-size:13px;line-height:19px}
+#shell .demo-note b{color:var(--ink)}
+#shell .dn-dot{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(239,188,44,.25)}
+/* icons without circles (comment 17/11): plain coloured icon, colour by meaning */
+#shell .sq{width:28px!important;height:28px!important;background:none!important;box-shadow:none!important;border-radius:0!important;color:var(--blue)!important}
+#shell .sq svg{width:22px;height:22px}
+#shell .sq.gr{color:#0a7a4b!important}
+#shell .sq.rd{color:#b3261e!important}
+#shell .sq.gd{color:#8a6300!important}
+#shell .sq.n{color:var(--ink)!important}
+#shell .c.bl .sq{color:#fff!important}
+#shell .c.nv .sq{color:var(--gold)!important}
+/* home: white "yesterday" note inside the blue register card (comment 17/11) */
+#shell .c.bl .glass{background:#fff!important;color:var(--ink)!important;border:0!important;box-shadow:0 6px 16px -8px rgba(13,19,48,.35)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#shell .c.bl .glass b{color:var(--ink)}
+/* line chart */
+#shell .lchart{display:block;margin-top:4px;overflow:visible}
+#shell .lchart .lcl{stroke-dasharray:600;stroke-dashoffset:600;animation:lcdraw 1.2s cubic-bezier(.16,1,.3,1) .1s forwards}
+@keyframes lcdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){#shell .lchart .lcl{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+/* flat white cards, no drop shadow (comments 17/11) */
+#shell .card,#shell .c:not(.bl):not(.nv){box-shadow:none!important}
+/* icon bubbles off for every tone */
+#shell .sq.t,#shell .sq.gd,#shell .sq.gr,#shell .sq.rd,#shell .sq.n,#shell .row .sq{background:none!important;box-shadow:none!important}
+#shell .row .sq.t{color:var(--blue)!important}
+/* register: filters fit the screen, slimmer P/A/L (comments 17/11) */
+#shell .tabs.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;margin:0;padding:2px 0 12px}
+#shell .tabs.fit .tab{padding:0 6px;font-size:13px;min-height:40px;justify-content:center;gap:5px}
+#shell .tabs:not(.fit){-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);scrollbar-width:thin}
+#shell .pa{gap:4px}
+#shell .pa button{width:38px!important;height:38px!important;font-size:14px;border-radius:12px!important}
+#shell .rr:not(.P):not(.A):not(.L){box-shadow:none;background:transparent}
+/* grades: smaller score boxes (comment 17/11) */
+#shell input[data-a=score]{height:38px!important;width:100%;max-width:76px;font-size:15px;border-radius:12px!important;display:block}
+#shell .card,#shell .c:not(.bl):not(.nv):not(.k){background:#fff!important}
+/* page ground: flat, no gradient wash (comment 17/11) */
+#shell{background:#f4f6fa!important}
+/* softer shadow on blue / dark tiles (comments 17/11) */
+#shell .c.bl,#shell .c.nv{box-shadow:0 6px 14px -10px rgba(39,70,251,.45)!important}
+#shell .c.nv{box-shadow:0 6px 14px -10px rgba(13,19,48,.45)!important}
+/* calendar, shadcn style: rounded day cells, no grid lines, status as soft tint (comment 17/11) */
+#shell .cal{background:#fff;border:1px solid #e4e7ef;border-radius:var(--r-lg);padding:10px;gap:6px}
+#shell .cal div{border-radius:12px;min-height:50px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 12px var(--body,system-ui);color:#71717a;background:#fff;box-shadow:none!important;border:1px solid transparent}
+#shell .cal div b{font:700 15px/18px var(--dm);color:var(--ink)}
+#shell .cal .hd{min-height:0;padding:2px 0 4px;background:none;font:600 11px var(--body,system-ui);letter-spacing:.02em;color:#a1a1aa;border:0}
+#shell .cal .o{background:#f4f4f5;color:#a1a1aa}
+#shell .cal .f{background:#ecfdf3;border-color:#c9f0d9}
+#shell .cal .b{background:#fff8e6;border-color:#f6e2a8}
+#shell .cal .a{background:#fef1f0;border-color:#f8cfcb}
+#shell .cal .t{background:var(--ink)!important;color:#fff;border-color:var(--ink)}
+#shell .cal .t b{color:#fff!important}
+/* bell: no white circle (comment 17/11) */
+#shell .iconb[aria-label=Notifications]{background:transparent!important;box-shadow:none!important;width:40px;height:40px}
+#shell .iconb[aria-label=Notifications] i{top:2px;right:2px}
+/* report card stat strip: no grey, square joins (comment 17/11) */
+#shell .rstrip{background:#fff!important;gap:0!important;border-radius:0!important;border-top:1px solid #eef1f8;border-bottom:1px solid #eef1f8!important}
+#shell .rstrip .c{border-radius:0!important;box-shadow:none!important}
+#shell .rstrip .c+.c{border-left:1px solid #eef1f8!important}
+/* pupil calendar marks as soft tints */
+#shell .cal .mP{background:#ecfdf3;border-color:#c9f0d9}
+#shell .cal .mL{background:#fff8e6;border-color:#f6e2a8}
+#shell .cal .mA{background:#fef1f0;border-color:#f8cfcb}
+#shell .cal .mA b{color:#b3261e}
+#shell .row span[aria-label=New]{border-radius:50%;background:#ef4444!important}
+/* action bars sit at the end of the page, never over content (comment 17/11) */
+#shell .stick{position:static!important;margin:18px 0 0!important;background:#fff!important;box-shadow:none!important;border:1px solid #e4e7ef!important}
+/* admin class grid: light tints (comment 17/11) */
+#shell .hm a{background:#eef3ff;border:1px solid #dbe4ff;border-radius:14px;color:var(--ink)}
+#shell .hm a span{color:#2746fb}
+#shell .hm a.u{background:#fef1f0;border-color:#f8cfcb;color:var(--ink)}
+#shell .hm a.u span{color:#b3261e}
+#shell .hm a.w{background:#fff8e6;border-color:#f6e2a8}
+#shell .hm a.w span{color:#8a6300}
+/* balanced rows: avatars stay round, row cards hug their content (comment 17/11) */
+#shell .av{align-self:center;flex:none;aspect-ratio:1/1;min-height:0!important}
+#shell a.card.row{align-items:center;min-height:0;padding:14px 16px;gap:14px}
+#shell .g>.c.k.lb2{background:#dfe8fe!important;color:var(--ink)}
+#shell .c.lb2 .kt .sq{color:#1f3ad8!important}
+/* contrast (audit 30/11) */
+#shell .cal .hd{color:#71717a}
+#shell .g>.c.k:not(.bl):not(.nv) .sub{color:#454b5c}
+#shell .cal div{color:#5f6577}
+#shell .cal .o{color:#5f6577}
+/* parent alert preview (round 1 demo) */
+#shell .alc{padding:14px 16px;margin:0 0 14px}
+#shell .alc-h{display:flex;align-items:center;gap:8px;color:var(--ink);margin-bottom:4px}
+#shell .alc-h svg{color:#0a7a4b;flex:none}
+#shell .alc-demo{font-size:12px;color:#5f6577;margin-top:8px;text-align:center}
+#shell .chat{background:#eef1f6;border-radius:18px;padding:10px;max-height:46vh;overflow:auto}
+#shell .chat.wa{background:#efeae2}
+#shell .chat-h{display:flex;align-items:center;gap:10px;padding:4px 4px 10px;border-bottom:1px solid rgba(0,0,0,.06);margin-bottom:8px}
+#shell .chat-av{width:34px;height:34px;border-radius:50%;background:#0a7a4b;color:#fff;font:700 12px var(--sg);display:flex;align-items:center;justify-content:center;flex:none}
+#shell .alm{margin:8px 0}
+#shell .alm-to{font-size:11px;color:#5f6577;margin:0 0 4px 6px}
+#shell .bub{background:#fff;border-radius:4px 14px 14px 14px;padding:9px 11px 6px;font-size:14px;line-height:20px;color:#111;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+#shell .bub.sms{background:#e5e7ef;border-radius:14px}
+#shell .bt{display:block;text-align:right;font-size:11px;color:#5f6577;margin-top:2px}
+#shell .bt i{font-style:normal;color:#34b7f1;letter-spacing:-3px;margin-left:2px}
+/* phone: no blue bands (comment 02/12). Page ground = app ground, so the browser's top and bottom bars blend in and nothing blue covers the list. The blue backdrop stays on laptops, around the phone frame. */
+@media (max-width:499px){html,body{background:#f4f6fa!important;background-image:none!important}#shell{box-shadow:none!important}}
+
+/* ===== comments 14/12: header always visible, tab bar locked to the bottom, glass count cards ===== */
+#shell .bar{background:rgba(243,246,253,.96);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);position:sticky;top:0;z-index:7}
+@media (max-width:500px){#shell{position:fixed;top:0;left:0;right:0;bottom:0;height:auto;max-width:none;margin:0}}
+#shell[data-nav=a] .tabbar,#shell[data-nav=b] .tabbar{margin-bottom:max(8px,calc(env(safe-area-inset-bottom) - 12px));margin-left:max(14px,calc(env(safe-area-inset-bottom) - 14px));margin-right:max(14px,calc(env(safe-area-inset-bottom) - 14px))}
+#shell[data-nav=a]:has(.tabbar) #app,#shell[data-nav=b]:has(.tabbar) #app{padding-bottom:88px}
+.cnt>div{border:1px solid;border-top-width:1px!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.cnt>div:nth-child(1){background:rgba(10,122,75,.14);border-color:rgba(10,122,75,.3)!important;color:#065c38}
+.cnt>div:nth-child(2){background:rgba(179,38,30,.12);border-color:rgba(179,38,30,.28)!important;color:#8f1d17}
+.cnt>div:nth-child(3){background:rgba(239,188,44,.26);border-color:rgba(190,140,0,.38)!important;color:#6b4a00}
+.cnt>div:nth-child(4){background:rgba(91,102,112,.12);border-color:rgba(91,102,112,.26)!important;color:#323c52}
+.cnt .lb{color:inherit;opacity:.85;font-weight:700}
+
+/* illustration: Framer "Education and Learning 1" (single navy line drawing), used on sign-in and empty states */
+.ill{width:150px;max-width:60%;aspect-ratio:286/333;margin:18px auto 6px;display:block;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20286%20333%22%3E%3Cg%20transform=%22translate(286%200)%20scale(-1%201)%22%3E%3Cpath%20fill=%22%230d1330%22%20d=%22M%20220.116%20333.414%20C%20221.896%20333.409%20223.387%20332.065%20223.576%20330.295%20C%20223.616%20329.894%20223.636%20329.492%20223.636%20329.091%20C%20223.636%20324.688%20223.536%20320.285%20223.446%20315.881%20C%20223.446%20314.487%20223.396%20314.487%20224.659%20314.216%20C%20225.923%20313.946%20226.023%20313.865%20225.813%20312.521%20C%20224.128%20301.93%20222.436%20291.334%20220.738%20280.736%20C%20218.491%20266.874%20216.231%20253.009%20213.957%20239.141%20C%20212.185%20228.148%20210.427%20217.175%20208.681%20206.222%20C%20208.461%20204.828%20208.441%20204.828%20209.684%20204.497%20L%20210.808%20204.216%20C%20211.329%20204.086%20211.72%20204.216%20211.861%20204.788%20C%20211.941%20205.089%20211.991%20205.39%20212.082%20205.691%20C%20213.706%20211.227%20218.621%20213.344%20223.656%20210.615%20C%20224.225%20210.221%20224.989%20210.262%20225.512%20210.716%20C%20226.094%20211.098%20226.739%20211.373%20227.418%20211.528%20C%20229.777%20212.191%20232.311%20211.523%20234.037%20209.783%20C%20234.539%20209.311%20234.88%20208.88%20235.793%20209.131%20C%20239.684%20210.194%20241.741%20209.382%20244.088%20206.001%20C%20244.496%20205.355%20245.199%20204.953%20245.963%20204.928%20C%20248.658%20204.658%20250.918%20202.776%20251.67%20200.174%20C%20251.987%20199.302%20252.235%20198.406%20252.413%20197.496%20C%20252.904%20194.968%20252.884%20194.958%20255.311%20194.487%20C%20255.542%20194.487%20255.773%20194.427%20255.993%20194.377%20C%20264.76%20192.531%20273.526%20190.706%20282.282%20188.83%20C%20285.823%20188.068%20287.297%20185.761%20286.585%20182.16%20C%20286.375%20181.097%20286.094%20180.054%20285.883%20178.99%20L%20272.343%20112.28%20C%20271.691%20109.03%20271.099%20105.76%20270.387%20102.521%20C%20269.674%2099.281%20267.558%2097.857%20264.278%2098.378%20C%20262.904%2098.599%20261.54%2098.88%20260.186%2099.171%20C%20254.298%20100.404%20248.401%20101.638%20242.523%20102.932%20C%20241.66%20103.113%20241.199%20102.932%20240.888%20102.17%20C%20240.718%20101.738%20240.517%20101.317%20240.316%20100.896%20C%20235.812%2091.216%20229.993%2082.204%20223.024%2074.115%20C%20212.994%2062.621%20200.707%2054.687%20185.823%2051.046%20C%20182.603%2050.264%20179.313%2049.772%20176.033%2049.251%20C%20174.868%2049.245%20173.878%2048.396%20173.696%2047.245%20C%20173.171%2044.59%20173.226%2041.853%20173.857%2039.221%20C%20174.081%2037.486%20175.51%2036.158%20177.257%2036.061%20C%20179.455%2035.8%20181.363%2034.424%20182.304%2032.42%20C%20183.244%2030.416%20183.084%2028.069%20181.881%2026.212%20C%20181.14%2025.061%20180.915%2023.654%20181.259%2022.33%20C%20183.135%2012.929%20177.451%203.67%20168.22%201.086%20C%20164.906%200.061%20161.411%20-0.243%20157.969%200.193%20C%20154.799%200.55%20151.775%201.721%20149.193%203.594%20C%20144.18%207.083%20141.527%2013.073%20142.312%2019.13%20C%20142.432%2020.434%20142.452%2021.417%20141.309%2022.39%20C%20139.859%2023.758%20139.328%2025.84%20139.945%2027.736%20C%20140.246%2029.439%20141.251%2030.936%20142.713%2031.859%20C%20143.437%2032.291%20143.924%2033.029%20144.037%2033.865%20C%20145.04%2037.987%20147.046%2041.447%20150.878%2043.634%20C%20151.461%2043.87%20151.744%2044.534%20151.51%2045.118%20C%20150.998%2047.405%20150.075%2048.188%20147.718%2048.288%20C%20140.306%2048.629%20132.894%2048.94%20125.492%2049.381%20C%20115.07%2050.003%20104.659%2050.535%2094.218%2049.802%20C%2090.138%2049.576%2086.118%2048.717%2082.302%2047.255%20C%2070.877%2042.726%2059.892%2037.159%2049.483%2030.625%20C%2048.242%2029.827%2047.211%2028.744%2046.474%2027.465%20C%2044.95%2024.978%2043.345%2022.52%2041.6%2020.163%20C%2040.148%2018.229%2038.155%2016.77%2035.872%2015.971%20C%2034.461%2015.356%2032.926%2015.081%2031.389%2015.168%20C%2029.951%2015.362%2028.497%2014.948%2027.377%2014.025%20C%2022.027%2010.374%2016.635%206.763%2011.198%203.192%20C%209.992%202.375%208.679%201.727%207.297%201.267%20C%205.501%200.613%203.494%200.95%202.011%202.154%20C%200.527%203.358%20-0.216%205.253%200.055%207.144%20C%200.203%208.466%200.844%209.684%201.85%2010.555%20C%203.605%2012.159%205.381%2013.714%207.196%2015.249%20C%208.516%2016.372%209.896%2017.423%2011.329%2018.398%20C%2012.081%2018.87%2011.81%2019.1%2011.329%2019.201%20C%2010.006%2019.384%208.795%2020.039%207.918%2021.046%20C%206.388%2022.647%205.86%2024.958%206.544%2027.064%20C%206.755%2027.716%206.915%2028.177%205.943%2028.649%20C%202.602%2030.284%201.599%2033.072%202.933%2036.563%20C%203.274%2037.405%203.044%2037.726%202.452%2038.258%20C%20-0.236%2040.715%20-0.336%2043.945%202.151%2046.643%20C%203.807%2048.618%205.998%2050.073%208.46%2050.836%20C%2011.709%2051.831%2014.763%2053.378%2017.487%2055.409%20C%2017.999%2055.76%2018.49%2056.071%2019.072%2056.412%20C%2021.264%2057.738%2023.763%2058.474%2026.324%2058.549%20C%2027.417%2058.558%2028.476%2058.933%2029.333%2059.612%20C%2043.253%2069.491%2058.433%2077.462%2074.468%2083.313%20C%2078.312%2084.73%2082.302%2085.713%2086.364%2086.242%20C%2095.561%2087.447%20104.822%2088.087%20114.097%2088.158%20C%20117.337%2088.158%20120.587%2088.158%20123.837%2088.158%20C%20125.632%2088.158%20125.612%2088.158%20125.451%2089.853%20C%20124.819%2096.543%20124.057%20103.223%20123.626%20109.913%20C%20123.195%20116.603%20123.074%20123.193%20122.914%20129.833%20C%20122.824%20133.534%20122.914%20137.245%20122.914%20140.946%20C%20122.922%20142.101%20122.835%20143.256%20122.653%20144.396%20C%20122.041%20147.967%20121.339%20151.528%20120.647%20155.099%20C%20118.832%20165.129%20116.956%20175.159%20115.241%20185.189%20C%20113.696%20194.216%20112.292%20203.313%20110.878%20212.391%20C%20109.744%20219.723%20108.801%20227.065%20108.4%20234.457%20C%20107.969%20242.481%20107.297%20250.505%20106.815%20258.529%20C%20106.374%20265.781%20106.023%20273.033%20105.692%20280.295%20C%20105.211%20290.636%20104.749%20300.977%20104.388%20311.318%20C%20104.456%20312.778%20103.675%20314.146%20102.382%20314.828%20C%2099.112%20316.884%2095.943%20319.091%2092.843%20321.388%20C%2090.47%20323.123%2088.431%20325.274%2086.825%20327.737%20C%2086.672%20327.971%2086.531%20328.202%2086.404%20328.429%20C%2085.8%20329.516%2085.82%20330.843%2086.457%20331.911%20C%2087.093%20332.979%2088.25%20333.628%2089.493%20333.615%20L%20142.011%20333.163%20C%20143.77%20333.15%20145.244%20331.831%20145.451%20330.084%20C%20145.523%20329.592%20145.56%20329.096%20145.562%20328.6%20C%20145.622%20324.267%20145.562%20319.944%20145.472%20315.621%20C%20145.472%20314.688%20145.572%20314.136%20146.665%20314.156%20C%20147.518%20314.156%20147.758%20313.635%20147.849%20313.003%20C%20147.939%20312.371%20147.979%20311.619%20148.029%20310.927%20C%20148.541%20303.143%20148.922%20295.35%20149.423%20287.576%20C%20149.955%20279.332%20150.537%20271.097%20151.088%20262.852%20C%20151.439%20257.536%20151.79%20252.22%20152.091%20246.894%20C%20152.439%20240.191%20153.169%20233.514%20154.278%20226.894%20C%20155.702%20218.609%20156.916%20210.284%20158.24%20201.979%20C%20158.315%20201.719%20158.423%20201.47%20158.561%20201.237%20C%20158.731%20201.468%20159.012%20201.668%20159.062%20201.919%20C%20160.065%20206.603%20160.988%20211.287%20161.941%20215.961%20C%20164.97%20230.853%20167.996%20245.744%20171.018%20260.636%20C%20173.9%20274.918%20176.762%20289.211%20179.604%20303.514%20C%20180.226%20306.614%20180.828%20309.723%20181.55%20312.792%20C%20181.85%20313.507%20181.519%20314.33%20180.808%20314.638%20C%20177.999%20316.416%20175.234%20318.255%20172.513%20320.154%20C%20170.023%20321.865%20167.802%20323.938%20165.923%20326.303%20C%20165.353%20327.003%20164.84%20327.747%20164.388%20328.529%20C%20163.799%20329.628%20163.837%20330.957%20164.49%20332.019%20C%20165.143%20333.081%20166.312%20333.715%20167.558%20333.685%20Z%20M%20143.355%2030.374%20C%20143.096%2030.291%20142.851%2030.166%20142.633%2030.003%20C%20141.424%2028.87%20140.879%2027.197%20141.189%2025.57%20C%20141.458%2024.696%20141.897%2023.885%20142.483%2023.182%20C%20142.703%2022.872%20143.275%2022.811%20143.696%2022.641%20Z%20M%20170.065%20211.388%20C%20169.319%20211.578%20168.548%20211.656%20167.779%20211.618%20C%20166.247%20211.538%20164.974%20210.411%20164.709%20208.9%20C%20164.248%20206.944%20163.837%20204.988%20163.435%20203.023%20C%20161.202%20191.816%20158.969%20180.615%20156.735%20169.422%20C%20154.321%20157.385%20151.891%20145.349%20149.443%20133.313%20C%20149.122%20131.718%20148.741%20130.144%20148.511%20128.539%20C%20148.069%20125.46%20149.052%20124.075%20152.121%20123.434%20C%20160.955%20121.568%20169.791%20119.716%20178.631%20117.877%20C%20186.936%20116.132%20195.241%20114.376%20203.546%20112.611%20C%20205.091%20112.29%20205.101%20112.3%20205.873%20113.664%20C%20206.247%20114.333%20206.598%20115.002%20206.926%20115.67%20C%20207.718%20117.315%20207.718%20117.395%20205.923%20117.787%20C%20197.608%20119.522%20189.293%20121.217%20180.978%20122.962%20C%20172.663%20124.707%20164.519%20126.433%20156.284%20128.178%20L%20156.063%20128.228%20C%20154.057%20128.729%20154.057%20128.76%20154.448%20130.715%20C%20156.575%20141.307%20158.705%20151.899%20160.838%20162.491%20C%20163.579%20176.112%20166.321%20189.729%20169.062%20203.343%20C%20169.068%20203.42%20169.068%20203.497%20169.062%20203.574%20C%20169.524%20205.901%20169.544%20205.931%20171.961%20205.43%20L%20209.795%20197.406%20L%20216.364%20196.042%20C%20217.809%20195.751%20217.809%20195.761%20217.779%20197.155%20L%20217.779%20197.626%20C%20217.558%20201.478%20217.558%20201.478%20213.847%20202.24%20Z%20M%20200.025%20105.66%20C%20200.072%20105.462%20200.15%20105.272%20200.256%20105.098%20C%20200.457%20105.194%20200.64%20105.323%20200.798%20105.48%20C%20201.801%20107.014%20202.804%20108.569%20203.807%20110.114%20C%20204.198%20110.705%20204.078%20111.117%20203.405%20111.297%20C%20200.166%20112.39%20199.925%20112.23%20199.975%20108.89%20C%20199.975%20108.659%20199.975%20108.428%20199.975%20108.198%20L%20199.975%20108.198%20C%20200.015%20107.355%20199.995%20106.513%20200.025%20105.66%20Z%20M%20243.376%20104.055%20C%20250.316%20102.591%20257.267%20101.143%20264.228%2099.712%20C%20267.097%2099.131%20268.551%20100.134%20269.163%20103.092%20C%20270.116%20107.696%20271.009%20112.32%20271.951%20116.934%20C%20276.157%20137.663%20280.363%20158.392%20284.569%20179.121%20C%20284.77%20180.124%20285.021%20181.067%20285.231%20182.05%20C%20285.903%20185.299%20284.89%20186.874%20281.661%20187.556%20L%20264.208%20191.227%20C%20260.968%20191.909%20257.729%20192.641%20254.479%20193.333%20C%20253.004%20193.654%20252.964%20193.604%20252.924%20192.019%20C%20252.924%20191.548%20252.924%20191.087%20252.924%20190.625%20C%20252.924%20187.616%20252.523%20188.178%20255.362%20187.546%20C%20262.663%20185.911%20269.995%20184.407%20277.317%20182.842%20C%20277.699%20182.762%20278.08%20182.712%20278.461%20182.621%20C%20279.354%20182.411%20279.695%20181.969%20279.464%20180.956%20C%20278.591%20176.884%20277.829%20172.782%20277.007%20168.699%20C%20274.078%20154.256%20271.146%20139.813%20268.21%20125.369%20C%20266.993%20119.405%20265.773%20113.433%20264.549%20107.456%20C%20264.489%20107.155%20264.469%20106.844%20264.399%20106.543%20C%20264.368%20106.189%20264.171%20105.872%20263.868%20105.687%20C%20263.565%20105.503%20263.192%20105.474%20262.864%20105.61%20C%20260.597%20106.112%20258.33%20106.613%20256.064%20107.034%20C%20252.433%20107.777%20248.792%20108.469%20245.181%20109.261%20C%20244.863%20109.398%20244.5%20109.382%20244.195%20109.218%20C%20243.89%20109.054%20243.677%20108.759%20243.616%20108.418%20C%20243.275%20107.415%20242.854%20106.553%20242.493%20105.62%20C%20242.132%20104.687%20242.192%20104.296%20243.376%20104.055%20Z%20M%20231.69%2088.067%20C%20233.235%2090.735%20234.89%2093.353%20236.334%2096.091%20C%20239.935%20102.922%20243.285%20109.873%20245.211%20117.415%20C%20246.438%20122.514%20247.356%20127.682%20247.959%20132.892%20C%20248.992%20141.662%20249.564%20150.481%20249.674%20159.311%20C%20249.554%20162.561%20249.504%20166.583%20249.223%20170.585%20C%20249.012%20173.444%20249.895%20176.092%20250.356%20178.81%20C%20251.335%20183.897%20251.713%20189.081%20251.48%20194.256%20C%20251.323%20196.173%20250.943%20198.065%20250.346%20199.893%20C%20249.835%20201.739%20248.317%20203.132%20246.435%20203.484%20C%20245.331%20203.715%20245.221%20203.644%20245.321%20202.571%20C%20245.502%20200.655%20245.713%20198.73%20245.783%20196.804%20C%20245.765%20195.881%20245.647%20194.963%20245.432%20194.066%20C%20245.432%20193.895%20245.081%20193.614%20244.98%20193.644%20C%20244.73%20193.725%20244.358%20193.935%20244.338%20194.126%20C%20244.273%20194.736%20244.273%20195.351%20244.338%20195.961%20C%20244.594%20198.584%20244.335%20201.231%20243.576%20203.755%20C%20242.924%20205.921%20241.67%20207.646%20239.253%20208.138%20C%20238.727%20208.255%20238.186%20208.292%20237.648%20208.248%20C%20235.953%20208.058%20235.713%20207.677%20236.294%20206.022%20C%20237.24%20202.994%20237.634%20199.821%20237.458%20196.653%20C%20237.485%20196.344%20237.444%20196.032%20237.337%20195.741%20C%20237.227%20195.5%20236.956%20195.179%20236.736%20195.169%20C%20236.515%20195.159%20236.184%20195.5%20236.154%20195.721%20C%20236.064%20196.332%20236.154%20196.964%20236.154%20197.566%20C%20235.903%20199.943%20235.723%20202.33%20235.301%20204.678%20C%20235.055%20205.809%20234.599%20206.884%20233.957%20207.847%20C%20232.463%20210.141%20229.553%20211.053%20227.016%20210.024%20C%20225.823%20209.522%20225.642%20209.131%20226.264%20207.927%20C%20228.039%20204.477%20228.501%20200.746%20228.732%20196.944%20C%20228.802%20196.566%20228.802%20196.179%20228.732%20195.801%20C%20228.631%20195.49%20228.3%20195.249%20228.08%20194.978%20C%20227.869%20195.249%20227.508%20195.5%20227.468%20195.801%20C%20227.137%20198.238%20227.016%20200.726%20226.525%20203.133%20C%20226.189%20204.713%20225.575%20206.222%20224.709%20207.586%20C%20222.192%20211.598%20217.177%20211.548%20214.519%20207.666%20C%20214.286%20207.362%20214.1%20207.023%20213.967%20206.663%20C%20213.706%20205.811%20213.516%20204.928%20213.295%20204.056%20C%20214.399%20203.755%20215.492%20203.414%20216.595%20203.173%20C%20216.796%20203.123%20217.107%20203.434%20217.307%20203.634%20C%20217.979%20204.296%20218.31%20203.735%20218.451%20203.233%20C%20218.635%20202.404%20218.759%20201.563%20218.822%20200.716%20C%20219.351%20197.432%20219.446%20194.094%20219.103%20190.786%20C%20219.069%20190.404%20219.008%20190.026%20218.922%20189.652%20C%20218.661%20188.83%20217.989%20188.529%20217.307%20189.051%20C%20216.214%20189.903%20215.221%20190.886%20214.158%20191.779%20C%20213.095%20192.671%20211.821%20193.785%20210.547%20194.677%20C%20209.27%20195.577%20207.735%20196.035%20206.174%20195.981%20C%20203.225%20195.881%20201.771%20193.263%20203.345%20190.756%20C%20204.026%20189.722%20204.839%20188.781%20205.763%20187.957%20C%20208.169%20185.663%20210.215%20183.019%20211.831%20180.114%20C%20213.103%20177.996%20214.496%20175.953%20216.003%20173.995%20C%20216.586%20173.283%20216.902%20172.389%20216.896%20171.468%20C%20216.836%20165.911%20216.896%20160.344%20216.715%20154.788%20C%20216.479%20146.373%20215.587%20137.989%20214.047%20129.712%20C%20213.119%20125.643%20211.641%20121.719%20209.654%20118.047%20C%20207.869%20114.457%20205.833%20111.026%20203.817%20107.516%20C%20202.814%20105.73%20203.044%20105.991%20204.409%20105.028%20C%20207.307%20103.022%20210.246%20101.016%20213.185%2099.01%20C%20218.354%2095.48%20223.526%2091.959%20228.701%2088.448%20C%20229.083%2088.188%20229.494%2087.967%20229.865%2087.686%20C%20230.627%2087.024%20231.199%2087.245%20231.69%2088.067%20Z%20M%20145.311%2033.183%20C%20145.221%2032.711%20145.141%2032.179%20145.08%2031.748%20C%20144.774%2029.187%20144.815%2026.596%20145.201%2024.045%20C%20145.472%2022.109%20145.772%2020.033%20146.134%2018.027%20C%20146.424%2016.402%20146.565%2016.412%20148.14%2016.783%20C%20152.345%2017.798%20156.686%2018.137%20160.998%2017.786%20C%20163.624%2017.691%20166.195%2017.005%20168.521%2015.78%20C%20169.173%2015.399%20169.464%2015.469%20169.524%2016.282%20C%20169.614%2017.596%20169.744%2018.9%20169.925%2020.193%20C%20170.243%2022.263%20171.07%2024.22%20172.332%2025.891%20C%20173.225%2027.114%20173.255%2027.104%20174.499%2026.322%20C%20174.94%2026.012%20175.403%2025.734%20175.883%2025.489%20C%20176.898%2024.971%20178.09%2024.932%20179.137%2025.382%20C%20180.184%2025.831%20180.976%2026.724%20181.299%2027.816%20C%20181.905%2029.648%20181.469%2031.665%20180.16%2033.083%20C%20178.85%2034.501%20176.875%2035.096%20175%2034.637%20L%20175%2034.637%20C%20174.449%2034.514%20173.872%2034.629%20173.41%2034.953%20C%20172.948%2035.278%20172.644%2035.782%20172.573%2036.342%20L%20172.573%2036.342%20C%20172.332%2039.963%20172.051%2043.584%20171.921%2047.205%20C%20171.899%2048.828%20171.431%2050.414%20170.567%2051.788%20C%20168.631%2055.017%20165.395%2057.251%20161.69%2057.917%20C%20159.312%2058.474%20156.811%2057.868%20154.95%2056.285%20C%20153.09%2054.702%20152.093%2052.329%20152.262%2049.893%20C%20152.208%2049.184%20152.72%2048.557%20153.425%2048.468%20C%20155.291%2047.967%20157.157%2047.465%20158.982%2046.894%20C%20161.257%2046.123%20163.357%2044.91%20165.161%2043.323%20C%20165.518%2043.032%20165.835%2042.695%20166.103%2042.32%20C%20166.204%2042.121%20166.204%2041.887%20166.103%2041.688%20C%20165.952%2041.533%20165.735%2041.462%20165.522%2041.497%20C%20165.171%2041.65%20164.835%2041.834%20164.519%2042.049%20C%20157.357%2046.302%20147.498%2043.644%20145.311%2033.183%20Z%20M%20150.727%2050.133%20C%20150.795%2050.268%20150.849%2050.409%20150.888%2050.555%20C%20151.018%2051.317%20151.068%2052.089%20151.259%2052.832%20C%20152.03%2056.521%20155.206%2059.218%20158.972%2059.381%20C%20164.258%2059.762%20168.14%2057.275%20171.239%2053.263%20C%20171.52%2052.892%20171.72%2052.47%20171.991%2052.089%20C%20172.158%2051.895%20172.342%2051.717%20172.543%2051.558%20C%20172.62%2051.77%20172.661%2051.994%20172.663%2052.22%20C%20172.38%2054.201%20171.978%2056.164%20171.46%2058.097%20C%20170.483%2061.346%20169.318%2064.534%20167.969%2067.646%20C%20163.863%2076.813%20158.583%2085.407%20152.262%2093.213%20C%20152.061%2093.443%20151.891%2093.704%20151.69%2093.935%20C%20151.098%2094.607%20150.928%2094.607%20150.687%2093.744%20C%20150.136%2091.498%20149.554%2089.261%20149.133%2086.984%20C%20147.943%2080.534%20147.302%2073.994%20147.217%2067.435%20C%20147.217%2066.813%20147.217%2066.202%20147.217%2065.58%20L%20147.086%2065.58%20C%20147.558%2062.149%20147.919%2058.699%20148.551%2055.299%20C%20148.972%2053.66%20149.539%2052.062%20150.246%2050.525%20C%20150.326%2050.324%20150.567%2050.244%20150.727%2050.133%20Z%20M%203.696%2010.474%20C%202.901%209.749%202.254%208.877%201.79%207.907%20C%200.617%205.279%202.532%202.42%205.802%202.35%20C%207.292%202.52%208.709%203.088%209.904%203.995%20C%2013.716%206.462%2017.514%208.956%2021.299%2011.477%20C%2023.154%2012.711%2024.99%2013.985%2026.805%2015.279%20C%2027.628%2015.86%2027.618%2016.091%2026.725%2016.522%20C%2024.07%2017.761%2021.607%2019.376%2019.413%2021.317%20C%2019.24%2021.519%2018.994%2021.644%2018.729%2021.665%20C%2018.463%2021.686%2018.201%2021.6%2017.999%2021.427%20C%2013.094%2017.927%208.079%2014.597%203.696%2010.474%20Z%20M%2012.974%2020.565%20C%2014.582%2020.848%2016.082%2021.562%2017.317%2022.631%20C%2017.522%2022.922%2017.582%2023.293%2017.477%2023.634%20C%2017.309%2023.985%2017.111%2024.32%2016.885%2024.637%20C%2016.194%2025.789%2016.078%2027.197%2016.572%2028.447%20C%2017.065%2029.697%2018.111%2030.646%2019.403%2031.016%20C%2020.224%2031.258%2021.058%2031.455%2021.9%2031.608%20C%2023.044%2031.387%2024.197%2031.227%2025.311%2030.946%20C%2025.563%2030.836%2025.852%2030.852%2026.091%2030.988%20C%2026.33%2031.124%2026.49%2031.365%2026.524%2031.638%20C%2026.897%2032.8%2026.708%2034.069%2026.012%2035.072%20C%2025.316%2036.075%2024.193%2036.696%2022.974%2036.753%20C%2021.97%2036.78%2020.972%2036.595%2020.045%2036.212%20C%2016.374%2034.756%2013.015%2032.615%2010.145%2029.903%20C%209.198%2029.003%208.453%2027.912%207.959%2026.703%20C%207.377%2025.174%207.657%2023.451%208.692%2022.184%20C%209.727%2020.918%2011.359%2020.3%2012.974%2020.565%20Z%20M%205.07%2030.815%20C%206.514%2029.391%207.507%2029.391%209.012%2030.755%20C%2011.975%2033.48%2015.394%2035.662%2019.112%2037.205%20C%2021.369%2038.137%2022.121%2039.321%2021.68%2041.217%20C%2021.238%2043.112%2019.674%2044.226%2017.156%2044.226%20C%2016.458%2044.097%2015.771%2043.916%2015.1%2043.684%20C%2011.801%2042.562%208.766%2040.777%206.183%2038.438%20C%205.287%2037.582%204.565%2036.56%204.057%2035.429%20C%203.327%2033.838%203.74%2031.955%205.07%2030.815%20Z%20M%202.833%2045.118%20C%201.524%2043.584%201.524%2041.326%202.833%2039.792%20C%203.716%2038.789%204.187%2038.729%205.351%2039.532%20C%207.143%2040.86%209.005%2042.092%2010.927%2043.223%20C%2012.648%2044.08%2014.424%2044.821%2016.243%2045.439%20C%2016.775%2045.542%2017.235%2045.872%2017.501%2046.343%20C%2017.768%2046.814%2017.814%2047.378%2017.628%2047.887%20C%2017.186%2049.732%2015.622%2050.765%2012.613%2050.695%20C%208.781%2050.093%205.302%2048.109%202.833%2045.118%20Z%20M%20103.134%2084.958%20C%20103.054%2086.332%20103.014%2086.422%20101.62%2086.322%20C%2097.347%2086.021%2093.164%2085.63%2088.932%2085.239%20C%2079.774%2084.406%2071.459%2080.866%2063.174%2077.215%20C%2051.549%2072.147%2040.48%2065.888%2030.145%2058.539%20C%2028.983%2057.674%2027.581%2057.191%2026.133%2057.154%20C%2022.171%2056.994%2018.962%2054.968%2015.852%2052.751%20C%2015.281%2052.34%2015.481%2052.119%2015.963%2051.748%20C%2016.823%2051.257%2017.576%2050.598%2018.179%2049.812%20C%2018.704%2048.877%2018.957%2047.814%2018.911%2046.743%20C%2018.747%2046.014%2019.191%2045.286%2019.914%2045.098%20C%2022.502%2043.935%2023.475%2042.169%2022.924%2039.341%20C%2022.753%2038.338%2023.024%2038.228%2023.836%2037.967%20C%2027.176%2036.884%2028.28%2034.958%2027.848%2031.407%20C%2027.788%2030.916%2027.317%2030.334%2027.949%2029.943%20C%2028.477%2029.666%2029.023%2029.424%2029.584%2029.221%20C%2029.673%2029.73%2029.713%2030.248%2029.704%2030.765%20C%2029.11%2034.983%2030.559%2039.233%2033.606%2042.21%20C%2033.974%2042.597%2034.392%2042.934%2034.849%2043.213%20C%2035.11%2043.313%2035.404%2043.267%2035.622%2043.092%20C%2035.75%2042.837%2035.75%2042.535%2035.622%2042.28%20C%2035.382%2041.973%2035.11%2041.694%2034.809%2041.447%20C%2031.399%2038.037%2030.506%2033.915%2031.449%2029.291%20C%2031.62%2028.468%2031.91%2027.656%2032.071%2026.833%20C%2032.118%2026.599%2032.021%2026.36%2031.826%2026.223%20C%2031.63%2026.086%2031.372%2026.078%2031.168%2026.202%20C%2030.566%2026.553%2030.015%2026.984%2029.453%2027.385%20C%2027.525%2028.834%2025.227%2029.71%2022.823%2029.913%20C%2022.446%2029.977%2022.063%2030.007%2021.68%2030.003%20C%2020.185%2029.832%2018.721%2029.552%2018.019%2027.997%20C%2017.468%2026.662%2017.799%2025.125%2018.851%2024.135%20C%2021.99%2020.259%2026.368%2017.581%2031.249%2016.553%20C%2032.547%2016.418%2033.858%2016.601%2035.07%2017.084%20C%2037.372%2017.835%2039.377%2019.295%2040.797%2021.257%20C%2042.562%2023.684%2044.077%2026.272%2045.812%2028.779%20C%2046.303%2029.643%2046.965%2030.397%2047.758%2030.996%20C%2059.135%2038.404%2071.295%2044.533%2084.017%2049.271%20C%2086.698%2050.221%2089.495%2050.808%2092.332%2051.016%20C%2095.722%2051.287%2099.122%2051.357%20102.513%2051.518%20C%20102.904%2051.518%20103.295%2051.518%20103.676%2051.518%20C%20104.99%2051.588%20105.01%2051.598%20105%2052.832%20C%20105%2053.684%20104.92%2054.527%20104.87%2055.379%20L%20104.87%2055.379%20L%20103.686%2075.51%20C%20103.495%2078.669%20103.365%2081.829%20103.134%2084.988%20Z%20M%20125.431%20103.644%20C%20125.936%2094.932%20127.144%2086.274%20129.042%2077.756%20C%20129.193%2077.145%20129.784%2076.182%20128.872%2075.941%20C%20127.778%2075.64%20127.869%2076.834%20127.718%2077.506%20C%20127.167%2080.063%20126.715%2082.651%20126.174%2085.219%20C%20125.873%2086.663%20125.782%2086.793%20124.388%2086.793%20C%20118.511%2086.793%20112.633%2086.793%20106.765%2086.613%20C%20104.418%2086.533%20104.358%2086.934%20104.529%2084.055%20C%20105.12%2073.885%20105.752%2063.704%20106.364%2053.534%20C%20106.337%2053.147%20106.384%2052.759%20106.504%2052.39%20C%20106.737%2052.044%20107.045%2051.755%20107.407%2051.548%20C%20107.578%2051.437%20107.859%2051.548%20108.089%2051.548%20C%20111.72%2051.417%20115.351%2051.347%20118.982%2051.156%20C%20125.923%2050.775%20132.854%2050.294%20139.794%2049.913%20C%20142.503%2049.772%20145.211%2049.772%20147.909%2049.702%20C%20148.571%2049.702%20148.912%2049.863%20148.621%2050.635%20C%20145.883%2057.716%20145.712%2065.078%20146.083%2072.541%20C%20146.451%2079.789%20147.54%2086.983%20149.333%2094.015%20C%20149.604%2095.098%20149.273%2095.49%20148.33%2095.921%20C%20146.203%2096.845%20144.861%2098.98%20144.95%20101.297%20C%20144.88%20104.617%20144.95%20107.937%20144.95%20111.257%20C%20144.95%20112.591%20145.11%20112.711%20146.424%20112.761%20C%20147.738%20112.812%20148.892%20112.761%20150.136%20112.761%20C%20150.908%20112.761%20151.259%20112.38%20151.259%20111.618%20C%20151.259%20110.615%20151.329%20109.612%20151.259%20108.609%20C%20151.044%20107.523%20151.748%20106.469%20152.834%20106.252%20C%20154.936%20105.463%20156.366%20103.498%20156.471%20101.255%20C%20156.576%2099.012%20155.335%2096.922%20153.315%2095.941%20C%20152.312%2095.47%20152.493%2095.149%20153.044%2094.477%20C%20156.765%2089.939%20160.119%2085.113%20163.074%2080.043%20C%20166.562%2074.298%20169.469%2068.22%20171.75%2061.899%20C%20172.973%2058.645%20173.749%2055.24%20174.057%2051.778%20C%20174.158%2050.384%20174.198%2050.354%20175.331%2050.484%20C%20189.775%2052.139%20202.663%2057.345%20213.757%2066.844%20C%20219.628%2071.998%20224.833%2077.864%20229.253%2084.306%20C%20230.407%2085.951%20230.256%2085.66%20228.752%2086.683%20L%20205.943%20102.19%20C%20204.689%20103.042%20203.416%20103.885%20202.152%20104.727%20L%20201.951%20104.727%20C%20198.827%20100.078%20195.047%2095.906%20190.727%2092.34%20C%20190.296%2091.989%20189.373%2091.548%20189.203%2091.708%20C%20188.42%2092.43%20189.413%2092.842%20189.694%2093.393%20C%20190.798%2095.52%20192.011%2097.586%20192.954%2099.783%20C%20194.539%20103.464%20195.963%20107.225%20197.407%20110.966%20C%20197.979%20112.41%20197.919%20112.501%20196.404%20112.812%20L%20176.234%20117.004%20C%20167.916%20118.729%20159.607%20120.461%20151.309%20122.2%20C%20148.22%20122.852%20146.595%20124.918%20147.066%20128.067%20C%20147.618%20131.809%20148.481%20135.5%20149.213%20139.201%20C%20149.423%20140.264%20149.664%20141.317%20149.875%20142.38%20C%20150.015%20143.113%20149.805%20143.584%20148.942%20143.534%20C%20148.481%20143.534%20148.019%20143.534%20147.548%20143.484%20C%20140.306%20143.016%20133.061%20142.544%20125.812%20142.069%20C%20124.348%20141.979%20124.278%20141.949%20124.258%20140.445%20C%20124.258%20136.593%20124.258%20132.731%20124.258%20128.87%20L%20124.057%20128.87%20C%20124.529%20120.455%20124.789%20112.029%20125.431%20103.644%20Z%20M%20216.354%20312.832%20C%20215.973%20312.832%20215.582%20312.832%20215.201%20312.832%20L%20185.06%20312.832%20C%20183.054%20312.832%20182.994%20312.832%20182.573%20310.776%20C%20181.122%20303.661%20179.684%20296.55%20178.26%20289.442%20C%20176.455%20280.448%20174.646%20271.448%20172.834%20262.441%20C%20169.524%20246.018%20166.2%20229.606%20162.864%20213.203%20C%20160.777%20203.002%20158.591%20192.812%20156.485%20182.611%20C%20156.199%20181.091%20155.461%20179.693%20154.368%20178.599%20C%20153.118%20177.335%20151.844%20176.095%20150.547%20174.878%20C%20150.145%20174.522%20149.678%20174.247%20149.173%20174.066%20C%20148.992%20173.995%20148.621%20174.236%20148.44%20174.437%20C%20148.26%20174.637%20148.44%20174.898%20148.571%20175.039%20C%20148.701%20175.179%20149.173%20175.51%20149.453%20175.771%20C%20150.747%20176.984%20152.051%20178.188%20153.315%20179.442%20C%20154.249%20180.38%20154.884%20181.573%20155.141%20182.872%20C%20156.003%20186.944%20157.056%20190.986%20157.708%20195.099%20C%20157.822%20196.864%20157.666%20198.636%20157.247%20200.355%20C%20155.482%20211.388%20153.636%20222.421%20151.921%20233.454%20C%20151.429%20236.654%20151.239%20239.903%20151.008%20243.133%20C%20150.597%20249.071%20150.286%20255.009%20149.895%20260.946%20C%20149.353%20269.342%20148.761%20277.737%20148.22%20286.142%20C%20147.849%20291.919%20147.528%20297.707%20147.217%20303.484%20C%20147.056%20306.182%20146.866%20308.88%20146.745%20311.579%20C%20146.745%20312.451%20146.344%20312.852%20145.482%20312.832%20C%20144.94%20312.832%20144.398%20312.832%20143.857%20312.832%20L%20126.003%20312.832%20L%20126.003%20312.782%20L%20108.38%20312.782%20L%20106.765%20312.782%20C%20106.083%20312.782%20105.762%20312.421%20105.762%20311.779%20C%20105.762%20311.137%20105.762%20310.696%20105.762%20310.164%20C%20106.197%20300.515%20106.635%20290.866%20107.076%20281.217%20C%20107.377%20274.818%20107.688%20268.409%20108.079%20262.01%20C%20108.711%20251.368%20109.223%20240.716%20110.135%20230.094%20C%20110.757%20222.802%20111.851%20215.54%20112.944%20208.288%20C%20114.348%20198.98%20115.893%20189.693%20117.508%20180.415%20C%20119.163%20170.906%20120.968%20161.438%20122.703%20151.949%20C%20123.134%20149.592%20123.556%20147.235%20124.007%20144.928%20C%20124.288%20143.494%20124.358%20143.404%20125.823%20143.484%20C%20128.681%20143.614%20131.53%20143.815%20134.388%20143.995%20L%20147.799%20144.848%20L%20148.26%20144.848%20C%20150.396%20144.978%20150.406%20144.968%20150.828%20147.024%20C%20151.61%20150.876%20152.372%20154.738%20153.145%20158.599%20C%20155.391%20169.713%20157.631%20180.833%20159.865%20191.959%20C%20160.894%20197.095%20161.918%20202.24%20162.934%20207.396%20C%20163.054%20207.997%20163.195%20208.599%20163.365%20209.191%20C%20164.107%20211.829%20165.943%20213.203%20168.681%20212.952%20C%20170.745%20212.676%20172.794%20212.294%20174.82%20211.809%20L%20199.072%20206.794%20C%20200.547%20206.493%20200.667%20206.563%20200.888%20207.957%20C%20202.633%20218.93%20204.378%20229.903%20206.124%20240.876%20C%20207.749%20250.906%20209.414%20260.987%20211.028%20271.037%20C%20212.483%20280.064%20213.897%20289.181%20215.331%20298.249%20C%20216.033%20302.672%20216.766%20307.085%20217.478%20311.508%20C%20217.708%20312.732%20217.708%20312.762%20216.364%20312.832%20Z%20M%20151.349%2028.829%20L%20151.349%2025.67%20C%20151.349%2024.955%20150.77%2024.376%20150.055%2024.376%20L%20150.055%2024.376%20C%20149.339%2024.376%20148.757%2024.954%20148.751%2025.67%20L%20148.751%2028.829%20C%20148.751%2029.55%20149.335%2030.133%20150.055%2030.133%20L%20150.055%2030.133%20C%20150.771%2030.128%20151.349%2029.546%20151.349%2028.829%20Z%20M%20160.166%2028.829%20L%20160.166%2025.67%20C%20160.166%2024.955%20159.586%2024.376%20158.872%2024.376%20L%20158.872%2024.376%20C%20158.157%2024.376%20157.578%2024.955%20157.578%2025.67%20L%20157.578%2028.829%20C%20157.578%2029.546%20158.156%2030.128%20158.872%2030.133%20L%20158.872%2030.133%20C%20159.217%2030.133%20159.547%2029.996%20159.79%2029.751%20C%20160.033%2029.506%20160.168%2029.174%20160.166%2028.829%20Z%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.empty .ill{width:130px;margin:0 auto 8px}
+.auth .ill{margin:10px 0 2px;width:104px}
+.opt{display:flex;align-items:center;gap:10px;height:50px;padding:0 14px 0 6px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .3s}.opt.ok{background:#f1faf5;box-shadow:inset 0 0 0 1.5px var(--green)}.opt:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}.opt button{width:38px;height:38px;border:0;border-radius:50%;font-weight:700;flex:none;background:var(--soft);color:var(--navy)}.opt.ok button{background:var(--green);color:#fff}.opt .in,.opt .in:focus{flex:1;min-width:0;height:44px;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+#shell .card.flat{border-radius:0}
+/* calendar: squared, no gaps, shaded 1px lines (comment 14/12) */
+#shell .cal{gap:0;padding:0;border-radius:0;background:#fff;border:1px solid #d3d9e6;border-right:0;border-bottom:0;overflow:hidden}
+#shell .cal div{border-radius:0;border:0;border-right:1px solid #d3d9e6;border-bottom:1px solid #d3d9e6;min-height:50px}
+#shell .cal .hd{border-right:1px solid #d3d9e6;border-bottom:1px solid #d3d9e6;background:#f6f8fc;padding:6px 0}
+#shell .cal .f{border-right-color:#a9dfc2;border-bottom-color:#a9dfc2}
+#shell .cal .b{border-right-color:#ecd48a;border-bottom-color:#ecd48a}
+#shell .cal .a{border-right-color:#f2b3ad;border-bottom-color:#f2b3ad}
+#shell .cal .t{border-right-color:var(--ink);border-bottom-color:var(--ink)}
+/* no shadows on cards; guardian buttons flat and a little smaller (comments 14/12) */
+#shell .card{box-shadow:none!important}
+#shell .card.gd .btn{box-shadow:none;min-height:36px;padding:0 12px;font-size:12px;gap:6px}
+#shell .card.gd .btn.gh{box-shadow:inset 0 0 0 1px #c9d2e8}
+#shell .card.gd .btn svg{width:14px;height:14px}
+#shell .card.gd .nm{font-size:15px!important}
+#shell .card.gd .sub{font-size:12px}
+#shell .opt input:not([type=checkbox]):not([type=radio]){border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;height:44px;padding:0}
+#shell .card.flat,#shell .card.flat .row:first-child,#shell .card.flat .row:last-child{border-radius:0!important}
+#shell .card .btn:not(.gh){box-shadow:none!important}
+#shell .card .btn.gh{box-shadow:inset 0 0 0 1px #c9d2e8!important}
+#shell .card.flat a.row .nm{color:#fff!important}
+/* calendar text and cells smaller (Jojo 14/12) */
+#shell .cal div{min-height:40px;font-size:11px;padding:4px 2px}
+#shell .cal div b{font:700 13px/16px var(--dm)}
+#shell .cal .hd{font-size:10px;padding:5px 0;min-height:0}
+#shell .cal .t b{font-size:10px!important}
+/* every button flat: no shadow (Jojo 14/12) */
+#shell .btn:not(.gh),#shell .sheet .btn:not(.gh),.sheet .btn:not(.gh){box-shadow:none!important}
+/* positive buttons use the brand blue (Jojo 14/12); gold, dark and ghost variants keep their own look */
+#shell .btn:not(.gh):not(.y):not(.bk):not(.gn):not(.off){background:var(--blue);color:#fff}
+#shell .btn:not(.gh):not(.y):not(.bk):not(.gn):not(.off):active{background:#1c36d4}
+/* register counters use the same card as the exam papers cards (Jojo 14/12) */
+#shell .g.reg4{margin-bottom:10px}
+#shell .g>.c.k.rp{background:#d4f0e2!important}#shell .g>.c.k.ra{background:#fbd7d3!important}#shell .g>.c.k.rl{background:var(--py)!important}#shell .g>.c.k.rt{background:var(--pb)!important}
+#shell .g>.c.k.rp .big{color:#065c38}#shell .g>.c.k.ra .big{color:#8f1d17}
+/* no drop shadows on any card, button or bar (Jojo 14/12); focus rings and inset hairlines stay */
+#shell .card,#shell .c,#shell .c.bl,#shell .c.nv,#shell .c.bl .glass,#shell .g>.c,#shell .g>a.c,#shell .g>div,#shell .iconb,#shell .btn:not(.gh),#shell .fab,#shell .stick,#shell .tabbar,#shell[data-nav=b] .tabbar,#shell .in,.tabbar,.sq,.cnt>div,.stip,.btn:not(.gh),.glass{box-shadow:none!important}
+#shell .btn.gh,.btn.gh{box-shadow:inset 0 0 0 1px #c9d2e8!important}
+#shell .btn.gh.w,.btn.gh.w{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)!important}
+#shell .tabbar{border:1px solid #e3e8f4}
+/* grade boxes: flat, same rounding on every row, grey line to tell them from the row (Jojo 14/12) */
+#shell input.in[data-a=score]{border-radius:12px!important;border:1px solid #c3cadb!important;background:#f1f3f8!important;box-shadow:none!important}
+#shell input.in[data-a=score][style*="fff9e3"]{background:#fff9e3!important;border-color:var(--gold)!important}
+/* admin class tiles square; Remind / Cover row buttons text 20% smaller (Jojo 14/12) */
+#shell .hm a{border-radius:0!important}
+#shell .row .btn.sm{font-size:10.5px}
+/* sticky action bars: no background card, button as wide as the cards (Jojo 14/12) */
+#shell .stick{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+/* no drop shadows anywhere, overlays included (Jojo 14/12). Focus rings stay. */
+.sheet,#shell .sheet,.toast,#shell .toast,.paper,.navpick,.stip,.sw::after,.sq,#shell .sq,#shell .tabbar a.on .ti,#shell .dn-dot{box-shadow:none!important}
+@media (min-width:500px){#shell{box-shadow:0 0 0 2px var(--line)!important}}
+
+/* Nourico-style solid icons (Jojo): real cut-outs, never tinted by the tab-bar fill rules */
+svg.nico{fill:currentColor!important;fill-opacity:1!important;stroke:none!important}
+.rcpt{display:block;width:100%;max-height:160px;object-fit:cover;margin:8px 0;border:1px solid var(--line)}
+.rcpt-s{width:36px;height:36px;object-fit:cover;flex:none;border:1px solid var(--line)}
+.sheet{max-height:92vh;overflow-y:auto}
+
+/* canvas snapshot: whole screen unrolled, nav at the bottom */
+body{min-height:0;background:#dfe5f3}
+#shell{position:relative!important;height:auto!important;margin:0!important;max-width:none;width:390px;min-height:844px}
+#app{overflow:visible!important;flex:none!important}
+.view{animation:none!important}
+</style>
+</helmet>
+<div id="shell" data-nav="a" style=""><div id="tabs" data-k="/t/more"><nav class="tabbar" aria-label="Main"><a href="#/t/home" class=""><span class="ti"><svg class="nico" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.3 2.77L12.13 2.71L11.96 2.7L11.78 2.73L11.55 2.86L3.5 9.6L3.27 9.88L3.14 10.17L3.09 10.49L3.12 10.79L3.25 11.14L3.45 11.4L3.7 11.61L4.02 11.75L4.29 11.8L4.7 11.8L4.7 18.52L4.76 19.1L4.88 19.55L5.02 19.89L5.23 20.26L5.48 20.59L5.65 20.78L5.97 21.05L6.32 21.28L6.65 21.45L7.05 21.58L7.3 21.64L7.71 21.69L10 21.7L10.01 15.39L10.12 14.99L10.33 14.63L10.47 14.47L10.63 14.33L10.99 14.12L11.39 14.01L12.61 14.01L13.01 14.12L13.37 14.33L13.67 14.63L13.88 14.99L13.95 15.19L14 15.6L14 21.7L16.33 21.69L16.95 21.58L17.49 21.38L18.03 21.05L18.35 20.78L18.52 20.59L18.75 20.3L18.96 19.94L19.18 19.35L19.27 18.94L19.3 18.5L19.3 11.8L19.78 11.79L20.05 11.72L20.35 11.57L20.6 11.35L20.77 11.09L20.89 10.74L20.9 10.37L20.81 10.05L20.68 9.81L20.5 9.6L12.45 2.86Z"></path></svg></span>Today</a><a href="#/t/register" class=""><span class="ti"><svg class="nico" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.8 3.1L8.01 3.16L7.28 3.31L6.58 3.55L5.99 3.84L5.37 4.25L4.8 4.74L4.25 5.37L3.89 5.91L3.55 6.58L3.31 7.28L3.16 8.01L3.1 8.8L3.1 15.25L3.16 15.99L3.28 16.63L3.52 17.34L3.84 18.01L4.25 18.63L4.74 19.2L5.37 19.75L5.91 20.11L6.58 20.45L7.28 20.69L8.01 20.84L8.8 20.9L15.2 20.9L15.9 20.86L16.72 20.69L17.42 20.45L18.01 20.16L18.71 19.69L19.26 19.2L19.75 18.63L20.16 18.01L20.48 17.34L20.69 16.72L20.84 15.99L20.9 15.2L20.9 8.8L20.86 8.1L20.69 7.28L20.45 6.58L20.16 5.99L19.69 5.29L19.2 4.74L18.63 4.25L18.01 3.84L17.42 3.55L16.63 3.28L15.9 3.14L15.2 3.1ZM10.37 15.85L7.65 13.13L7.49 12.86L7.41 12.56L7.41 12.24L7.49 11.94L7.65 11.67L7.87 11.45L8.14 11.29L8.44 11.21L8.76 11.21L9.06 11.29L9.2 11.36L9.45 11.55L11.03 13.13L14.58 8.92L14.82 8.71L15.09 8.57L15.25 8.53L15.56 8.5L15.71 8.52L16.01 8.61L16.28 8.78L16.49 9.02L16.57 9.15L16.67 9.45L16.7 9.76L16.64 10.07L16.51 10.35L12.02 15.68L11.79 15.88L11.66 15.96L11.38 16.07L11.07 16.1L10.77 16.05L10.49 15.93Z"></path></svg></span>Register</a><a href="#/t/grades" class=""><span class="ti"><svg class="nico" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.87 2.84L7.2 2.97L6.47 3.21L5.94 3.48L5.37 3.85L4.86 4.29L4.4 4.8L4.02 5.36L3.71 5.97L3.47 6.7L3.34 7.37L3.3 8L3.3 16.05L3.35 16.72L3.49 17.39L3.71 18.03L4.02 18.64L4.4 19.2L4.86 19.71L5.37 20.15L5.86 20.48L6.47 20.79L7.11 21.01L7.87 21.16L8.5 21.2L15.5 21.2L16.13 21.16L16.8 21.03L17.45 20.82L18.14 20.48L18.63 20.15L19.14 19.71L19.6 19.2L19.98 18.64L20.32 17.95L20.53 17.3L20.66 16.63L20.7 16L20.7 7.95L20.65 7.28L20.51 6.61L20.29 5.97L19.98 5.36L19.65 4.87L19.21 4.36L18.63 3.85L18.06 3.48L17.53 3.21L16.8 2.97L16.13 2.84L15.5 2.8L8.5 2.8ZM7.74 9.97L7.5 9.87L7.39 9.79L7.29 9.71L7.13 9.5L7.03 9.26L7 9L7.01 8.87L7.08 8.62L7.21 8.39L7.29 8.29L7.39 8.21L7.62 8.08L7.87 8.01L16.13 8.01L16.38 8.08L16.5 8.13L16.71 8.29L16.79 8.39L16.92 8.62L16.99 8.87L16.99 9.13L16.97 9.26L16.92 9.38L16.79 9.61L16.61 9.79L16.5 9.87L16.38 9.92L16.13 9.99L8 10ZM7.87 13.99L7.74 13.97L7.5 13.87L7.29 13.71L7.13 13.5L7.08 13.38L7.03 13.26L7 13L7.03 12.74L7.08 12.62L7.21 12.39L7.29 12.29L7.39 12.21L7.62 12.08L7.87 12.01L16.13 12.01L16.38 12.08L16.5 12.13L16.71 12.29L16.79 12.39L16.92 12.62L16.99 12.87L16.99 13.13L16.97 13.26L16.92 13.38L16.79 13.61L16.61 13.79L16.5 13.87L16.38 13.92L16.13 13.99ZM8 18L7.74 17.97L7.62 17.92L7.39 17.79L7.21 17.61L7.13 17.5L7.03 17.26L7.01 17.13L7.01 16.87L7.08 16.62L7.13 16.5L7.29 16.29L7.39 16.21L7.5 16.13L7.74 16.03L8 16L12.63 16.01L12.88 16.08L13.11 16.21L13.29 16.39L13.37 16.5L13.47 16.74L13.49 16.87L13.49 17.13L13.42 17.38L13.37 17.5L13.29 17.61L13.11 17.79L12.88 17.92L12.76 17.97L12.5 18Z"></path></svg></span>Grades</a><a href="#/t/exams" class=""><span class="ti"><svg class="nico" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6.97 2.71L6.42 2.78L6.17 2.84L5.73 2.99L5.23 3.23L5.01 3.37L4.65 3.65L4.25 4.05L3.97 4.41L3.81 4.67L3.69 4.9L3.51 5.32L3.37 5.86L3.31 6.32L3.3 6.6L3.31 17.83L3.37 18.34L3.44 18.63L3.61 19.11L3.83 19.57L4.12 19.99L4.43 20.34L4.65 20.55L5.05 20.86L5.45 21.09L5.92 21.29L6.21 21.37L6.71 21.47L7.2 21.5L16.03 21.49L16.54 21.43L16.83 21.36L17.31 21.19L17.77 20.97L18.19 20.68L18.54 20.37L18.75 20.15L19.06 19.75L19.29 19.35L19.41 19.07L19.57 18.59L19.66 18.13L19.7 17.6L19.7 9.1L19.68 8.92L19.61 8.75L19.49 8.61L13.79 2.91L13.57 2.75L13.3 2.7ZM7.87 13.39L7.74 13.37L7.5 13.27L7.29 13.11L7.21 13.01L7.08 12.78L7.03 12.66L7 12.4L7.03 12.14L7.08 12.02L7.21 11.79L7.29 11.69L7.5 11.53L7.62 11.48L7.87 11.41L16.13 11.41L16.38 11.48L16.5 11.53L16.71 11.69L16.79 11.79L16.92 12.02L16.99 12.27L16.99 12.53L16.97 12.66L16.92 12.78L16.79 13.01L16.61 13.19L16.5 13.27L16.38 13.32L16.13 13.39ZM8 17.2L7.74 17.17L7.62 17.12L7.39 16.99L7.29 16.91L7.13 16.7L7.08 16.58L7.03 16.46L7 16.2L7.01 16.07L7.08 15.82L7.21 15.59L7.29 15.49L7.39 15.41L7.62 15.28L7.87 15.21L13.53 15.21L13.66 15.23L13.9 15.33L14.11 15.49L14.27 15.7L14.32 15.82L14.39 16.07L14.39 16.33L14.37 16.46L14.27 16.7L14.19 16.81L14.01 16.99L13.9 17.07L13.66 17.17L13.53 17.19Z"></path></svg></span>Exams</a><a href="#/t/more" class="on" aria-current="page"><span class="ti"><svg class="nico" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.59 11.79L8.49 11.17L8.27 10.58L7.94 10.05L7.51 9.59L7 9.23L6.43 8.97L5.82 8.83L5.19 8.81L4.57 8.91L3.98 9.13L3.45 9.46L2.99 9.89L2.63 10.4L2.37 10.97L2.23 11.58L2.21 12.21L2.31 12.83L2.53 13.42L2.86 13.95L3.29 14.41L3.8 14.77L4.37 15.03L4.98 15.17L5.61 15.19L6.23 15.09L6.82 14.87L7.35 14.54L7.81 14.11L8.17 13.6L8.43 13.03L8.57 12.42ZM15.2 12L15.14 11.38L14.96 10.78L14.66 10.22L14.26 9.74L13.78 9.34L13.22 9.04L12.62 8.86L12 8.8L11.38 8.86L10.78 9.04L10.22 9.34L9.74 9.74L9.34 10.22L9.04 10.78L8.86 11.38L8.8 12L8.86 12.62L9.04 13.22L9.34 13.78L9.74 14.26L10.22 14.66L10.78 14.96L11.38 15.14L12 15.2L12.62 15.14L13.22 14.96L13.78 14.66L14.26 14.26L14.66 13.78L14.96 13.22L15.14 12.62ZM21.8 12L21.74 11.38L21.56 10.78L21.26 10.22L20.86 9.74L20.38 9.34L19.82 9.04L19.22 8.86L18.6 8.8L17.98 8.86L17.38 9.04L16.82 9.34L16.34 9.74L15.94 10.22L15.64 10.78L15.46 11.38L15.4 12L15.46 12.62L15.64 13.22L15.94 13.78L16.34 14.26L16.82 14.66L17.38 14.96L17.98 15.14L18.6 15.2L19.22 15.14L19.82 14.96L20.38 14.66L20.86 14.26L21.26 13.78L21.56 13.22L21.74 12.62Z"></path></svg></span>More</a></nav></div><div id="app" style=""><div class="view fwd" style="animation: auto ease 0s 1 normal none running none;"><div class="bar"><a class="iconb" href="#/t/more" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a><span class="ttl">Fees</span><span class="sp"></span><a class="iconb" href="#/a/notes" aria-label="Notifications"><svg class="nico" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.98 2.3L11.1 2.36L10.29 2.52L9.46 2.8L8.67 3.19L7.94 3.67L7.28 4.25L6.7 4.9L6.21 5.63L5.98 6.06L5.66 6.82L5.52 7.29L5.36 8.1L5.3 9L5.3 12.29L5.24 12.79L5.13 13.14L4.92 13.53L4.72 13.78L3.75 14.87L3.58 15.11L3.47 15.33L3.37 15.66L3.34 16.09L3.4 16.48L3.56 16.86L3.67 17.05L3.84 17.26L4.01 17.41L4.22 17.56L4.6 17.73L5.06 17.8L18.9 17.8L19.29 17.75L19.71 17.6L19.92 17.47L20.12 17.3L20.27 17.13L20.44 16.86L20.57 16.57L20.63 16.32L20.66 15.99L20.65 15.76L20.53 15.33L20.36 15.02L19.13 13.6L18.9 13.21L18.78 12.86L18.72 12.55L18.7 12.29L18.7 9L18.65 8.15L18.58 7.72L18.47 7.24L18.2 6.46L18 6.02L17.56 5.26L17.02 4.57L16.43 3.98L16.1 3.7L15.37 3.21L14.94 2.98L14.54 2.8L13.71 2.52L12.85 2.35ZM9.4 19.3L9.14 19.35L8.99 19.43L8.81 19.63L8.71 19.87L8.7 20.05L8.74 20.48L8.83 20.9L8.97 21.3L9.17 21.69L9.36 21.97L9.7 22.36L10.03 22.64L10.39 22.88L10.7 23.03L11.1 23.17L11.61 23.28L11.95 23.3L12.39 23.28L12.9 23.17L13.22 23.06L13.61 22.88L14.04 22.59L14.36 22.3L14.59 22.04L14.88 21.61L15.03 21.3L15.17 20.9L15.28 20.39L15.29 19.87L15.23 19.7L15.08 19.49L14.94 19.39L14.77 19.32L14.6 19.3Z"></path></svg><i>4</i></a><a class="iconb" href="#/profile" aria-label="Your profile" style="border-color:transparent;background:var(--navy);color:#fff">EA</a></div><div class="eb">FIRST TERM 2026/2027</div><h1>Fees</h1><div class="g rv" style="grid-template-columns:1fr 1fr"><div class="c k bl"><div class="kt"><span class="lb">COLLECTED</span><span class="sq t s"><svg class="nico" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6.46 4.15L5.78 4.29L5.13 4.52L4.59 4.79L4.01 5.17L3.49 5.62L3.02 6.14L2.63 6.71L2.29 7.41L2.07 8.07L1.94 8.75L1.9 9.4L1.9 14.6L1.95 15.34L2.09 16.02L2.32 16.67L2.59 17.21L2.97 17.79L3.42 18.31L4.01 18.83L4.59 19.21L5.13 19.48L5.87 19.73L6.55 19.86L7.2 19.9L16.8 19.9L17.45 19.86L18.13 19.73L18.87 19.48L19.49 19.17L19.99 18.83L20.51 18.38L21.03 17.79L21.41 17.21L21.68 16.67L21.93 15.93L22.06 15.25L22.1 14.6L22.1 9.4L22.05 8.66L21.93 8.07L21.71 7.41L21.41 6.79L21.03 6.21L20.58 5.69L19.99 5.17L19.41 4.79L18.87 4.52L18.22 4.29L17.45 4.14L16.8 4.1L7.2 4.1ZM10.13 11.12L9.99 11.48L9.79 11.82L9.52 12.1L9.2 12.33L8.84 12.49L8.46 12.58L8.07 12.6L7.68 12.53L7.32 12.39L6.98 12.19L6.7 11.92L6.47 11.6L6.31 11.24L6.22 10.86L6.2 10.47L6.27 10.08L6.41 9.72L6.61 9.38L6.88 9.1L7.2 8.87L7.56 8.71L7.94 8.62L8.33 8.6L8.72 8.67L9.08 8.81L9.42 9.01L9.7 9.28L9.93 9.6L10.09 9.96L10.18 10.34L10.2 10.73ZM5.58 16.38L5.73 16.13L5.99 15.8L6.31 15.53L6.67 15.31L7.08 15.15L7.53 15.05L8.03 15L8.54 15.01L9.02 15.08L9.46 15.2L9.85 15.38L10.09 15.53L10.41 15.8L10.67 16.13L10.89 16.51L11 16.8L5.4 16.8ZM12.88 10.54L12.64 10.48L12.53 10.42L12.33 10.27L12.18 10.07L12.08 9.85L12.06 9.72L12.05 9.6L12.08 9.35L12.12 9.24L12.25 9.02L12.42 8.85L12.64 8.72L12.75 8.68L13 8.65L17.72 8.66L17.96 8.72L18.18 8.85L18.35 9.02L18.48 9.24L18.52 9.35L18.55 9.6L18.54 9.72L18.52 9.85L18.42 10.07L18.35 10.18L18.18 10.35L18.08 10.42L17.85 10.52L17.6 10.55ZM13 14.35L12.75 14.32L12.64 14.28L12.53 14.22L12.33 14.07L12.18 13.88L12.08 13.65L12.06 13.52L12.05 13.4L12.08 13.15L12.12 13.04L12.25 12.82L12.42 12.65L12.64 12.52L12.75 12.48L13 12.45L16.12 12.46L16.36 12.52L16.58 12.65L16.75 12.82L16.88 13.04L16.92 13.15L16.95 13.4L16.94 13.52L16.92 13.65L16.82 13.88L16.75 13.98L16.58 14.15L16.48 14.22L16.25 14.32L16 14.35Z"></path></svg></span></div><div><div class="big">₦2.7m</div><div class="sub">56% of ₦4.8m</div></div></div><div class="c k "><div class="kt"><span class="lb">STILL OWED</span><span class="sq t s"><svg class="nico" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M13.47 5.76L13.21 5.58L12.92 5.44L12.63 5.34L12.32 5.28L12 5.26L11.68 5.28L11.37 5.34L11.08 5.44L10.79 5.58L10.53 5.76L10.29 5.97L10.09 6.21L9.91 6.47L4.04 16.81L3.9 17.1L3.8 17.39L3.74 17.7L3.72 18.01L3.75 18.32L3.81 18.63L3.91 18.93L4.05 19.21L4.22 19.47L4.43 19.7L4.67 19.91L4.93 20.08L5.21 20.22L5.5 20.32L5.81 20.38L6.12 20.4L17.88 20.4L18.19 20.38L18.5 20.32L18.79 20.22L19.07 20.08L19.33 19.91L19.57 19.7L19.78 19.47L19.95 19.21L20.09 18.93L20.19 18.63L20.25 18.32L20.28 18.01L20.26 17.7L20.2 17.39L20.1 17.1L19.96 16.81L14.09 6.47L13.91 6.21L13.71 5.97ZM10.86 9.45L10.89 9.3L11 9.02L11.19 8.79L11.43 8.6L11.56 8.54L11.85 8.46L12 8.45L12.3 8.49L12.57 8.6L12.7 8.69L12.91 8.9L13 9.03L13.11 9.3L13.15 9.6L13.14 13.55L13.06 13.84L13 13.98L12.81 14.21L12.57 14.4L12.3 14.51L12 14.55L11.85 14.54L11.7 14.51L11.43 14.4L11.19 14.21L11.09 14.1L11 13.97L10.89 13.7L10.85 13.4ZM13.3 17.09L13.26 17.34L13.17 17.57L13.03 17.79L12.86 17.98L12.65 18.13L12.42 18.23L12.17 18.29L11.91 18.3L11.66 18.26L11.43 18.17L11.21 18.03L11.02 17.86L10.87 17.65L10.77 17.42L10.71 17.17L10.7 16.91L10.74 16.66L10.83 16.43L10.97 16.21L11.14 16.02L11.35 15.87L11.58 15.77L11.83 15.71L12.09 15.7L12.34 15.74L12.57 15.83L12.79 15.97L12.98 16.14L13.13 16.35L13.23 16.58L13.29 16.83Z"></path></svg></span></div><div><div class="big"><span style="color:var(--red)">₦2.1m</span></div><div class="sub">from 26 pupils</div></div></div></div><div class="hrow"><h2>JSS 1A pupils</h2><span class="tag t-n">26</span></div><div class="tabs"><button class="tab on" data-a="ff" data-v="All">All <b>26</b></button><button class="tab" data-a="ff" data-v="Paid">Paid <b>11</b></button><button class="tab" data-a="ff" data-v="Part paid">Part paid <b>7</b></button><button class="tab" data-a="ff" data-v="Unpaid">Unpaid <b>8</b></button></div><div class="card"><a class="row" href="#/t/fee" data-a="fpupil" data-v="0"><div class="av">AO</div><div class="grow"><div class="nm">Adebayo Okonkwo</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="1"><div class="av">CE</div><div class="grow"><div class="nm">Chiamaka Eze</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="2"><div class="av">FA</div><div class="grow"><div class="nm">Fatima Abubakar</div><div class="bar10 r" style="margin-top:6px"><i style="width:3%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦185,000</b><div><span class="tag t-rs" style="margin-top:3px">Unpaid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="3"><div class="av">TI</div><div class="grow"><div class="nm">Tunde Ibrahim</div><div class="bar10 " style="margin-top:6px"><i style="width:32%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦125,000</b><div><span class="tag t-ys" style="margin-top:3px">Part paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="4"><div class="av">NO</div><div class="grow"><div class="nm">Ngozi Obi</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="5"><div class="av">EN</div><div class="grow"><div class="nm">Emeka Nwankwo</div><div class="bar10 r" style="margin-top:6px"><i style="width:3%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦185,000</b><div><span class="tag t-rs" style="margin-top:3px">Unpaid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="6"><div class="av">AB</div><div class="grow"><div class="nm">Aisha Bello</div><div class="bar10 " style="margin-top:6px"><i style="width:49%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦95,000</b><div><span class="tag t-ys" style="margin-top:3px">Part paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="7"><div class="av">SA</div><div class="grow"><div class="nm">Segun Adeyemi</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="8"><div class="av">BO</div><div class="grow"><div class="nm">Blessing Okafor</div><div class="bar10 r" style="margin-top:6px"><i style="width:3%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦185,000</b><div><span class="tag t-rs" style="margin-top:3px">Unpaid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="9"><div class="av">YD</div><div class="grow"><div class="nm">Yusuf Danjuma</div><div class="bar10 " style="margin-top:6px"><i style="width:81%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦35,000</b><div><span class="tag t-ys" style="margin-top:3px">Part paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="10"><div class="av">FA</div><div class="grow"><div class="nm">Folake Adewale</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="11"><div class="av">CA</div><div class="grow"><div class="nm">Chidi Anyanwu</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="12"><div class="av">ZM</div><div class="grow"><div class="nm">Zainab Musa</div><div class="bar10 r" style="margin-top:6px"><i style="width:3%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦185,000</b><div><span class="tag t-rs" style="margin-top:3px">Unpaid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="13"><div class="av">IO</div><div class="grow"><div class="nm">Ifeanyi Okoro</div><div class="bar10 " style="margin-top:6px"><i style="width:32%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦125,000</b><div><span class="tag t-ys" style="margin-top:3px">Part paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="14"><div class="av">TB</div><div class="grow"><div class="nm">Temitope Balogun</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="15"><div class="av">HG</div><div class="grow"><div class="nm">Hauwa Garba</div><div class="bar10 r" style="margin-top:6px"><i style="width:3%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦185,000</b><div><span class="tag t-rs" style="margin-top:3px">Unpaid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="16"><div class="av">OE</div><div class="grow"><div class="nm">Obinna Eze</div><div class="bar10 " style="margin-top:6px"><i style="width:49%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦95,000</b><div><span class="tag t-ys" style="margin-top:3px">Part paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="17"><div class="av">KO</div><div class="grow"><div class="nm">Kehinde Ogunleye</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="18"><div class="av">AS</div><div class="grow"><div class="nm">Amina Sani</div><div class="bar10 r" style="margin-top:6px"><i style="width:3%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦185,000</b><div><span class="tag t-rs" style="margin-top:3px">Unpaid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="19"><div class="av">DU</div><div class="grow"><div class="nm">David Udoh</div><div class="bar10 " style="margin-top:6px"><i style="width:81%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦35,000</b><div><span class="tag t-ys" style="margin-top:3px">Part paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="20"><div class="av">EN</div><div class="grow"><div class="nm">Ebere Nnamdi</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="21"><div class="av">ML</div><div class="grow"><div class="nm">Musa Lawal</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="22"><div class="av">FA</div><div class="grow"><div class="nm">Funmilayo Ajayi</div><div class="bar10 r" style="margin-top:6px"><i style="width:3%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦185,000</b><div><span class="tag t-rs" style="margin-top:3px">Unpaid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="23"><div class="av">UM</div><div class="grow"><div class="nm">Uche Madu</div><div class="bar10 " style="margin-top:6px"><i style="width:32%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦125,000</b><div><span class="tag t-ys" style="margin-top:3px">Part paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="24"><div class="av">HS</div><div class="grow"><div class="nm">Halima Suleiman</div><div class="bar10 gn" style="margin-top:6px"><i style="width:100%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">✓</b><div><span class="tag t-gs" style="margin-top:3px">Paid</span></div></div></a><a class="row" href="#/t/fee" data-a="fpupil" data-v="25"><div class="av">AF</div><div class="grow"><div class="nm">Ayodele Fashola</div><div class="bar10 r" style="margin-top:6px"><i style="width:3%"></i></div></div><div style="text-align:right;flex:none"><b style="font-variant-numeric:tabular-nums">₦185,000</b><div><span class="tag t-rs" style="margin-top:3px">Unpaid</span></div></div></a></div><div class="card" style="padding:14px"><div class="lb">FEE THIS TERM, EACH PUPIL</div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--soft)"><span>Tuition</span><b>₦150,000</b></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--soft)"><span>Books and materials</span><b>₦20,000</b></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--soft)"><span>Uniform and sports</span><b>₦15,000</b></div><div style="display:flex;justify-content:space-between;padding:10px 0 0"><b>Total</b><b>₦185,000</b></div></div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2637}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

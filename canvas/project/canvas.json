@@ -466,7 +466,7 @@
     },
     "mobile/m-a-absent.dc.html": {
       "x": 3290,
-      "y": 7538,
+      "y": 9077,
       "w": 390,
       "h": 2979,
       "title": "Mobile: Admin: Absent today",
@@ -474,7 +474,7 @@
     },
     "mobile/m-a-class.dc.html": {
       "x": 940,
-      "y": 7538,
+      "y": 9077,
       "w": 390,
       "h": 1100,
       "title": "Mobile: Admin: Class",
@@ -482,7 +482,7 @@
     },
     "mobile/m-a-classes.dc.html": {
       "x": 470,
-      "y": 7538,
+      "y": 9077,
       "w": 390,
       "h": 1767,
       "title": "Mobile: Admin: Classes",
@@ -490,7 +490,7 @@
     },
     "mobile/m-a-cover.dc.html": {
       "x": 2820,
-      "y": 7538,
+      "y": 9077,
       "w": 390,
       "h": 1113,
       "title": "Mobile: Admin: Cover a class",
@@ -498,7 +498,7 @@
     },
     "mobile/m-a-export.dc.html": {
       "x": 3760,
-      "y": 7538,
+      "y": 9077,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Export",
@@ -506,7 +506,7 @@
     },
     "mobile/m-a-history.dc.html": {
       "x": 0,
-      "y": 10717,
+      "y": 12256,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: History",
@@ -514,31 +514,31 @@
     },
     "mobile/m-a-home.dc.html": {
       "x": 0,
-      "y": 7538,
+      "y": 9077,
       "w": 390,
-      "h": 1338,
+      "h": 1418,
       "title": "Mobile: Admin: School today",
       "page": "mobile-app"
     },
     "mobile/m-a-import.dc.html": {
       "x": 470,
-      "y": 10717,
+      "y": 12256,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Import",
       "page": "mobile-app"
     },
     "mobile/m-a-more.dc.html": {
-      "x": 1880,
-      "y": 10717,
+      "x": 2820,
+      "y": 12256,
       "w": 390,
-      "h": 1013,
+      "h": 1114,
       "title": "Mobile: Admin: More",
       "page": "mobile-app"
     },
     "mobile/m-a-notes.dc.html": {
       "x": 1410,
-      "y": 10717,
+      "y": 12256,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Notifications",
@@ -546,7 +546,7 @@
     },
     "mobile/m-a-setup.dc.html": {
       "x": 940,
-      "y": 10717,
+      "y": 12256,
       "w": 390,
       "h": 904,
       "title": "Mobile: Admin: Setup",
@@ -554,7 +554,7 @@
     },
     "mobile/m-a-stats.dc.html": {
       "x": 2350,
-      "y": 7538,
+      "y": 9077,
       "w": 390,
       "h": 1263,
       "title": "Mobile: Admin: Statistics",
@@ -562,7 +562,7 @@
     },
     "mobile/m-a-teacher.dc.html": {
       "x": 1880,
-      "y": 7538,
+      "y": 9077,
       "w": 390,
       "h": 1001,
       "title": "Mobile: Admin: Teacher",
@@ -570,7 +570,7 @@
     },
     "mobile/m-a-teachers.dc.html": {
       "x": 1410,
-      "y": 7538,
+      "y": 9077,
       "w": 390,
       "h": 1544,
       "title": "Mobile: Admin: Teachers",
@@ -644,7 +644,7 @@
       "x": 0,
       "y": 1919,
       "w": 390,
-      "h": 1234,
+      "h": 1298,
       "title": "Mobile: Teacher: Today",
       "page": "mobile-app"
     },
@@ -726,6 +726,38 @@
       "w": 1366,
       "h": 1180,
       "title": "Nourico-style icon set (draft)"
+    },
+    "mobile/m-t-fees.dc.html": {
+      "x": 1880,
+      "y": 5740,
+      "w": 390,
+      "h": 2637,
+      "title": "Mobile: Teacher: Fees",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-fee.dc.html": {
+      "x": 2350,
+      "y": 5740,
+      "w": 390,
+      "h": 865,
+      "title": "Mobile: Teacher: Pupil fee",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-fees.dc.html": {
+      "x": 1880,
+      "y": 12256,
+      "w": 390,
+      "h": 3096,
+      "title": "Mobile: Admin: Fees",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-fee.dc.html": {
+      "x": 2350,
+      "y": 12256,
+      "w": 390,
+      "h": 865,
+      "title": "Mobile: Admin: Pupil fee",
+      "page": "mobile-app"
     }
   },
   "createdOnFiles": {
@@ -781,7 +813,7 @@
       "kind": "title1",
       "text": "Mobile app: admin",
       "x": 0,
-      "y": 7238,
+      "y": 8777,
       "w": 240,
       "maxW": 4150,
       "page": "mobile-app"
@@ -948,7 +980,11 @@
     "TeamC.dc.html",
     "TeamA.dc.html",
     "Compare.dc.html",
-    "NouricoIcons.dc.html"
+    "NouricoIcons.dc.html",
+    "mobile/m-t-fees.dc.html",
+    "mobile/m-t-fee.dc.html",
+    "mobile/m-a-fees.dc.html",
+    "mobile/m-a-fee.dc.html"
   ],
   "pages": [
     {
