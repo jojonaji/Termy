@@ -37,7 +37,8 @@ APP = {
  'Help': '/help', 'States': '/a/home', 'PupilProfile': '/t/pupil',
  'TeacherHome': '/t/home', 'Attendance': '/t/register', 'TGrades': '/t/grades', 'TExams': '/t/exams', 'TExamEditor': '/t/exam',
  'TExamPrint': '/t/print', 'TTimetable': '/t/timetable', 'TStats': '/t/stats', 'TPupils': '/t/pupils', 'TPupil': '/t/pupil',
- 'TReports': '/t/reports', 'TNotes': '/t/notes', 'TProfile': '/profile', 'THelp': '/help', 'TImport': '/t/pupils'}
+ 'TReports': '/t/reports', 'TNotes': '/t/notes', 'TProfile': '/profile', 'THelp': '/help', 'TImport': '/t/pupils',
+ 'AFees': '/a/fees', 'AFee': '/a/fee', 'AParents': '/a/parents', 'AAdmissions': '/a/adm', 'TFees': '/t/fees', 'TFee': '/t/fee', 'THomework': '/t/hw', 'ParentPage': '/p/home'}
 def kebab(n): return re.sub(r'(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])', '-', n).lower()
 WEB = {n: '/web-app/' + kebab(n) for n in APP}
 MOBILE = {'Landing': '/m', 'Pricing': '/m#pricing', 'About': '/m#about', 'Team': '/m#team', 'Contact': '/m#contact',

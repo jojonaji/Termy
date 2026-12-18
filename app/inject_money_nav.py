@@ -1,0 +1,35 @@
+"""Add the new Money / Homework nav links to the existing (hand-edited) boards in place. Idempotent.
+Run from repo root: python3 app/inject_money_nav.py"""
+import sys, glob, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+import base
+from base import sq
+
+def group(title, items):
+    out = '<div class="ng">%s</div>' % title
+    for f, lab, ik, ct in items:
+        out += '<a class="nv" href="%s.dc.html">%s%s%s</a>' % (f, sq(ik, 't'), lab, ct)
+    return out
+
+ADMIN = group('Money and intake', [('AFees', 'Fees', 'card', ''), ('AParents', 'Parent Connect', 'msg', ''), ('AAdmissions', 'Admissions', 'uplus', '<span class="ct q">9</span>')])
+TEACH = group('Homework and fees', [('THomework', 'Homework', 'pen', '<span class="ct q">3</span>'), ('TFees', 'Fees', 'card', '')])
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+n = 0
+for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
+    s = open(f).read()
+    i = s.find('<nav class="side"')
+    if i < 0: continue
+    j = s.index('</nav>', i)
+    nav = s[i:j]
+    if 'href="AFees.dc.html"' in nav or 'href="THomework.dc.html"' in nav: continue
+    if 'href="AdminHome.dc.html"' in nav:
+        k = nav.find('<div class="ng">Set up</div>')
+        if k < 0: print('skip (no Set up group)', os.path.basename(f)); continue
+        nav = nav[:k] + ADMIN + nav[k:]
+    elif 'href="TeacherHome.dc.html"' in nav:
+        k = nav.rfind('<div style="height:8px"></div>')
+        if k < 0: print('skip (no spacer)', os.path.basename(f)); continue
+        nav = nav[:k] + TEACH + nav[k:]
+    else: continue
+    open(f, 'w').write(s[:i] + nav + s[j:]); n += 1
+print('nav updated in', n, 'boards')

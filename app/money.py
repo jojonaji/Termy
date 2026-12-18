@@ -1,0 +1,173 @@
+"""Fees, Parent Connect, Homework and Admissions boards (desktop). Mirrors the mobile app demo data."""
+from base import *
+
+FEE_TOT = 185000
+ITEMS = [('Tuition', 150000), ('Books and materials', 20000), ('Uniform and sports', 15000)]
+
+def naira(n): return '&#8358;' + format(int(round(n)), ',')
+def mil(n): return '&#8358;' + ('%.1f' % (n / 1e6)).rstrip('0').rstrip('.') + 'm'
+
+def seed():
+    P = {}
+    for i in range(len(PUPILS)):
+        k = (i * 7 + 3) % 10
+        d = '%02d/09/2026' % (2 + i % 9)
+        a = []
+        if k < 4: a.append((d, FEE_TOT, 'Paystack link', 'PSK%d' % (4100 + i * 13)))
+        elif k < 7:
+            a.append((d, [60000, 90000, 120000][k - 4], 'Bank transfer', 'TRF%d' % (7200 + i * 11)))
+            if k == 6: a.append(('21/10/2026', 30000, 'Receipt photo', 'RCT%d' % (300 + i)))
+        P[i] = a
+    return P
+PAYS = seed()
+def paid(i): return sum(x[1] for x in PAYS[i])
+def bal(i): return FEE_TOT - paid(i)
+def stat(i):
+    b, p = bal(i), paid(i)
+    return ('Paid', 't-gs') if b <= 0 else (('Part paid', 't-ys') if p > 0 else ('Unpaid', 't-rs'))
+def parent(i): return ('Mr ' if i % 3 == 1 else 'Mrs ') + PUPILS[i].split(' ')[-1]
+def opted(i): return i % 4 != 3
+def wa(i): return i % 2 == 0
+def counts():
+    n = {'Paid': 0, 'Part paid': 0, 'Unpaid': 0}
+    for i in range(len(PUPILS)): n[stat(i)[0]] += 1
+    return n
+TOTC = sum(paid(i) for i in range(len(PUPILS)))
+SCH_EXP, SCH_COL = 118400000, 78400000
+PC = round(100.0 * TOTC / (FEE_TOT * len(PUPILS)))
+
+def tab(label, n, on=False): return '<span class="tab%s" style="pointer-events:none">%s <b>%s</b></span>' % (' on' if on else '', label, n)
+def sw(on): return '<span class="sw%s" role="img" aria-label="%s" style="display:inline-block"></span>' % (' on' if on else '', 'On' if on else 'Off')
+def hdr(cols, labels): return '<div class="tr hdr" role="row" style="--cols:%s">%s</div>' % (cols, ''.join('<span%s>%s</span>' % (' class="n"' if l.startswith('>') else '', l.lstrip('>')) for l in labels))
+def av(n): return '<span class="av" style="width:30px;height:30px;font-size:11px">%s</span>' % initials(n)
+def seg(items, on): return '<div class="seg" style="display:flex;gap:2px;margin:0">%s</div>' % ''.join('<span class="tab%s" style="pointer-events:none;flex:1;justify-content:center">%s</span>' % (' on' if x == on else '', x) for x in items)
+
+# ---------------- admin: fees ----------------
+def pupil_rows(page, tr_extra=''):
+    cols = 'minmax(0,1.6fr) 110px 110px 110px 120px'
+    out = hdr(cols, ['PUPIL', '>PAID', '>BALANCE', 'STATUS', ''])
+    for i, n in enumerate(PUPILS):
+        st = stat(i)
+        out += ('<div class="tr" role="row" style="--cols:%s"><div class="pp">%s<a class="nm" href="%s.dc.html">%s</a></div><span class="n">%s</span><span class="n"><b>%s</b></span><span><span class="tag %s">%s</span></span><span style="text-align:right"><a href="%s.dc.html">%s</a></span></div>'
+                % (cols, av(n), page, n, naira(paid(i)), naira(bal(i)) if bal(i) else '&#10003;', st[1], st[0], page, 'Open' if bal(i) == 0 else 'Record'))
+    return out
+
+def fees_admin():
+    c = counts()
+    cls = [(CLASSES[i], PC if i == 0 else min(98, 52 + (i * 13) % 41)) for i in range(18)]
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('COLLECTED', mil(SCH_COL), '66% of ' + mil(SCH_EXP), 'bl', icon='card', style='grid-column:span 3')
+      + kpi('STILL OWED', '<span style="color:#b3261e">' + mil(SCH_EXP - SCH_COL) + '</span>', 'from 640 pupils', icon='alert', style='grid-column:span 3')
+      + kpi('PAID IN FULL', '%d / %d' % (c['Paid'], len(PUPILS)), 'JSS 1A pupils', icon='check', style='grid-column:span 3')
+      + kpi('PART PAYMENTS', str(c['Part paid']), 'JSS 1A, balance still open', 'nv2', icon='clock', style='grid-column:span 3')
+      + '<div class="card" style="grid-column:span 4;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:0"><span class="lb">PAID SO FAR, BY CLASS (%)</span><div class="scr" style="flex:1">' + hbars(cls, warn=60) + '</div></div>'
+      + '<div class="card" style="grid-column:span 8;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>JSS 1A pupils</b><div class="tabs" style="margin:0">' + tab('All', len(PUPILS), True) + tab('Paid', c['Paid']) + tab('Part paid', c['Part paid']) + tab('Unpaid', c['Unpaid']) + '</div></div><div class="scr" style="flex:1"><div class="tb">' + pupil_rows('AFee') + '</div></div></div>'
+      '</div>')
+    screen('AFees', 'admin', 'AFees', 'MONEY <i>/</i> FIRST TERM 2026/2027', 'Fees',
+           '<a class="btn gh" href="AFee.dc.html">Fee schedule</a><a class="btn" href="AParents.dc.html">' + ic('msg', 16) + 'Remind all who owe</a>', body)
+
+def statement(name, role, active, back):
+    i = 3
+    b, p = bal(i), paid(i)
+    pc = round(100.0 * p / FEE_TOT)
+    st = stat(i)
+    pays = ''.join('<div class="tr" role="row" style="--cols:112px 110px minmax(0,1fr) 90px"><span class="q">%s</span><span class="n"><b>%s</b></span><span>%s</span><span class="q">%s</span></div>' % (d, naira(a), m, r) for d, a, m, r in PAYS[i]) or '<div class="tr" style="--cols:1fr"><span class="sub">No payment yet this term.</span></div>'
+    items = ''.join('<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e6ebf7"><span>%s</span><b>%s</b></div>' % (a, naira(b2)) for a, b2 in ITEMS) + '<div style="display:flex;justify-content:space-between;padding:10px 0 0"><b>Total</b><b>%s</b></div>' % naira(FEE_TOT)
+    form = ('<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font-size:16px">Record a payment</b>' + seg(['Paystack link', 'Bank transfer', 'Cash', 'Receipt photo'], 'Receipt photo') +
+            '<div style="display:flex;gap:12px;align-items:stretch"><div style="flex:none;width:150px;height:96px;border:2px dashed #c9d2e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#5b6670;font-size:12px;text-align:center">' + ic('import', 20) + 'Photo of the<br>parent&rsquo;s receipt</div>'
+            '<div style="flex:1;display:flex;flex-direction:column;gap:6px"><label class="fl" style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#5b6670">AMOUNT PAID (&#8358;)</label><input class="in" value="20,000" aria-label="Amount paid" style="height:40px"><span class="sub">Read it off the receipt and type it in.</span></div></div>'
+            '<div style="display:flex;gap:8px"><span class="btn" style="flex:1;pointer-events:none">Save payment</span><span class="btn gh" style="pointer-events:none">Cancel</span></div></div>')
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);align-content:start">'
+      '<div class="card" style="grid-column:span 5;padding:18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">BALANCE</span><span class="tag %s">%s</span></div><div class="big x">%s</div><div class="bar %s"><i style="width:%d%%"></i></div><span class="sub">Paid %s of %s</span>'
+      '<div style="display:flex;gap:8px;margin-top:6px"><a class="btn gh" href="%s.dc.html">%s Remind parent</a><a class="btn gh" href="ParentPage.dc.html">%s See parent page</a></div></div>' % (st[1], st[0], naira(b), '' if pc else 'r1', max(pc, 2), naira(p), naira(FEE_TOT), 'AParents' if role == 'admin' else name, ic('msg', 16), ic('globe', 16)) +
+      '<div class="card" style="grid-column:span 7;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>Payments</b><span class="tag t-n">%d</span></div><div class="tb">%s</div><div style="padding:14px 16px;border-top:2px solid #d9e0f2;margin-top:auto"><span class="lb">WHAT THEY PAY FOR</span>%s</div></div>' % (len(PAYS[i]), pays, items) +
+      '<div style="grid-column:span 5">' + form + '</div>'
+      '<div class="card" style="grid-column:span 7;padding:16px;display:flex;flex-direction:column;gap:8px"><span class="lb">HOW PARENTS PAY</span><div style="display:flex;gap:10px;align-items:flex-start">' + sq('card', 'gd', 15) + '<span style="font-size:14px;line-height:20px">Parents pay from their <b>Parent Connect</b> page by Paystack (card, bank transfer or USSD), in one go or in parts. Cash, bank transfers and receipts are recorded here by the teacher or the bursar.</span></div><span class="sub">Demo: Paystack is not connected yet, so nothing is charged.</span></div>'
+      '</div>')
+    screen(name, role, active, 'FEES <i>/</i> JSS 1A', PUPILS[i], '<a class="btn gh" href="%s.dc.html">Back to the list</a><a class="btn" href="%s.dc.html">%s Record payment</a>' % (back, name, ic('card', 16)), body)
+
+def fees_teacher():
+    c = counts()
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('COLLECTED', mil(TOTC), '%d%% of %s' % (PC, mil(FEE_TOT * len(PUPILS))), 'bl', icon='card', style='grid-column:span 4')
+      + kpi('STILL OWED', '<span style="color:#b3261e">' + mil(FEE_TOT * len(PUPILS) - TOTC) + '</span>', 'from %d pupils' % (len(PUPILS) - c['Paid']), icon='alert', style='grid-column:span 4')
+      + kpi('PAID IN FULL', '%d / %d' % (c['Paid'], len(PUPILS)), 'pupils in JSS 1A', 'nv2', icon='check', style='grid-column:span 4')
+      + '<div class="card" style="grid-column:span 12;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>JSS 1A pupils</b><div class="tabs" style="margin:0">' + tab('All', len(PUPILS), True) + tab('Paid', c['Paid']) + tab('Part paid', c['Part paid']) + tab('Unpaid', c['Unpaid']) + '</div></div><div class="scr" style="flex:1"><div class="tb">' + pupil_rows('TFee').replace('Record</a>', 'Add receipt</a>') + '</div></div></div></div>')
+    screen('TFees', 'teacher', 'TFees', 'MY CLASS <i>/</i> FIRST TERM', 'Fees', '<a class="btn" href="TFee.dc.html">' + ic('import', 16) + 'Add a receipt photo</a>', body)
+
+# ---------------- parent connect ----------------
+def digest_bubble():
+    return ('<div style="background:#efeae2;padding:12px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.06)"><span class="av" style="background:#0a7a4b;color:#fff">MC</span><div><b>Model College via Termy</b><div class="sub" style="font-size:12px">Business account</div></div></div>'
+            '<div style="font-size:11px;color:#5b6670">To Mrs Abubakar &middot; weekly digest</div><div style="background:#fff;border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:14px;line-height:20px;max-width:380px;box-shadow:0 1px 1px rgba(0,0,0,.06)">Hello Mrs Abubakar. Here is <b>Fatima&rsquo;s week</b> at Model College (9 to 13 Nov).<br><br><b>Attendance:</b> 3 of 5 days (2 absent, 1 late)<br><b>Homework due:</b> Mathematics (Fri 20/11), Basic Science (Mon 23/11)<br><b>School fees:</b> ' + naira(bal(2)) + ' left. Pay in your parent page: <u>Open pay link</u><br><br>Reply STOP to turn these messages off.<div style="text-align:right;font-size:11px;color:#5b6670">15:00 <span style="color:#34b7f1">&#10003;&#10003;</span></div></div></div>')
+
+def parents_admin():
+    opt = sum(1 for i in range(len(PUPILS)) if opted(i))
+    goes = ''.join('<div style="display:flex;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>%s</b><div class="sub">%s</div></div>%s</div>' % (t, s, sw(True)) for t, s in
+        [('Weekly digest', 'Attendance, homework due and fee balance, Fridays 15:00'), ('Late and absent alerts', 'Sent after the register is saved'), ('Fee reminders', 'Only for parents with a balance')])
+    cols = 'minmax(0,1.3fr) minmax(0,1.3fr) 110px 100px'
+    rows = hdr(cols, ['PARENT', 'CHILD', 'CHANNEL', '>ON'])
+    for i, n in enumerate(PUPILS[:14]):
+        o = opted(i)
+        rows += '<div class="tr" role="row" style="--cols:%s"><div class="pp">%s<b>%s</b></div><span class="q">%s</span><span>%s</span><span class="n">%s</span></div>' % (cols, av(parent(i).split(' ', 1)[1]), parent(i), n, ('WhatsApp' if wa(i) else 'SMS') if o else '<span class="tag t-n">In-app only</span>', sw(o))
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('OPTED IN FOR MESSAGES', '478', 'of 640 parents. Only they get messages.', 'bl', icon='msg', style='grid-column:span 4')
+      + kpi('LAST DIGEST', 'Fri 13/11', 'at 15:00, to 478 parents', icon='cal', style='grid-column:span 4')
+      + kpi('PAY LINK OPENED', '212', 'parents this term', 'nv2', icon='card', style='grid-column:span 4')
+      + '<div style="grid-column:span 5;display:flex;flex-direction:column;gap:14px;min-height:0"><div class="card" style="padding:0"><div class="ch"><b>What goes out</b></div>' + goes + '</div><div class="card" style="flex:1;min-height:0;display:flex;flex-direction:column"><div class="ch"><b>Weekly digest preview</b><span class="tag t-n">Demo</span></div><div class="scr" style="flex:1">' + digest_bubble() + '</div></div></div>'
+      '<div class="card" style="grid-column:span 7;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>JSS 1A parents</b><span class="tag t-n">%d of %d opted in</span></div><div class="scr" style="flex:1"><div class="tb">%s</div></div></div>' % (opt, len(PUPILS), rows) +
+      '</div>')
+    screen('AParents', 'admin', 'AParents', 'MONEY AND INTAKE <i>/</i> PARENT CONNECT', 'Parents',
+           '<a class="btn gh" href="ParentPage.dc.html">See what a parent sees</a><a class="btn" href="AParents.dc.html">' + ic('msg', 16) + 'Send digest now</a>', body)
+
+def parent_page():
+    i = 2; b = bal(i); st = stat(i)
+    days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']; col = ['#0a7a4b', '#0a7a4b', '#b3261e', '#b3261e', '#efbc2c']
+    att = ''.join('<div style="flex:1;text-align:center"><i style="display:block;height:34px;background:%s"></i><div class="sub" style="margin-top:4px">%s</div></div>' % (c, d) for c, d in zip(col, days))
+    hw = ''.join('<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7">%s<div style="flex:1"><b>%s</b><div class="sub">%s</div></div><span class="tag t-n">%s</span></div>' % (sq('pen', 't', 15), s, t, d) for s, t, d in [('Mathematics', 'Exercise 5.2, questions 1 to 10', 'Fri 20/11'), ('Basic Science', 'Draw and label the parts of a plant', 'Mon 23/11')])
+    inner = ('<div class="app"><div class="top"><div style="display:flex;align-items:center;gap:16px"><a href="AParents.dc.html" aria-label="Back to Parent Connect" style="display:block"><img src="' + LOGO + '" alt="Termy" style="height:30px;width:auto;display:block"></a><span style="width:2px;height:26px;background:#d9e0f2"></span><div style="display:flex;align-items:center;gap:10px">' + SCHOOL + '<span class="sch">Model College, Ikeja</span></div></div><div style="display:flex;align-items:center;gap:12px"><span class="chip gold">PARENT VIEW</span><span class="who"><b>Mrs Abubakar</b><span>Parent of Fatima, JSS 1A</span></span></div></div>'
+      '<main class="main" style="padding:22px 60px;gap:16px"><div class="hd"><div><div class="eb">MRS ABUBAKAR&rsquo;S PAGE</div><h1 class="t">Fatima&rsquo;s week</h1></div><div class="acts"><a class="btn gh" href="AParents.dc.html">Back to admin</a></div></div>'
+      '<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;align-content:start;gap:14px">'
+      '<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">SCHOOL FEES, FIRST TERM</span><span class="tag ' + st[1] + '">' + st[0] + '</span></div><div class="big x">' + naira(b) + '</div><span class="sub">left to pay of ' + naira(FEE_TOT) + '. Part payments are fine.</span><span class="btn" style="margin-top:8px;pointer-events:none">' + ic('card', 16) + 'Pay with Paystack</span><span class="sub">Demo: Paystack is not connected yet, so nothing is charged.</span></div>'
+      '<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><span class="lb">ATTENDANCE, 9 TO 13 NOV</span><div style="display:flex;gap:8px">' + att + '</div><span class="sub">Present 2 days, absent 2, late 1.</span></div>'
+      '<div class="card" style="padding:0"><div class="ch"><b>Homework to hand in</b><span class="tag t-ys">2</span></div>' + hw + '</div>'
+      '<div class="card" style="padding:0"><div class="ch"><b>Messages from school</b></div><div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>Send me updates</b><div class="sub">On. Weekly digest, absence alerts and fee reminders by WhatsApp.</div></div>' + sw(True) + '</div><div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>Use WhatsApp</b><div class="sub">Off means SMS</div></div>' + sw(True) + '</div><div class="sub" style="padding:10px 16px;border-top:1px solid #e6ebf7">By switching on you agree that Model College may message this number about Fatima. Reply STOP any time.</div></div>'
+      '</div></main></div>')
+    write('ParentPage', 'Termy Parent page', '', inner, '')
+
+# ---------------- homework ----------------
+HW = [('Mathematics', 'Exercise 5.2, questions 1 to 10', 'Fri 20/11', 17), ('English', 'Write 10 sentences using the new words', 'Thu 19/11', 22), ('Basic Science', 'Draw and label the parts of a plant', 'Mon 23/11', 6)]
+def homework():
+    cards = ''.join('<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">%s</b><span class="tag t-n">Due %s</span></div><span class="sub">%s</span><div class="bar %s" style="margin-top:4px"><i style="width:%d%%"></i></div><span class="sub">%d of 26 handed in</span></div>' % (s, d, t, 'g1' if n >= 21 else ('' if n >= 10 else 'r1'), round(100.0 * n / 26), n) for s, t, d, n in HW)
+    names = ''.join('<div class="tr" role="row" style="--cols:minmax(0,1fr) 80px"><div class="pp">%s<span>%s</span></div><span class="n">%s</span></div>' % (av(n), n, sw(i % 3 != 1)) for i, n in enumerate(PUPILS[:9]))
+    form = ('<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font-size:16px">Set homework</b>' + seg(['Mathematics', 'English', 'Basic Science', 'Civic Education'], 'Mathematics') +
+            '<label class="fl" style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#5b6670">WHAT TO DO</label><input class="in" value="Read chapter 4" aria-label="What to do" style="height:40px"><label class="fl" style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#5b6670">HAND IN BY</label>' + seg(['Wed 18/11', 'Thu 19/11', 'Fri 20/11', 'Mon 23/11'], 'Mon 23/11') +
+            '<span class="btn" style="pointer-events:none;margin-top:4px">Set homework</span><span class="sub">Parents see it in their page and in the Friday digest.</span></div>')
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr)">'
+      '<div style="grid-column:span 5;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto">' + cards + '</div>'
+      '<div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px;min-height:0"><div class="card" style="display:flex;flex-direction:column;min-height:0;flex:1"><div class="ch"><b>Mathematics: who handed in</b><span class="tag t-gs">17 of 26</span></div><div class="scr" style="flex:1"><div class="tb">' + names + '</div></div></div>' + form + '</div></div>')
+    screen('THomework', 'teacher', 'THomework', 'JSS 1A <i>/</i> HOMEWORK', 'Homework', '<a class="btn" href="THomework.dc.html">' + ic('uplus', 16) + 'Set homework</a>', body)
+
+# ---------------- admissions ----------------
+ADM = [('Tobiloba Adeyinka', 'JSS 1', '0803 555 0141', 0, '16/11'), ('Zainab Garba', 'JSS 1', '0805 555 0188', 0, '16/11'), ('Obinna Eze', 'JSS 2', '0802 555 0120', 1, '12/11'), ('Amara Nwosu', 'SS 1', '0807 555 0177', 1, '11/11'),
+       ('Daniel Ojo', 'JSS 1', '0803 555 0102', 2, '09/11'), ('Halima Sani', 'SS 1', '0809 555 0165', 2, '06/11'), ('Ifeanyi Okoro', 'JSS 1', '0803 555 0194', 3, '04/11'), ('Grace Bassey', 'JSS 2', '0806 555 0133', 3, '02/11'), ('Kunle Balogun', 'SS 1', '0805 555 0111', -1, '30/10')]
+def admissions():
+    stages = [('Applied', 't-n'), ('Test booked', 't-ys'), ('Offered', 't-b'), ('Accepted', 't-gs')]
+    nxt = ['Book entrance test', 'Make an offer', 'Mark as accepted', 'Enrol in a class']
+    cols = ''
+    for k, (lab, tc) in enumerate(stages):
+        items = [a for a in ADM if a[3] == k]
+        cards = ''.join('<div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:4px"><div class="pp">%s<b>%s</b></div><span class="sub">Applying for %s &middot; %s</span><span class="sub">%s</span><a href="AAdmissions.dc.html" style="color:#2746fb;font-weight:600;font-size:13px;text-decoration:none;margin-top:2px">%s &rarr;</a></div>' % (av(n), n, c, d, ph, nxt[k]) for n, c, ph, s, d in items)
+        cols += '<div style="grid-column:span 3;display:flex;flex-direction:column;gap:10px;min-height:0"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 2px"><span class="tag %s">%s</span><b>%d</b></div>%s</div>' % (tc, lab, len(items), cards)
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('APPLICATIONS', '9', '2027 intake', 'bl', icon='users', style='grid-column:span 4')
+      + kpi('ACCEPTED', '<span style="color:#0a7a4b">2</span>', 'ready to enrol', icon='check', style='grid-column:span 4')
+      + kpi('DECLINED', '1', 'not taken this intake', 'nv2', icon='alert', style='grid-column:span 4')
+      + '<div class="scr" style="grid-column:span 12;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-content:start">' + cols + '</div></div>')
+    screen('AAdmissions', 'admin', 'AAdmissions', 'MONEY AND INTAKE <i>/</i> 2027 INTAKE', 'Admissions',
+           '<a class="btn gh" href="AAdmissions.dc.html">' + ic('globe', 16) + 'Copy application link</a><a class="btn" href="AAdmissions.dc.html">' + ic('uplus', 16) + 'Add applicant</a>', body)
+
+def build_money():
+    fees_admin()
+    statement('AFee', 'admin', 'AFees', 'AFees')
+    statement('TFee', 'teacher', 'TFees', 'TFees')
+    fees_teacher(); parents_admin(); parent_page(); homework(); admissions()
