@@ -115,3 +115,10 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Vercel retired (Dec 2026) at Jojo's request. Cloudflare (termy.studiosbeon.workers.dev) is the only live host. The Vercel project still exists until Jojo pauses or deletes it in the Vercel dashboard.
 
 - 14 Dec: Worker switched on (KV termy-gate bound as GATE, ADMIN_KEY set as a runtime secret; the Builds box does not count). HQ shows "Instant (Worker)"; lock test passed. Added Reopen button in HQ, hid the code box on the paused screen. Mobile: pinned header, tab bar lifted for iPhone corners, glass count cards. Not yet tested: invite codes on the live Worker, installs on real phones.
+
+## 18/12/2026: Nourico-style solid icons
+
+- New icon set in `icon/library/nourico-set/` (27 icons, solid, rounded, real cut-outs, no colour tricks). `build.py` draws them with shapely and writes `icons.json`; `apply.py` swaps old outline icons inside built boards; `make_board.py` rebuilds the canvas board "Nourico-style icon set (draft)" (page 1, bottom).
+- Swapped everywhere: mobile app (`ic()` in `mobileapp/index.html`), 32 mobile boards (rebuilt), 33 web boards (in place, hand edits kept), generator (`app/base.py` + `app/nourico.json`, CSS in `app/soft.py`). Arrows, chevrons, plus, tick, close and search stay as strokes.
+- Landing glossy app-icon tiles left alone on purpose (Jojo). Mobile timetable card left as is (Jojo).
+- Checked in desktop Chromium only (mobile app, TeacherHome, AdminHome, mobile More/Today); not on a real phone. Site build: 33 web-app screens, 0 bad links.

@@ -88,4 +88,6 @@ input.in,.in,select.in,textarea.in{border-radius:12px}
 .card:has(.pc),.card:has(.cal){border-radius:0!important}
 /* unread markers: round dots */
 .dot{border-radius:50%}
+/* nico icons: solid set, real cut-outs */
+svg.nico{fill:currentColor!important;stroke:none!important;fill-opacity:1!important}
 """
