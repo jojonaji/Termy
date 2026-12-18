@@ -11,7 +11,7 @@ def group(title, items):
         out += '<a class="nv" href="%s.dc.html">%s%s%s</a>' % (f, sq(ik, 't'), lab, ct)
     return out
 
-ADMIN = group('Money and intake', [('AFees', 'Fees', 'card', ''), ('AParents', 'Parent Connect', 'msg', ''), ('AAdmissions', 'Admissions', 'uplus', '<span class="ct q">9</span>')])
+ADMIN = group('Money and intake', [('AFees', 'Fees', 'card', ''), ('AParents', 'Parent Connect', 'msg', ''), ('AAdmissions', 'Admissions', 'uplus', '<span class="ct q">9</span>'), ('AStaffPay', 'Staff pay', 'users', '')])
 TEACH = group('Homework and fees', [('THomework', 'Homework', 'pen', '<span class="ct q">3</span>'), ('TFees', 'Fees', 'card', '')])
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 n = 0
@@ -21,8 +21,12 @@ for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
     if i < 0: continue
     j = s.index('</nav>', i)
     nav = s[i:j]
-    if 'href="AFees.dc.html"' in nav or 'href="THomework.dc.html"' in nav: continue
-    if 'href="AdminHome.dc.html"' in nav:
+    if 'href="AStaffPay.dc.html"' in nav: continue
+    if 'href="AdminHome.dc.html"' in nav and 'href="AAdmissions.dc.html"' in nav:
+        k = nav.index('</a>', nav.index('href="AAdmissions.dc.html"')) + 4
+        nav = nav[:k] + group('', [('AStaffPay', 'Staff pay', 'users', '')])[len('<div class="ng"></div>'):] + nav[k:]
+    elif 'href="THomework.dc.html"' in nav: continue
+    elif 'href="AdminHome.dc.html"' in nav:
         k = nav.find('<div class="ng">Set up</div>')
         if k < 0: print('skip (no Set up group)', os.path.basename(f)); continue
         nav = nav[:k] + ADMIN + nav[k:]

@@ -529,10 +529,10 @@
       "page": "mobile-app"
     },
     "mobile/m-a-more.dc.html": {
-      "x": 0,
+      "x": 1410,
       "y": 15573,
       "w": 390,
-      "h": 1279,
+      "h": 1343,
       "title": "Mobile: Admin: More",
       "page": "mobile-app"
     },
@@ -752,8 +752,8 @@
       "page": "mobile-app"
     },
     "mobile/m-a-fee.dc.html": {
-      "x": 3760,
-      "y": 12277,
+      "x": 940,
+      "y": 15573,
       "w": 390,
       "h": 865,
       "title": "Mobile: Admin: Pupil fee",
@@ -784,7 +784,7 @@
       "page": "mobile-app"
     },
     "mobile/m-a-parents.dc.html": {
-      "x": 2350,
+      "x": 3760,
       "y": 12277,
       "w": 390,
       "h": 2672,
@@ -792,16 +792,16 @@
       "page": "mobile-app"
     },
     "mobile/m-a-adm.dc.html": {
-      "x": 2820,
-      "y": 12277,
+      "x": 0,
+      "y": 15573,
       "w": 390,
       "h": 1132,
       "title": "Mobile: Admin: Admissions",
       "page": "mobile-app"
     },
     "mobile/m-a-applicant.dc.html": {
-      "x": 3290,
-      "y": 12277,
+      "x": 470,
+      "y": 15573,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Applicant",
@@ -878,6 +878,48 @@
       "w": 1366,
       "x": 0,
       "y": 13416
+    },
+    "AStaffPay.dc.html": {
+      "h": 768,
+      "is_interactive": false,
+      "page": "web-app",
+      "title": "Admin: Staff pay",
+      "w": 1366,
+      "x": 1446,
+      "y": 11948
+    },
+    "AStaffImport.dc.html": {
+      "h": 768,
+      "is_interactive": false,
+      "page": "web-app",
+      "title": "Admin: Import staff payments",
+      "w": 1366,
+      "x": 2892,
+      "y": 11948
+    },
+    "mobile/m-a-staffpay.dc.html": {
+      "x": 2350,
+      "y": 12277,
+      "w": 390,
+      "h": 2511,
+      "title": "Mobile: Admin: Staff pay",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-staffone.dc.html": {
+      "x": 2820,
+      "y": 12277,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Admin: Staff payment",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-staffimp.dc.html": {
+      "x": 3290,
+      "y": 12277,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Admin: Import staff payments",
+      "page": "mobile-app"
     }
   },
   "createdOnFiles": {
@@ -1128,7 +1170,12 @@
     "TFees.dc.html",
     "TFee.dc.html",
     "THomework.dc.html",
-    "ParentPage.dc.html"
+    "ParentPage.dc.html",
+    "AStaffPay.dc.html",
+    "AStaffImport.dc.html",
+    "mobile/m-a-staffpay.dc.html",
+    "mobile/m-a-staffone.dc.html",
+    "mobile/m-a-staffimp.dc.html"
   ],
   "pages": [
     {

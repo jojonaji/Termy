@@ -247,7 +247,7 @@ def sq(k, cls='', s=15):
 
 ADMIN_NAV = [('g', 'TODAY'), ('AdminHome', 'School today', 'home', ''), ('Absent', 'Absent today', 'alert', '<span class="ct">31</span>'),
              ('g', 'SCHOOL'), ('Classes', 'Classes', 'class', '<span class="ct q">18</span>'), ('ATeachers', 'Teachers', 'users', '<span class="ct q">31</span>'), ('AStats', 'Statistics', 'chart', ''), ('History', 'History', 'clock', ''),
-             ('g', 'MONEY AND INTAKE'), ('AFees', 'Fees', 'card', ''), ('AParents', 'Parent Connect', 'msg', ''), ('AAdmissions', 'Admissions', 'uplus', '<span class="ct q">9</span>'),
+             ('g', 'MONEY AND INTAKE'), ('AFees', 'Fees', 'card', ''), ('AParents', 'Parent Connect', 'msg', ''), ('AAdmissions', 'Admissions', 'uplus', '<span class="ct q">9</span>'), ('AStaffPay', 'Staff pay', 'users', ''),
              ('g', 'SET UP'), ('Import', 'Import', 'import', ''), ('Setup', 'Setup', 'gear', ''), ('Help', 'Help', 'help', '')]
 TEACH_NAV = [('g', 'TODAY'), ('TeacherHome', 'Today', 'home', ''), ('Attendance', 'Take register', 'check', ''),
              ('g', 'MY CLASS'), ('TPupils', 'Pupils', 'users', '<span class="ct q">26</span>'), ('TTimetable', 'Timetable', 'cal', ''), ('TStats', 'Class stats', 'chart', ''),

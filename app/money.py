@@ -166,8 +166,49 @@ def admissions():
     screen('AAdmissions', 'admin', 'AAdmissions', 'MONEY AND INTAKE <i>/</i> 2027 INTAKE', 'Admissions',
            '<a class="btn gh" href="AAdmissions.dc.html">' + ic('globe', 16) + 'Copy application link</a><a class="btn" href="AAdmissions.dc.html">' + ic('uplus', 16) + 'Add applicant</a>', body)
 
+
+# ---------------- staff pay (records only) ----------------
+XT = [('Mrs Folake Bamgbose', 'Bursar'), ('Mr Sunday Eze', 'Security'), ('Mr Musa Danladi', 'Driver'), ('Mrs Agnes Obi', 'Cleaner'), ('Mr Peter Okoro', 'Lab assistant'), ('Miss Joy Amadi', 'Librarian')]
+STAFF = [(t[0], 'Teacher, ' + t[2], 150000 + (i * 9000) % 60000) for i, t in enumerate(TEACHERS[:18])] + [(n, r, 70000 + i * 6000) for i, (n, r) in enumerate(XT)]
+def sp_recorded(i): return i % 8 != 5   # October: three staff not yet recorded
+
+def staff_pay():
+    rec = sum(STAFF[i][2] for i in range(len(STAFF)) if sp_recorded(i)); n = sum(1 for i in range(len(STAFF)) if sp_recorded(i)); left = len(STAFF) - n
+    cols = 'minmax(0,1.4fr) minmax(0,1.1fr) 110px 200px 120px'
+    rows = hdr(cols, ['STAFF', 'ROLE', '>PAID', 'DATE AND METHOD', 'STATUS'])
+    for i, (nm_, role, sal) in enumerate(STAFF):
+        ok = sp_recorded(i)
+        rows += ('<div class="tr" role="row" style="--cols:%s"><div class="pp">%s<a class="nm" href="AStaffPay.dc.html">%s</a></div><span class="q">%s</span><span class="n"><b>%s</b></span><span class="q">%s</span><span><span class="tag %s">%s</span></span></div>'
+                 % (cols, av(nm_), nm_, role, naira(sal), '27/10/2026 &middot; Bank transfer' if ok else '&mdash;', 't-gs' if ok else 't-rs', 'Recorded' if ok else 'Not recorded'))
+    how = ''.join('<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #e6ebf7">%s<div><b>%s</b><div class="sub">%s</div></div></div>' % (sq(ik, 't', 15), t, d) for ik, t, d in
+        [('pen', 'By hand', 'Open a staff member, tap Record payment, enter the amount, date and method.'), ('sheet', 'Excel or CSV', 'Save your sheet as CSV. Termy finds each staff name and amount and shows you the match before saving.'), ('import', 'Bank statement', 'Export the statement as CSV from your bank. Transfers to staff are matched by name; other rows are skipped.'), ('globe', 'Live bank link', 'Needs a bank partner and a licence route. Not yet.')])
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('RECORDED, OCTOBER', mil(rec), '%d of %d staff' % (n, len(STAFF)), 'bl', icon='check', style='grid-column:span 4')
+      + kpi('NOT RECORDED', '<span style="color:#b3261e">%d</span>' % left, 'staff, still to add', icon='alert', style='grid-column:span 4')
+      + kpi('RECORDS, NOT PAYROLL', 'No money moves', 'Termy keeps the record only', 'nv2', icon='card', style='grid-column:span 4')
+      + '<div class="card" style="grid-column:span 8;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>Staff</b><div class="tabs" style="margin:0">' + tab('September', '', False) + tab('October', '', True) + tab('November', '', False) + '</div></div><div class="scr" style="flex:1"><div class="tb">' + rows + '</div></div></div>'
+      + '<div class="card" style="grid-column:span 4;padding:16px;overflow:auto"><b style="font-size:16px">Add payments</b><div class="sub" style="margin:4px 0 8px">Four ways, all optional.</div>' + how + '</div></div>')
+    screen('AStaffPay', 'admin', 'AStaffPay', 'MONEY AND INTAKE <i>/</i> STAFF PAY', 'Staff pay', '<a class="btn gh" href="AStaffPay.dc.html">Record by hand</a><a class="btn" href="AStaffImport.dc.html">' + ic('import', 16) + 'Import payments</a>', body)
+
+def staff_import():
+    R = [('27/10/2026,TRF TO Ibrahim Lawal SALARY OCT,"159,000"', 1, 159000, 'Replaces'), ('27/10/2026,TRF TO Segun Adeyemi SALARY OCT,"186,000"', 3, 186000, 'Ready'), ('27/10/2026,TRF TO Agnes Obi SALARY OCT,"88,000"', 21, 88000, 'Ready'),
+         ('27/10/2026,TRF TO Peter Okoro SALARY OCT,"94,000"', 22, 94000, 'Ready'), ('28/10/2026,POS PURCHASE CHICKEN REPUBLIC,"7,500"', -1, 7500, 'Skipped'), ('28/10/2026,TRF TO Folake Bamgbose SALARY OCT,"70,000"', 18, 70000, 'Ready')]
+    cols = 'minmax(0,1.6fr) minmax(0,1.3fr) 120px 110px'
+    rows = hdr(cols, ['ROW IN THE FILE', 'MATCHED TO', '>AMOUNT', 'RESULT'])
+    for line, i, amt, res in R:
+        who = STAFF[i][0] if i >= 0 else 'No match'
+        rows += '<div class="tr" role="row" style="--cols:%s"><span class="q">%s</span><b>%s</b><span class="n">%s</span><span><span class="tag %s">%s</span></span></div>' % (cols, line, who, naira(amt) if i >= 0 else '&mdash;', {'Ready': 't-gs', 'Replaces': 't-ys', 'Skipped': 't-n'}[res], res)
+    steps = '<div class="steps" style="margin-bottom:0"><div class="step done"><i>&#10003;</i>Choose</div><div class="step on"><i>2</i>Check</div><div class="step"><i>3</i>Done</div></div>'
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto minmax(0,1fr)">'
+      '<div style="grid-column:span 12">' + steps + '</div>'
+      + kpi('MATCHED', '5', 'of 6 rows', 'bl', icon='check', style='grid-column:span 4')
+      + kpi('SKIPPED', '<span style="color:#b3261e">1</span>', 'no staff name found', icon='alert', style='grid-column:span 4')
+      + kpi('RECORDING INTO', 'October', 'sample bank statement', 'nv2', icon='cal', style='grid-column:span 4')
+      + '<div class="card" style="grid-column:span 12;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>Check the match</b><span class="tag t-ys">1 already recorded, it will be replaced</span></div><div class="scr" style="flex:1"><div class="tb">' + rows + '</div></div></div></div>')
+    screen('AStaffImport', 'admin', 'AStaffPay', 'STAFF PAY <i>/</i> IMPORT', 'Import payments', '<a class="btn gh" href="AStaffPay.dc.html">Back</a><a class="btn" href="AStaffPay.dc.html">Record 5 payments</a>', body)
+
 def build_money():
     fees_admin()
     statement('AFee', 'admin', 'AFees', 'AFees')
     statement('TFee', 'teacher', 'TFees', 'TFees')
-    fees_teacher(); parents_admin(); parent_page(); homework(); admissions()
+    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions()

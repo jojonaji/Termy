@@ -141,3 +141,11 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Checked in desktop Chromium (390px app, 1366x768 boards): all new routes, opt-in toggles, parent part payment shows on the admin fee list, set homework, hand-in switch, admissions next step and add applicant; `mobileapp/test.js` clean; site check 0 bad links. Not checked on a real phone or camera.
 - Demo only: nothing is sent, Paystack is not connected, the application link is a message, photos stay in memory.
 - Not built yet: CBT, boarding, ID cards and expenses, network console, staff payments tracking (import from Excel or bank statement), a real backend.
+
+## 18/12/2026: Staff pay (records only)
+
+- Jojo chose staff payments tracking as the next build. No payroll, no money moves, no bank licence.
+- **Mobile app**: Admin More, Money, Staff pay. Month tabs (Sep, Oct, Nov), recorded versus not recorded, per-staff page with history, Record payment sheet (bank transfer or cash, amount, date, reference), remove a record. Import payments: choose a real CSV file (an Excel sheet saved as CSV, or a bank statement export). Termy scans each row for a staff name (two name parts must match) and the first amount of N10,000 or more, shows Ready / Replaces / Skipped, and records the matched rows. A sample bank statement is built in. A live bank link is shown as "Later".
+- **Desktop boards**: AStaffPay and AStaffImport (static layouts), "Staff pay" link added in place to the admin boards (`app/inject_money_nav.py`, idempotent). Mobile boards rebuilt (45). Canvas v185, mobile app artifact v31. Site: 43 web-app screens, 0 bad links.
+- Checked in desktop Chromium: real CSV upload (3 of 4 rows matched, 1 skipped), sample statement, record and undo, over-empty amount blocked, no page errors; `mobileapp/test.js` clean.
+- Limits: direct .xlsx import is not built (save as CSV first), names are matched by exact words only, staff and amounts are made-up demo data, records live in memory only, not on a real phone.
