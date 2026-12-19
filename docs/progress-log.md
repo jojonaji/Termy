@@ -221,3 +221,9 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Teacher form for page 2 (`/t/activities`): add honours, clubs, sports results and groups per pupil, rate performance.
 - Checked in a browser only (Playwright). Not checked on a real phone or printer. Page 2 sample data is made up.
 
+## Report card: print view and canvas board
+- Approved draft is now built in. Mobile app `/t/card`: two A4 pages for the chosen pupil, made from the marks, conduct ratings, teacher comment and activities already in the app, with "Print or save as PDF". The report card page Print button opens it.
+- Canvas: new board "Teacher: Printable report card (2 pages)" (TReportCard, 1736 by 1171, both pages at full size). The desktop Reports Print button links to it. Site: /t/card in the app and /web-app/t-report-card.
+- Print view tested in a browser: 2 pages, no overflow, no errors. Not tested on a real phone or printer.
+- Later (said "for now"): admin settings so each school sets its own logo, house colours, grading scale and skills teachers rate. Today the school name, crest, grading scale and skills list are fixed.
+

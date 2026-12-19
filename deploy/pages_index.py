@@ -12,7 +12,7 @@ W, H, GX, GY, TITLE = 1366, 768, 80, 200, 300
 sections = [
  ('Sign in', ['Login', 'SchoolCode', 'Signup', 'Forgot']),
  ('Teacher web app', ['TeacherHome', 'Attendance', 'TGrades', 'TExams', 'TExamEditor', 'TExamPrint', 'TTimetable', 'TStats',
-                      'TPupils', 'TPupil', 'PupilProfile', 'TReports', 'TNotes', 'TProfile', 'THelp', 'TImport', 'THomework', 'TFees', 'TFee', 'TCbt', 'TCbtMark']),
+                      'TPupils', 'TPupil', 'PupilProfile', 'TReports', 'TReportCard', 'TNotes', 'TProfile', 'THelp', 'TImport', 'THomework', 'TFees', 'TFee', 'TCbt', 'TCbtMark']),
  ('Admin web app', ['AdminHome', 'Absent', 'Classes', 'ClassList', 'AClass', 'ATeachers', 'ATeacher', 'AStats',
                     'ATakeover', 'History', 'Import', 'Setup', 'Export', 'ANotes', 'AProfile', 'Help', 'States', 'AFees', 'AFee', 'AParents', 'AAdmissions', 'AStaffPay', 'AStaffImport', 'AExpenses', 'ACards', 'AInsight', 'AInsightPupil', 'AGoals', 'ABus', 'ABusRoute', 'AStore', 'AStoreItem']),
  ('Parent web page', ['ParentPage', 'ParentPaid']),

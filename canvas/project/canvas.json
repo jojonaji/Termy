@@ -345,7 +345,7 @@
       "page": "web-app",
       "title": "Teacher: Help",
       "w": 1366,
-      "x": 2892,
+      "x": 4338,
       "y": 4672
     },
     "TImport.dc.html": {
@@ -354,8 +354,8 @@
       "page": "web-app",
       "title": "Teacher: Import from Excel (4 steps)",
       "w": 1366,
-      "x": 4338,
-      "y": 4672
+      "x": 0,
+      "y": 5640
     },
     "TNotes.dc.html": {
       "h": 768,
@@ -363,7 +363,7 @@
       "page": "web-app",
       "title": "Teacher: Notifications",
       "w": 1366,
-      "x": 0,
+      "x": 1446,
       "y": 4672
     },
     "TProfile.dc.html": {
@@ -372,7 +372,7 @@
       "page": "web-app",
       "title": "Teacher: Profile and settings",
       "w": 1366,
-      "x": 1446,
+      "x": 2892,
       "y": 4672
     },
     "TPupil.dc.html": {
@@ -728,7 +728,7 @@
       "title": "Nourico-style icon set (draft)"
     },
     "mobile/m-t-fees.dc.html": {
-      "x": 1880,
+      "x": 2350,
       "y": 7912,
       "w": 390,
       "h": 2637,
@@ -736,7 +736,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-fee.dc.html": {
-      "x": 2350,
+      "x": 2820,
       "y": 7912,
       "w": 390,
       "h": 865,
@@ -768,7 +768,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-hw.dc.html": {
-      "x": 940,
+      "x": 1410,
       "y": 7912,
       "w": 390,
       "h": 844,
@@ -776,7 +776,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-hwone.dc.html": {
-      "x": 1410,
+      "x": 1880,
       "y": 7912,
       "w": 390,
       "h": 2168,
@@ -849,7 +849,7 @@
       "page": "web-app",
       "title": "Teacher: Fees",
       "w": 1366,
-      "x": 1446,
+      "x": 2892,
       "y": 5640
     },
     "TFee.dc.html": {
@@ -858,7 +858,7 @@
       "page": "web-app",
       "title": "Teacher: Pupil fee",
       "w": 1366,
-      "x": 2892,
+      "x": 4338,
       "y": 5640
     },
     "THomework.dc.html": {
@@ -867,7 +867,7 @@
       "page": "web-app",
       "title": "Teacher: Homework",
       "w": 1366,
-      "x": 0,
+      "x": 1446,
       "y": 5640
     },
     "ParentPage.dc.html": {
@@ -922,8 +922,8 @@
       "page": "mobile-app"
     },
     "TCbt.dc.html": {
-      "x": 4338,
-      "y": 5640,
+      "x": 0,
+      "y": 6608,
       "w": 1366,
       "h": 768,
       "title": "Teacher: Online test",
@@ -931,7 +931,7 @@
       "is_interactive": false
     },
     "TCbtMark.dc.html": {
-      "x": 0,
+      "x": 1446,
       "y": 6608,
       "w": 1366,
       "h": 768,
@@ -957,15 +957,15 @@
       "page": "mobile-app"
     },
     "mobile/m-t-cbt.dc.html": {
-      "x": 3760,
-      "y": 5761,
+      "x": 0,
+      "y": 7912,
       "w": 390,
       "h": 1141,
       "title": "Mobile: Teacher: Online test",
       "page": "mobile-app"
     },
     "mobile/m-t-cbtres.dc.html": {
-      "x": 0,
+      "x": 470,
       "y": 7912,
       "w": 390,
       "h": 2168,
@@ -973,7 +973,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-cbtmark.dc.html": {
-      "x": 470,
+      "x": 940,
       "y": 7912,
       "w": 390,
       "h": 1432,
@@ -1108,7 +1108,7 @@
       "is_interactive": false
     },
     "mobile/m-t-insight.dc.html": {
-      "x": 2820,
+      "x": 3290,
       "y": 5761,
       "w": 390,
       "h": 1951,
@@ -1116,7 +1116,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-risk.dc.html": {
-      "x": 3290,
+      "x": 3760,
       "y": 5761,
       "w": 390,
       "h": 1057,
@@ -1265,6 +1265,23 @@
       "w": 390,
       "h": 1536,
       "title": "Mobile: Teacher: Activities and honours",
+      "page": "mobile-app"
+    },
+    "TReportCard.dc.html": {
+      "x": 0,
+      "y": 4672,
+      "w": 1736,
+      "h": 1171,
+      "title": "Teacher: Printable report card (2 pages)",
+      "page": "web-app",
+      "is_interactive": false
+    },
+    "mobile/m-t-card.dc.html": {
+      "x": 2820,
+      "y": 5761,
+      "w": 390,
+      "h": 1604,
+      "title": "Mobile: Teacher: Print report card",
       "page": "mobile-app"
     }
   },
@@ -1461,6 +1478,7 @@
     "TPupils.dc.html",
     "TGrades.dc.html",
     "TReports.dc.html",
+    "TReportCard.dc.html",
     "TTimetable.dc.html",
     "TStats.dc.html",
     "TExams.dc.html",
@@ -1593,7 +1611,8 @@
     "mobile/m-a-storeone.dc.html",
     "mobile/m-a-reorder.dc.html",
     "mobile/m-t-conduct.dc.html",
-    "mobile/m-t-activities.dc.html"
+    "mobile/m-t-activities.dc.html",
+    "mobile/m-t-card.dc.html"
   ],
   "pages": [
     {

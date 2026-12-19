@@ -247,4 +247,6 @@ if __name__ == '__main__':
     open(os.path.join(out, 'report-card-draft.html'), 'w').write(standalone('Emerald'))
     import base
     base.write('ReportCardDraft', 'Termy report card draft', CSS.replace('__HOUSE__', HOUSES['Emerald']), card_html('Emerald') + page2('Emerald'), '')
+    wrap = '.rcboard{display:flex;gap:24px;padding:24px;background:#dfe3ee;width:1736px;box-sizing:border-box}.rcboard .rc{margin:0;flex:none}.rcboard .rc+.rc{margin-top:0}body{margin:0}'
+    base.write('TReportCard', 'Termy printable report card', CSS.replace('__HOUSE__', HOUSES['Emerald']) + wrap, '<div class="rcboard">' + card_html('Emerald') + page2('Emerald') + '</div>', '')
     print('ok')
