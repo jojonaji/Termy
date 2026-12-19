@@ -466,7 +466,7 @@
     },
     "mobile/m-a-absent.dc.html": {
       "x": 3290,
-      "y": 11466,
+      "y": 11249,
       "w": 390,
       "h": 2979,
       "title": "Mobile: Admin: Absent today",
@@ -474,7 +474,7 @@
     },
     "mobile/m-a-class.dc.html": {
       "x": 940,
-      "y": 11466,
+      "y": 11249,
       "w": 390,
       "h": 1100,
       "title": "Mobile: Admin: Class",
@@ -482,7 +482,7 @@
     },
     "mobile/m-a-classes.dc.html": {
       "x": 470,
-      "y": 11466,
+      "y": 11249,
       "w": 390,
       "h": 1767,
       "title": "Mobile: Admin: Classes",
@@ -490,7 +490,7 @@
     },
     "mobile/m-a-cover.dc.html": {
       "x": 2820,
-      "y": 11466,
+      "y": 11249,
       "w": 390,
       "h": 1113,
       "title": "Mobile: Admin: Cover a class",
@@ -498,7 +498,7 @@
     },
     "mobile/m-a-export.dc.html": {
       "x": 3760,
-      "y": 11466,
+      "y": 11249,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Export",
@@ -506,7 +506,7 @@
     },
     "mobile/m-a-history.dc.html": {
       "x": 0,
-      "y": 14645,
+      "y": 14428,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: History",
@@ -514,7 +514,7 @@
     },
     "mobile/m-a-home.dc.html": {
       "x": 0,
-      "y": 11466,
+      "y": 11249,
       "w": 390,
       "h": 1418,
       "title": "Mobile: Admin: School today",
@@ -522,7 +522,7 @@
     },
     "mobile/m-a-import.dc.html": {
       "x": 470,
-      "y": 14645,
+      "y": 14428,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Import",
@@ -530,7 +530,7 @@
     },
     "mobile/m-a-more.dc.html": {
       "x": 3290,
-      "y": 20393,
+      "y": 20176,
       "w": 390,
       "h": 1828,
       "title": "Mobile: Admin: More",
@@ -538,7 +538,7 @@
     },
     "mobile/m-a-notes.dc.html": {
       "x": 1410,
-      "y": 14645,
+      "y": 14428,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Notifications",
@@ -546,7 +546,7 @@
     },
     "mobile/m-a-setup.dc.html": {
       "x": 940,
-      "y": 14645,
+      "y": 14428,
       "w": 390,
       "h": 904,
       "title": "Mobile: Admin: Setup",
@@ -554,7 +554,7 @@
     },
     "mobile/m-a-stats.dc.html": {
       "x": 2350,
-      "y": 11466,
+      "y": 11249,
       "w": 390,
       "h": 2235,
       "title": "Mobile: Admin: Statistics",
@@ -562,7 +562,7 @@
     },
     "mobile/m-a-teacher.dc.html": {
       "x": 1880,
-      "y": 11466,
+      "y": 11249,
       "w": 390,
       "h": 1001,
       "title": "Mobile: Admin: Teacher",
@@ -570,7 +570,7 @@
     },
     "mobile/m-a-teachers.dc.html": {
       "x": 1410,
-      "y": 11466,
+      "y": 11249,
       "w": 390,
       "h": 1544,
       "title": "Mobile: Admin: Teachers",
@@ -652,7 +652,7 @@
       "x": 1410,
       "y": 5761,
       "w": 390,
-      "h": 976,
+      "h": 1104,
       "title": "Mobile: Teacher: More",
       "page": "mobile-app"
     },
@@ -700,7 +700,7 @@
       "x": 470,
       "y": 5761,
       "w": 390,
-      "h": 944,
+      "h": 1473,
       "title": "Mobile: Teacher: Report cards",
       "page": "mobile-app"
     },
@@ -728,16 +728,16 @@
       "title": "Nourico-style icon set (draft)"
     },
     "mobile/m-t-fees.dc.html": {
-      "x": 940,
-      "y": 8129,
+      "x": 1880,
+      "y": 7912,
       "w": 390,
       "h": 2637,
       "title": "Mobile: Teacher: Fees",
       "page": "mobile-app"
     },
     "mobile/m-t-fee.dc.html": {
-      "x": 1410,
-      "y": 8129,
+      "x": 2350,
+      "y": 7912,
       "w": 390,
       "h": 865,
       "title": "Mobile: Teacher: Pupil fee",
@@ -745,7 +745,7 @@
     },
     "mobile/m-a-fees.dc.html": {
       "x": 1880,
-      "y": 14645,
+      "y": 14428,
       "w": 390,
       "h": 3096,
       "title": "Mobile: Admin: Fees",
@@ -753,7 +753,7 @@
     },
     "mobile/m-a-fee.dc.html": {
       "x": 2820,
-      "y": 20393,
+      "y": 20176,
       "w": 390,
       "h": 865,
       "title": "Mobile: Admin: Pupil fee",
@@ -768,16 +768,16 @@
       "page": "mobile-app"
     },
     "mobile/m-t-hw.dc.html": {
-      "x": 0,
-      "y": 8129,
+      "x": 940,
+      "y": 7912,
       "w": 390,
       "h": 844,
       "title": "Mobile: Teacher: Homework",
       "page": "mobile-app"
     },
     "mobile/m-t-hwone.dc.html": {
-      "x": 470,
-      "y": 8129,
+      "x": 1410,
+      "y": 7912,
       "w": 390,
       "h": 2168,
       "title": "Mobile: Teacher: Homework detail",
@@ -785,7 +785,7 @@
     },
     "mobile/m-a-parents.dc.html": {
       "x": 1410,
-      "y": 20393,
+      "y": 20176,
       "w": 390,
       "h": 2672,
       "title": "Mobile: Admin: Parent Connect",
@@ -793,7 +793,7 @@
     },
     "mobile/m-a-adm.dc.html": {
       "x": 1880,
-      "y": 20393,
+      "y": 20176,
       "w": 390,
       "h": 1132,
       "title": "Mobile: Admin: Admissions",
@@ -801,7 +801,7 @@
     },
     "mobile/m-a-applicant.dc.html": {
       "x": 2350,
-      "y": 20393,
+      "y": 20176,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Applicant",
@@ -899,7 +899,7 @@
     },
     "mobile/m-a-staffpay.dc.html": {
       "x": 2350,
-      "y": 14645,
+      "y": 14428,
       "w": 390,
       "h": 2511,
       "title": "Mobile: Admin: Staff pay",
@@ -907,7 +907,7 @@
     },
     "mobile/m-a-staffone.dc.html": {
       "x": 2820,
-      "y": 14645,
+      "y": 14428,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Staff payment",
@@ -915,7 +915,7 @@
     },
     "mobile/m-a-staffimp.dc.html": {
       "x": 3290,
-      "y": 14645,
+      "y": 14428,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Import staff payments",
@@ -957,7 +957,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-cbt.dc.html": {
-      "x": 2820,
+      "x": 3760,
       "y": 5761,
       "w": 390,
       "h": 1141,
@@ -965,16 +965,16 @@
       "page": "mobile-app"
     },
     "mobile/m-t-cbtres.dc.html": {
-      "x": 3290,
-      "y": 5761,
+      "x": 0,
+      "y": 7912,
       "w": 390,
       "h": 2168,
       "title": "Mobile: Teacher: Online test results",
       "page": "mobile-app"
     },
     "mobile/m-t-cbtmark.dc.html": {
-      "x": 3760,
-      "y": 5761,
+      "x": 470,
+      "y": 7912,
       "w": 390,
       "h": 1432,
       "title": "Mobile: Teacher: Mark a pupil",
@@ -1000,7 +1000,7 @@
     },
     "mobile/m-a-exp.dc.html": {
       "x": 3760,
-      "y": 14645,
+      "y": 14428,
       "w": 390,
       "h": 1379,
       "title": "Mobile: Admin: Expenses",
@@ -1008,7 +1008,7 @@
     },
     "mobile/m-a-expone.dc.html": {
       "x": 0,
-      "y": 17941,
+      "y": 17724,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: One expense",
@@ -1016,7 +1016,7 @@
     },
     "mobile/m-a-cards.dc.html": {
       "x": 470,
-      "y": 17941,
+      "y": 17724,
       "w": 390,
       "h": 2252,
       "title": "Mobile: Admin: ID cards",
@@ -1024,7 +1024,7 @@
     },
     "mobile/m-a-card.dc.html": {
       "x": 940,
-      "y": 17941,
+      "y": 17724,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: One ID card",
@@ -1059,7 +1059,7 @@
     },
     "mobile/m-n-home.dc.html": {
       "x": 0,
-      "y": 23765,
+      "y": 23548,
       "w": 390,
       "h": 1220,
       "title": "Mobile: Network: Home",
@@ -1067,7 +1067,7 @@
     },
     "mobile/m-n-campus.dc.html": {
       "x": 470,
-      "y": 23765,
+      "y": 23548,
       "w": 390,
       "h": 1034,
       "title": "Mobile: Network: One campus",
@@ -1075,7 +1075,7 @@
     },
     "mobile/m-n-compare.dc.html": {
       "x": 940,
-      "y": 23765,
+      "y": 23548,
       "w": 390,
       "h": 844,
       "title": "Mobile: Network: Compare",
@@ -1083,7 +1083,7 @@
     },
     "mobile/m-n-more.dc.html": {
       "x": 1410,
-      "y": 23765,
+      "y": 23548,
       "w": 390,
       "h": 844,
       "title": "Mobile: Network: Campuses",
@@ -1108,7 +1108,7 @@
       "is_interactive": false
     },
     "mobile/m-t-insight.dc.html": {
-      "x": 1880,
+      "x": 2820,
       "y": 5761,
       "w": 390,
       "h": 1951,
@@ -1116,7 +1116,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-risk.dc.html": {
-      "x": 2350,
+      "x": 3290,
       "y": 5761,
       "w": 390,
       "h": 1057,
@@ -1125,7 +1125,7 @@
     },
     "mobile/m-a-insight.dc.html": {
       "x": 0,
-      "y": 20393,
+      "y": 20176,
       "w": 390,
       "h": 1619,
       "title": "Mobile: Admin: Insight Pro",
@@ -1133,7 +1133,7 @@
     },
     "mobile/m-a-insightc.dc.html": {
       "x": 470,
-      "y": 20393,
+      "y": 20176,
       "w": 390,
       "h": 1951,
       "title": "Mobile: Admin: Insight, JSS 1A",
@@ -1141,7 +1141,7 @@
     },
     "mobile/m-a-risk.dc.html": {
       "x": 940,
-      "y": 20393,
+      "y": 20176,
       "w": 390,
       "h": 1057,
       "title": "Mobile: Admin: Insight, one pupil",
@@ -1173,7 +1173,7 @@
     },
     "mobile/m-a-goals.dc.html": {
       "x": 1410,
-      "y": 17941,
+      "y": 17724,
       "w": 390,
       "h": 1392,
       "title": "Mobile: Admin: School goals",
@@ -1213,7 +1213,7 @@
     },
     "mobile/m-a-bus.dc.html": {
       "x": 1880,
-      "y": 17941,
+      "y": 17724,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Transport",
@@ -1221,7 +1221,7 @@
     },
     "mobile/m-a-busone.dc.html": {
       "x": 2350,
-      "y": 17941,
+      "y": 17724,
       "w": 390,
       "h": 1176,
       "title": "Mobile: Admin: Bus route",
@@ -1229,7 +1229,7 @@
     },
     "mobile/m-a-store.dc.html": {
       "x": 2820,
-      "y": 17941,
+      "y": 17724,
       "w": 390,
       "h": 1262,
       "title": "Mobile: Admin: Stores",
@@ -1237,7 +1237,7 @@
     },
     "mobile/m-a-storeone.dc.html": {
       "x": 3290,
-      "y": 17941,
+      "y": 17724,
       "w": 390,
       "h": 978,
       "title": "Mobile: Admin: Store item",
@@ -1245,10 +1245,26 @@
     },
     "mobile/m-a-reorder.dc.html": {
       "x": 3760,
-      "y": 17941,
+      "y": 17724,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Reorder list",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-conduct.dc.html": {
+      "x": 1880,
+      "y": 5761,
+      "w": 390,
+      "h": 1560,
+      "title": "Mobile: Teacher: Conduct and skills",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-activities.dc.html": {
+      "x": 2350,
+      "y": 5761,
+      "w": 390,
+      "h": 1536,
+      "title": "Mobile: Teacher: Activities and honours",
       "page": "mobile-app"
     }
   },
@@ -1309,7 +1325,7 @@
       "kind": "title1",
       "text": "Mobile app: admin",
       "x": 0,
-      "y": 11166,
+      "y": 10949,
       "w": 240,
       "maxW": 4150,
       "page": "mobile-app"
@@ -1420,7 +1436,7 @@
       "kind": "title1",
       "text": "Mobile app: network owner",
       "x": 0,
-      "y": 23465,
+      "y": 23248,
       "w": 240,
       "maxW": 4150,
       "page": "mobile-app"
@@ -1575,7 +1591,9 @@
     "mobile/m-a-busone.dc.html",
     "mobile/m-a-store.dc.html",
     "mobile/m-a-storeone.dc.html",
-    "mobile/m-a-reorder.dc.html"
+    "mobile/m-a-reorder.dc.html",
+    "mobile/m-t-conduct.dc.html",
+    "mobile/m-t-activities.dc.html"
   ],
   "pages": [
     {

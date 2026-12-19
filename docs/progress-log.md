@@ -212,3 +212,12 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - **Report card redesign (draft only, not in the app):** `app/reportcard.py` builds an A4 portrait card (one page, checked as a PDF), Beyond principles, a loud term result, grades shown in shape so it prints on a black and white printer, a room for each subject's teacher comment, ruled space for the class teacher's comment and the principal's remarks, house colour accent. Previews in `docs/report-card/`. Waiting on Jojo's feedback before it goes into the app or the canvas.
 - **Saved for later:** `docs/reference/id-card-house-colour-inspiration.webp`, Jojo's reference for ID cards coloured by sporting house.
 - **Open:** Library is not built. Not checked on a real phone or a real printer.
+
+## Report card: grade colours, conduct form, page 2 (draft)
+- Grades now run green (A) to red (F) on the report card draft and in the app: A green, B light green, C yellow, D orange, E deep orange, F red hatched. Letters stay printed, so it still reads in black and white.
+- Conduct dots take the same red to green colour by rating.
+- Teacher conduct form in the mobile app (`/t/conduct`): six skills rated 1 to 5 per pupil, set all to 4, copy from previous pupil, teacher comment with tap-to-add phrases, progress "N of 26 done". The mobile report card view shows the ratings and comment.
+- Page 2 of the report card draft ("Activities and honours"): honours and awards, extracurricular activities with performance, sporting achievements and house standing, groups and organisations with office held, hours and contribution, games master remark.
+- Teacher form for page 2 (`/t/activities`): add honours, clubs, sports results and groups per pupil, rate performance.
+- Checked in a browser only (Playwright). Not checked on a real phone or printer. Page 2 sample data is made up.
+
