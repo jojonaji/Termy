@@ -284,8 +284,40 @@ def cards_admin():
       '<div style="grid-column:span 7;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;overflow:auto;min-height:0">' + cs + '</div></div>')
     screen('ACards', 'admin', 'ACards', 'SET UP <i>/</i> PUPILS AND STAFF', 'ID cards', '<a class="btn gh" href="ACards.dc.html">Take photos</a><a class="btn" href="ACards.dc.html">Print 16 new cards</a>', body)
 
+# ---------------- network console ----------------
+CAMPS = [('Lakeview Ikeja', 'Ikeja, Lagos', 'Primary', 520, 96, 74, 92, ['1 class not marked'], 't-ys'), ('Lakeview Ibadan Main', 'Bodija, Ibadan', 'Secondary', 680, 91, 58, 78, ['4 classes not marked', 'Fees behind', 'Attendance low'], 't-r'), ('Lakeview Iwo Road', 'Iwo Road, Ibadan', 'Primary', 340, 94, 81, 88, ['2 classes not marked'], 't-ys')]
+def net_home():
+    rows = ''.join('<div class="tr" role="row" style="--cols:minmax(0,1fr) 100px 80px 110px 80px 250px"><div><b>%s</b><div class="sub">%s</div></div><span>%s</span><span class="n">%d</span><span class="n"><span style="color:%s;font-weight:700">%d%%</span></span><span class="n"><span style="color:%s;font-weight:700">%d%%</span></span><span>%s</span></div>' % (n, c, t, p, '#b3261e' if a < 92 else '#16181f', a, '#b3261e' if f < 60 else '#16181f', f, '<span class="tag t-ys">%s</span>' % fl[0] + ('<span class="sub" style="margin-left:6px">+%d more</span>' % (len(fl) - 1) if len(fl) > 1 else '')) for n, c, t, p, a, f, mk, fl, tc in CAMPS)
+    hdrs = hdr('minmax(0,1fr) 100px 80px 110px 80px 250px', ['Campus', 'Type', '>Pupils', '>Attendance', '>Fees', 'Flags'])
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('PUPILS', '1,540', '3 campuses, 88 teachers', 'bl', icon='users', style='grid-column:span 3')
+      + kpi('IN SCHOOL TODAY', '93.4%', 'weighted across campuses', icon='check', style='grid-column:span 3')
+      + kpi('FEES COLLECTED', '&#8358;195.1m', '68% of &#8358;284.9m', 'nv2', icon='card', style='grid-column:span 3')
+      + kpi('NEEDS YOU', '3', 'campuses with a flag', icon='alert', style='grid-column:span 3')
+      + '<div class="card" style="grid-column:span 12;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>Campuses</b><span class="sub">Demo numbers. A real network pulls them from each campus register every evening.</span></div><div class="scr" style="flex:1"><div class="tb">' + hdrs + rows + '</div></div></div></div>')
+    screen('NHome', 'net', 'NHome', 'LAKEVIEW GROUP OF SCHOOLS', 'Network', '<a class="btn gh" href="NCompare.dc.html">Compare</a><a class="btn" href="NHome.dc.html">' + ic('plus', 16) + 'Add a campus</a>', body)
+def net_campus():
+    D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']; att = [93, 92, 91, 90, 91]
+    bars = ''.join('<div style="flex:1;text-align:center"><div style="height:%dpx;background:%s;border-radius:8px 8px 0 0"></div><div class="sub" style="margin-top:4px">%s <b>%d%%</b></div></div>' % ((a - 80) * 6 + 10, '#b3261e' if a < 92 else '#1f3dff', d, a) for d, a in zip(D, att))
+    rows = ''.join('<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>%s</b><div class="sub">%s</div></div>%s</div>' % (a, b, c) for a, b, c in [('Registers not marked', '4 of 24 classes. 78% marked on time this term', '<span class="tag t-ys">4 open</span>'), ('New applications', 'Waiting for the campus admin', '<b>11</b>'), ('Spent in November', 'Expenses, not counting staff pay', '<b>&#8358;3.4m</b>'), ('Campus admin', 'Mr Tunde Ajayi', '<span class="btn gh" style="pointer-events:none;height:34px">Message</span>')])
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('PUPILS', '680', '24 classes', 'bl', icon='users', style='grid-column:span 3') + kpi('TEACHERS', '41', '3 away today', icon='user', style='grid-column:span 3')
+      + kpi('FEES COLLECTED', '58%', '&#8358;73m of &#8358;125.8m', 'nv2', icon='card', style='grid-column:span 3') + kpi('STILL OWED', '<span style="color:#b3261e">&#8358;52.8m</span>', 'by 286 pupils', icon='alert', style='grid-column:span 3')
+      + '<div class="card" style="grid-column:span 6;padding:16px;display:flex;flex-direction:column;gap:10px"><b>Attendance this week</b><div style="display:flex;gap:10px;align-items:flex-end;height:150px">' + bars + '</div></div>'
+      '<div class="card" style="grid-column:span 6;padding:0;min-height:0;overflow:auto"><div class="ch"><b>Today at the campus</b></div>' + rows + '</div></div>')
+    screen('NCampus', 'net', 'NCampus', 'NETWORK <i>/</i> SECONDARY, BODIJA', 'Lakeview Ibadan Main', '<a class="btn gh" href="NHome.dc.html">Back</a><a class="btn" href="NCampus.dc.html">Open as admin</a>', body)
+def net_compare():
+    def block(title, vals, fmt, low):
+        mx = max(v for _, v in vals)
+        return '<div class="card" style="grid-column:span 6;padding:16px;display:flex;flex-direction:column;gap:6px"><b>%s</b>%s</div>' % (title, ''.join('<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:100px;font-weight:600">%s</span><div class="bar %s" style="flex:1;margin:0"><i style="width:%d%%"></i></div><b style="width:60px;text-align:right">%s</b></div>' % (n, 'r1' if v < low else '', round(100.0 * v / mx), fmt % v) for n, v in vals))
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));align-content:start">'
+      + block('Attendance today', [('Ikeja', 96), ('Iwo Road', 94), ('Ibadan Main', 91)], '%d%%', 92) + block('Fees collected', [('Iwo Road', 81), ('Ikeja', 74), ('Ibadan Main', 58)], '%d%%', 60)
+      + block('Marked on time', [('Ikeja', 92), ('Iwo Road', 88), ('Ibadan Main', 78)], '%d%%', 80) + block('Spend per pupil (thousand naira)', [('Iwo Road', 3.2), ('Ikeja', 3.7), ('Ibadan Main', 5.0)], '%.1fk', 0)
+      + '</div>')
+    screen('NCompare', 'net', 'NCompare', 'NETWORK <i>/</i> SIDE BY SIDE', 'Compare campuses', '<a class="btn gh" href="NHome.dc.html">Back</a>', body)
+
 def build_money():
     fees_admin()
     statement('AFee', 'admin', 'AFees', 'AFees')
     statement('TFee', 'teacher', 'TFees', 'TFees')
-    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test(); expenses(); cards_admin()
+    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test(); expenses(); cards_admin(); net_home(); net_campus(); net_compare()

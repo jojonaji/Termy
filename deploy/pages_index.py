@@ -17,6 +17,7 @@ sections = [
                     'ATakeover', 'History', 'Import', 'Setup', 'Export', 'ANotes', 'AProfile', 'Help', 'States', 'AFees', 'AFee', 'AParents', 'AAdmissions', 'AStaffPay', 'AStaffImport', 'AExpenses', 'ACards']),
  ('Parent web page', ['ParentPage']),
  ('Pupil web page', ['PupilTest']),
+ ('Network (owner) web app', ['NHome', 'NCampus', 'NCompare']),
 ]
 COLS = 4
 y = 0
@@ -38,9 +39,10 @@ for t in ('t7', 't8', 't9'):
 
 M = json.load(open(SC + 'deploy/mboards.json'))
 MW, MGX, MCOLS = 390, 80, 9
-groups = [('Mobile app: sign in and shared', [m for m in M if not m['r'].startswith(('/t/', '/a/'))]),
+groups = [('Mobile app: sign in and shared', [m for m in M if not m['r'].startswith(('/t/', '/a/', '/n/'))]),
           ('Mobile app: teacher', [m for m in M if m['r'].startswith('/t/')]),
-          ('Mobile app: admin', [m for m in M if m['r'].startswith('/a/')])]
+          ('Mobile app: admin', [m for m in M if m['r'].startswith('/a/')]),
+          ('Mobile app: network owner', [m for m in M if m['r'].startswith('/n/')])]
 y = 0
 for k, (name, items) in enumerate(groups):
     nid = 'ma%d' % k

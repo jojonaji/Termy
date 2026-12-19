@@ -249,6 +249,7 @@ ADMIN_NAV = [('g', 'TODAY'), ('AdminHome', 'School today', 'home', ''), ('Absent
              ('g', 'SCHOOL'), ('Classes', 'Classes', 'class', '<span class="ct q">18</span>'), ('ATeachers', 'Teachers', 'users', '<span class="ct q">31</span>'), ('AStats', 'Statistics', 'chart', ''), ('History', 'History', 'clock', ''),
              ('g', 'MONEY AND INTAKE'), ('AFees', 'Fees', 'card', ''), ('AParents', 'Parent Connect', 'msg', ''), ('AAdmissions', 'Admissions', 'uplus', '<span class="ct q">9</span>'), ('AStaffPay', 'Staff pay', 'users', ''), ('AExpenses', 'Expenses', 'card', ''),
              ('g', 'SET UP'), ('ACards', 'ID cards', 'users', ''), ('Import', 'Import', 'import', ''), ('Setup', 'Setup', 'gear', ''), ('Help', 'Help', 'help', '')]
+NET_NAV = [('g', 'LAKEVIEW GROUP'), ('NHome', 'Network', 'home', ''), ('NCampus', 'One campus', 'class', ''), ('NCompare', 'Compare', 'chart', '')]
 TEACH_NAV = [('g', 'TODAY'), ('TeacherHome', 'Today', 'home', ''), ('Attendance', 'Take register', 'check', ''),
              ('g', 'MY CLASS'), ('TPupils', 'Pupils', 'users', '<span class="ct q">26</span>'), ('TTimetable', 'Timetable', 'cal', ''), ('TStats', 'Class stats', 'chart', ''),
              ('g', 'MARKS'), ('TGrades', 'Grades', 'grade', ''), ('TReports', 'Report cards', 'card', ''), ('TExams', 'Exam papers', 'file', ''), ('TCbt', 'Online test', 'pen', ''),
@@ -256,7 +257,7 @@ TEACH_NAV = [('g', 'TODAY'), ('TeacherHome', 'Today', 'home', ''), ('Attendance'
              ('g', ''), ('THelp', 'Help', 'help', '')]
 
 def nav_html(role, active):
-    items = ADMIN_NAV if role == 'admin' else TEACH_NAV
+    items = ADMIN_NAV if role == 'admin' else (NET_NAV if role == 'net' else TEACH_NAV)
     out = ''
     for it in items:
         if it[0] == 'g':
@@ -273,18 +274,22 @@ MC_CSS = """.mc-arch{transform-box:fill-box;transform-origin:100% 100%;animation
 def top_html(role):
     if role == 'admin':
         chip, name, sub, ini, prof, notes, out, cls, n = '<span class="chip gold">ADMIN</span>', 'Mr Emmanuel Adeleke', 'School admin', 'EA', 'AProfile', 'ANotes', 'Login', '', '4'
+    elif role == 'net':
+        chip, name, sub, ini, prof, notes, out, cls, n = '<span class="chip gold">OWNER</span>', 'Dr Folake Adeyemi', 'Director, Lakeview Group', 'FA', 'NHome', 'NHome', 'Login', '', '3'
     else:
         chip, name, sub, ini, prof, notes, out, cls, n = '<span class="chip">CLASS CODE JSS1A7</span>', 'Mrs Chioma Okonkwo', 'Class teacher, JSS 1A', 'CO', 'TProfile', 'TNotes', 'SchoolCode', ' b', '3'
-    home = 'AdminHome' if role == 'admin' else 'TeacherHome'
+    home = 'AdminHome' if role == 'admin' else ('NHome' if role == 'net' else 'TeacherHome')
     return ('<div class="top"><div style="display:flex;align-items:center;gap:16px"><a href="' + home + '.dc.html" aria-label="Termy home" style="display:block"><img src="' + LOGO + '" alt="Termy" style="height:30px;width:auto;display:block"></a><span style="width:2px;height:26px;background:#d9e0f2"></span>'
-            '<div style="display:flex;align-items:center;gap:10px">' + SCHOOL + '<span class="sch">Model College, Ikeja</span></div>'
+            '<div style="display:flex;align-items:center;gap:10px">' + ('' if role == 'net' else SCHOOL) + '<span class="sch">' + ('Lakeview Group of Schools' if role == 'net' else 'Model College, Ikeja') + '</span></div>'
             '<span class="chip line"><span class="dot"></span>FIRST TERM &middot; WEEK 9</span></div>'
             '<div style="display:flex;align-items:center;gap:12px">' + chip + '<a class="bell" href="' + notes + '.dc.html" aria-label="Notifications, ' + n + ' new">' + ic('bell', 16) + '<i>' + n + '</i></a>'
             '<span style="width:2px;height:26px;background:#d9e0f2"></span><div class="who"><b>' + name + '</b><span>' + sub + '</span></div>'
             '<a class="av' + cls + '" href="' + prof + '.dc.html" aria-label="Your profile">' + ini + '</a><a class="tl" href="' + out + '.dc.html">Sign out</a></div></div>')
 
 def side_html(role, active):
-    if role == 'admin':
+    if role == 'net':
+        mini = '<div class="mini"><b>3 campuses</b>1,540 pupils, 88 teachers.<br><span style="color:#efbc2c;font-weight:700">&#8358;40,000 per extra campus</span></div>'
+    elif role == 'admin':
         mini = '<div class="mini"><b>Teacher away?</b>Take over any class in two taps.<br><a class="tl" href="ATakeover.dc.html" style="color:#efbc2c">Cover a class &rarr;</a></div>'
     else:
         mini = '<div class="mini"><b>JSS 1A &middot; 26 pupils</b>Your class code is <span style="color:#efbc2c;font-weight:700">JSS1A7</span>.<br><a class="tl" href="TProfile.dc.html" style="color:#efbc2c">Your account &rarr;</a></div>'

@@ -177,3 +177,12 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Checked in desktop Chromium: add and remove an expense with a photo, totals and category bars update, month switch, print all, photo on a card, lost card reissue, staff tab, no page errors; `mobileapp/test.js` clean. Not checked on a real phone, camera or printer.
 - Limits: demo data only; expenses are records, not payments; photos and records live in memory only; card printing is a message (no print layout yet); only JSS 1A pupils have names.
 - Not built yet: network console, direct .xlsx import for staff pay, a real backend.
+
+## 19/12/2026: Network console (owner view across campuses)
+
+- Matches the pricing plan item "Network console, one view across campuses, N40,000 per extra campus". Demo group: Lakeview Group of Schools, 3 campuses, 1,540 pupils, 88 teachers (same numbers as the HQ demo).
+- **Mobile app** (Admin More, Network console; own tab bar Network, Compare, Campuses): Network home (pupils, in school today weighted, fees collected, needs you, a card per campus with attendance and fees bars and flags), one-campus page (attendance this week, fees collected and owed, registers not marked, applications, spend, message or open as admin), Compare (attendance, fees, marked on time, spend per pupil, ranked bars), Campuses (add a campus, shows as Setting up until it has pupils).
+- **Desktop boards**: NHome, NCampus, NCompare with their own "owner" nav (`app/base.py` role `net`). Mobile boards rebuilt (57). Site: 51 web-app screens, 0 bad links.
+- Checked in desktop Chromium: all four routes, metric switch, add a campus and its setting-up page, no page errors; `mobileapp/test.js` clean. Not checked on a real phone.
+- Limits: demo numbers only; no real owner login or multi-school data; "Open as admin" and "Message" are demo messages; campus fees use the one flat fee.
+- Not built yet: direct .xlsx import for staff pay, a real backend, hooking the network view to HQ.

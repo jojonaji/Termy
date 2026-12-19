@@ -532,7 +532,7 @@
       "x": 3290,
       "y": 17941,
       "w": 390,
-      "h": 1471,
+      "h": 1535,
       "title": "Mobile: Admin: More",
       "page": "mobile-app"
     },
@@ -1029,6 +1029,65 @@
       "h": 844,
       "title": "Mobile: Admin: One ID card",
       "page": "mobile-app"
+    },
+    "NHome.dc.html": {
+      "x": 0,
+      "y": 18288,
+      "w": 1366,
+      "h": 768,
+      "title": "Network: Home",
+      "page": "web-app",
+      "is_interactive": false
+    },
+    "NCampus.dc.html": {
+      "x": 1446,
+      "y": 18288,
+      "w": 1366,
+      "h": 768,
+      "title": "Network: One campus",
+      "page": "web-app",
+      "is_interactive": false
+    },
+    "NCompare.dc.html": {
+      "x": 2892,
+      "y": 18288,
+      "w": 1366,
+      "h": 768,
+      "title": "Network: Compare",
+      "page": "web-app",
+      "is_interactive": false
+    },
+    "mobile/m-n-home.dc.html": {
+      "x": 0,
+      "y": 21313,
+      "w": 390,
+      "h": 1220,
+      "title": "Mobile: Network: Home",
+      "page": "mobile-app"
+    },
+    "mobile/m-n-campus.dc.html": {
+      "x": 470,
+      "y": 21313,
+      "w": 390,
+      "h": 1034,
+      "title": "Mobile: Network: One campus",
+      "page": "mobile-app"
+    },
+    "mobile/m-n-compare.dc.html": {
+      "x": 940,
+      "y": 21313,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Network: Compare",
+      "page": "mobile-app"
+    },
+    "mobile/m-n-more.dc.html": {
+      "x": 1410,
+      "y": 21313,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Network: Campuses",
+      "page": "mobile-app"
     }
   },
   "createdOnFiles": {
@@ -1061,7 +1120,9 @@
     "ma1",
     "ma2",
     "wa3",
-    "wa4"
+    "wa4",
+    "wa5",
+    "ma3"
   ],
   "notes": {
     "ma0": {
@@ -1183,6 +1244,24 @@
       "w": 240,
       "maxW": 5704,
       "page": "web-app"
+    },
+    "wa5": {
+      "kind": "title1",
+      "text": "Network (owner) web app",
+      "x": 0,
+      "y": 17988,
+      "w": 240,
+      "maxW": 5704,
+      "page": "web-app"
+    },
+    "ma3": {
+      "kind": "title1",
+      "text": "Mobile app: network owner",
+      "x": 0,
+      "y": 21013,
+      "w": 240,
+      "maxW": 4150,
+      "page": "mobile-app"
     }
   },
   "order": [
@@ -1307,7 +1386,14 @@
     "mobile/m-a-exp.dc.html",
     "mobile/m-a-expone.dc.html",
     "mobile/m-a-cards.dc.html",
-    "mobile/m-a-card.dc.html"
+    "mobile/m-a-card.dc.html",
+    "NHome.dc.html",
+    "NCampus.dc.html",
+    "NCompare.dc.html",
+    "mobile/m-n-home.dc.html",
+    "mobile/m-n-campus.dc.html",
+    "mobile/m-n-compare.dc.html",
+    "mobile/m-n-more.dc.html"
   ],
   "pages": [
     {
