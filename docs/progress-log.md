@@ -159,3 +159,13 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Checked in desktop Chromium: open and close, settings, mark theory answers, take the test as a pupil, hand in, one-try lock, timer auto-submit (fast-forwarded clock), no page errors; `mobileapp/test.js` clean. Not checked on a real phone.
 - Limits: demo data only, nothing is sent online yet, no real pupil login or class code check, results live in memory, answers are not saved if the page is closed mid-test.
 - Not built yet: boarding extras (cards and scanning), ID cards and expenses, network console, a real backend.
+
+## 19/12/2026: Boarding extras (standalone, not on the website)
+
+- `boarding/index.html` only. Not part of the site build or the live demo until Jojo says so.
+- **ID cards**: Pupils, ID cards and PINs. One card per boarder (name, class, room, bed, Code 39 barcode of the pupil ID, PIN) with a Print the cards button (2 per row on paper).
+- **Scanning**: Meals, Scan a card with the camera (phone browsers that support `BarcodeDetector`; others get a type-the-ID box). A hand scanner that types into the ID box already worked.
+- **PIN**: spending pocket money now asks for the pupil's PIN. Demo PINs are derived from the ID and shown on the sheet; real ones would be random and kept private.
+- **Parent updates**: new page built from today's roll calls (absent, sick bay, exeat) and remarks marked "share". Urgent ones first, Send or Send all (demo, nothing is sent). Saving a roll call with absences opens it; Today shows a "ready to send" banner.
+- Checked in desktop Chromium: cards render (24), the barcode image decodes back to the right ID with a real decoder (zxing-cpp), typed-ID swipe, wrong and right PIN, parent updates and Send all, no page errors. Not checked: the camera scanner on a real phone, printing on paper, a physical hand scanner.
+- Still open for boarding: real guardian opt-in per pupil, lost card reissue, ID card photo.
