@@ -529,10 +529,10 @@
       "page": "mobile-app"
     },
     "mobile/m-a-more.dc.html": {
-      "x": 1410,
+      "x": 3290,
       "y": 17941,
       "w": 390,
-      "h": 1343,
+      "h": 1471,
       "title": "Mobile: Admin: More",
       "page": "mobile-app"
     },
@@ -752,7 +752,7 @@
       "page": "mobile-app"
     },
     "mobile/m-a-fee.dc.html": {
-      "x": 940,
+      "x": 2820,
       "y": 17941,
       "w": 390,
       "h": 865,
@@ -784,15 +784,15 @@
       "page": "mobile-app"
     },
     "mobile/m-a-parents.dc.html": {
-      "x": 3760,
-      "y": 14645,
+      "x": 1410,
+      "y": 17941,
       "w": 390,
       "h": 2672,
       "title": "Mobile: Admin: Parent Connect",
       "page": "mobile-app"
     },
     "mobile/m-a-adm.dc.html": {
-      "x": 0,
+      "x": 1880,
       "y": 17941,
       "w": 390,
       "h": 1132,
@@ -800,7 +800,7 @@
       "page": "mobile-app"
     },
     "mobile/m-a-applicant.dc.html": {
-      "x": 470,
+      "x": 2350,
       "y": 17941,
       "w": 390,
       "h": 844,
@@ -877,7 +877,7 @@
       "title": "Parent: Their page",
       "w": 1366,
       "x": 0,
-      "y": 14384
+      "y": 15352
     },
     "AStaffPay.dc.html": {
       "h": 768,
@@ -941,7 +941,7 @@
     },
     "PupilTest.dc.html": {
       "x": 0,
-      "y": 15852,
+      "y": 16820,
       "w": 1366,
       "h": 768,
       "title": "Pupil: Take the test",
@@ -978,6 +978,56 @@
       "w": 390,
       "h": 1432,
       "title": "Mobile: Teacher: Mark a pupil",
+      "page": "mobile-app"
+    },
+    "AExpenses.dc.html": {
+      "x": 4338,
+      "y": 12916,
+      "w": 1366,
+      "h": 768,
+      "title": "Admin: Expenses",
+      "page": "web-app",
+      "is_interactive": false
+    },
+    "ACards.dc.html": {
+      "x": 0,
+      "y": 13884,
+      "w": 1366,
+      "h": 768,
+      "title": "Admin: ID cards",
+      "page": "web-app",
+      "is_interactive": false
+    },
+    "mobile/m-a-exp.dc.html": {
+      "x": 3760,
+      "y": 14645,
+      "w": 390,
+      "h": 1379,
+      "title": "Mobile: Admin: Expenses",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-expone.dc.html": {
+      "x": 0,
+      "y": 17941,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Admin: One expense",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-cards.dc.html": {
+      "x": 470,
+      "y": 17941,
+      "w": 390,
+      "h": 2252,
+      "title": "Mobile: Admin: ID cards",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-card.dc.html": {
+      "x": 940,
+      "y": 17941,
+      "w": 390,
+      "h": 844,
+      "title": "Mobile: Admin: One ID card",
       "page": "mobile-app"
     }
   },
@@ -1120,7 +1170,7 @@
       "kind": "title1",
       "text": "Parent web page",
       "x": 0,
-      "y": 14084,
+      "y": 15052,
       "w": 240,
       "maxW": 5704,
       "page": "web-app"
@@ -1129,7 +1179,7 @@
       "kind": "title1",
       "text": "Pupil web page",
       "x": 0,
-      "y": 15552,
+      "y": 16520,
       "w": 240,
       "maxW": 5704,
       "page": "web-app"
@@ -1251,7 +1301,13 @@
     "mobile/m-s-test.dc.html",
     "mobile/m-t-cbt.dc.html",
     "mobile/m-t-cbtres.dc.html",
-    "mobile/m-t-cbtmark.dc.html"
+    "mobile/m-t-cbtmark.dc.html",
+    "AExpenses.dc.html",
+    "ACards.dc.html",
+    "mobile/m-a-exp.dc.html",
+    "mobile/m-a-expone.dc.html",
+    "mobile/m-a-cards.dc.html",
+    "mobile/m-a-card.dc.html"
   ],
   "pages": [
     {

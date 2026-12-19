@@ -248,8 +248,44 @@ def pupil_test():
       '<div style="display:flex;gap:12px;justify-content:space-between"><span class="btn gh" style="pointer-events:none">Back</span><span class="btn" style="pointer-events:none">Next</span></div></main></div>')
     write('PupilTest', 'Termy Pupil test', '', inner, '')
 
+# ---------------- expenses and ID cards ----------------
+EXP = [('Electricity bill, October', 'Utilities', '12/11', 185000, 1), ('Fix 3 broken windows, block B', 'Repairs', '10/11', 64000, 1), ('Chalk, markers and registers', 'Supplies', '05/11', 42500, 1), ('Fuel for the school bus', 'Transport', '03/11', 38000, 0), ('Inter-house sports refreshments', 'Events', '14/11', 95000, 1)]
+def expenses():
+    tot = sum(e[3] for e in EXP)
+    cats = {}
+    for e in EXP: cats[e[1]] = cats.get(e[1], 0) + e[3]
+    top = max(cats.values())
+    bars = ''.join('<div style="display:flex;align-items:center;gap:10px;padding:7px 0"><span style="width:90px;font-weight:600">%s</span><div class="bar" style="flex:1;margin:0"><i style="width:%d%%"></i></div><b style="width:90px;text-align:right">%s</b></div>' % (c, round(100.0 * v / top), naira(v)) for c, v in sorted(cats.items(), key=lambda x: -x[1]))
+    rows = ''.join('<div class="tr" role="row" style="--cols:minmax(0,1fr) 110px 70px 120px 90px"><span>%s</span><span class="n"><span class="tag t-n">%s</span></span><span class="n">%s</span><b class="n">%s</b><span class="n">%s</span></div>' % (n, c, d, naira(a), '<span class="tag t-gs">Kept</span>' if r else '<span class="tag t-ys">Missing</span>') for n, c, d, a, r in EXP)
+    form = ('<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font-size:16px">Add an expense</b>' + seg(['Utilities', 'Repairs', 'Supplies', 'Transport'], 'Transport') +
+            '<label class="fl" style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#5b6670">AMOUNT</label><input class="in" value="25000" aria-label="Amount" style="height:40px"><label class="fl" style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#5b6670">WHAT WAS IT FOR</label><input class="in" value="Bus tyre" aria-label="What was it for" style="height:40px">'
+            '<span class="btn gh" style="pointer-events:none">' + ic('import', 16) + 'Add a receipt photo</span><span class="btn" style="pointer-events:none">Save expense</span><span class="sub">Records only. No money moves from this app.</span></div>')
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('SPENT IN NOVEMBER', naira(tot), 'down 2% on October', 'bl', icon='card', style='grid-column:span 4')
+      + kpi('NO RECEIPT', '1', 'add a photo to each', icon='alert', style='grid-column:span 4')
+      + kpi('BIGGEST COST', 'Utilities', naira(185000), 'nv2', icon='chart', style='grid-column:span 4')
+      + '<div style="grid-column:span 7;display:flex;flex-direction:column;gap:14px;min-height:0"><div class="card" style="padding:14px 18px"><b>Where it went</b>' + bars + '</div><div class="card" style="display:flex;flex-direction:column;min-height:0;flex:1"><div class="ch"><b>November expenses</b><div class="tabs" style="margin:0">' + tab('September', '') + tab('October', '') + tab('November', '', True) + '</div></div><div class="scr" style="flex:1"><div class="tb">' + rows + '</div></div></div></div>'
+      '<div style="grid-column:span 5;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto">' + form + '</div></div>')
+    screen('AExpenses', 'admin', 'AExpenses', 'MONEY <i>/</i> NOVEMBER', 'Expenses', '<a class="btn" href="AExpenses.dc.html">' + ic('uplus', 16) + 'Add an expense</a>', body)
+
+def id_card(name, sub, ident, ini_):
+    bars = ''.join('<i style="display:inline-block;height:100%%;width:%dpx;background:%s"></i>' % (1 + (k * 7 + len(ident)) % 3, '#000' if k % 2 == 0 else 'transparent') for k in range(60))
+    return ('<div style="background:#fff;border-radius:16px;padding:14px;box-shadow:0 0 0 1.5px #d9e0f2;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;border-bottom:2px solid #1f3dff;padding-bottom:8px;font-size:12px"><b>Model College, Ikeja</b><span style="font-weight:700;letter-spacing:.1em;color:#1f3dff">PUPIL ID</span></div>'
+            '<div style="display:flex;gap:12px;align-items:center"><span style="width:70px;height:84px;border-radius:10px;background:#eef1ff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px">%s</span><div><div style="font-weight:800;font-size:17px;line-height:1.15">%s</div><div class="sub">%s</div><div class="sub">Valid to July 2027</div></div></div>'
+            '<div style="height:36px;display:flex;overflow:hidden">%s</div><div style="text-align:center;font-weight:700;letter-spacing:.14em;font-size:13px">%s</div></div>') % (ini_, name, sub, bars, ident)
+def cards_admin():
+    cs = ''.join(id_card(n, 'JSS 1A', 'MCI-26-%03d' % (i + 1), initials(n)) for i, n in enumerate(PUPILS[:6]))
+    rows = ''.join('<div class="tr" role="row" style="--cols:minmax(0,1fr) 120px 110px"><div class="pp">%s<span>%s</span></div><span class="n">MCI-26-%03d</span><span class="n"><span class="tag %s">%s</span></span></div>' % (av(n), n, i + 1, 't-gs' if i < 10 else 't-ys', 'Printed' if i < 10 else 'Needs photo') for i, n in enumerate(PUPILS))
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('PRINTED', '10 / 26', '16 still to print', 'bl', icon='card', style='grid-column:span 4')
+      + kpi('PHOTOS TAKEN', '0', 'JSS 1A', icon='import', style='grid-column:span 4')
+      + kpi('REISSUED', '0', 'no lost cards', 'nv2', icon='check', style='grid-column:span 4')
+      + '<div class="card" style="grid-column:span 5;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>JSS 1A pupils</b><div class="tabs" style="margin:0">' + tab('Pupils', 26, True) + tab('Staff', 24) + '</div></div><div class="scr" style="flex:1"><div class="tb">' + rows + '</div></div></div>'
+      '<div style="grid-column:span 7;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;overflow:auto;min-height:0">' + cs + '</div></div>')
+    screen('ACards', 'admin', 'ACards', 'SET UP <i>/</i> PUPILS AND STAFF', 'ID cards', '<a class="btn gh" href="ACards.dc.html">Take photos</a><a class="btn" href="ACards.dc.html">Print 16 new cards</a>', body)
+
 def build_money():
     fees_admin()
     statement('AFee', 'admin', 'AFees', 'AFees')
     statement('TFee', 'teacher', 'TFees', 'TFees')
-    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test()
+    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test(); expenses(); cards_admin()

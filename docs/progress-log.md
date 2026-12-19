@@ -169,3 +169,11 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - **Parent updates**: new page built from today's roll calls (absent, sick bay, exeat) and remarks marked "share". Urgent ones first, Send or Send all (demo, nothing is sent). Saving a roll call with absences opens it; Today shows a "ready to send" banner.
 - Checked in desktop Chromium: cards render (24), the barcode image decodes back to the right ID with a real decoder (zxing-cpp), typed-ID swipe, wrong and right PIN, parent updates and Send all, no page errors. Not checked: the camera scanner on a real phone, printing on paper, a physical hand scanner.
 - Still open for boarding: real guardian opt-in per pupil, lost card reissue, ID card photo.
+
+## 19/12/2026: Expenses and school ID cards
+
+- **Mobile app** (Admin More): **Expenses** (month tabs, spent and change on last month, where it went by category, filter chips, add an expense with category, amount, what for, date and a receipt photo, one-expense page with receipt photo, remove) and **ID cards** (Pupils or Staff, printed versus needs photo, take a photo, print one or all, report lost and reissue with an R number). The card has a real Code 39 barcode of the ID number (same generator as boarding, decoded back correctly in the boarding test).
+- **Desktop boards**: AExpenses and ACards (static layouts; the barcodes on the desktop card board are decorative). Nav links added in place (`app/inject_money_nav.py`). Mobile boards rebuilt (53). Site: 48 web-app screens, 0 bad links.
+- Checked in desktop Chromium: add and remove an expense with a photo, totals and category bars update, month switch, print all, photo on a card, lost card reissue, staff tab, no page errors; `mobileapp/test.js` clean. Not checked on a real phone, camera or printer.
+- Limits: demo data only; expenses are records, not payments; photos and records live in memory only; card printing is a message (no print layout yet); only JSS 1A pupils have names.
+- Not built yet: network console, direct .xlsx import for staff pay, a real backend.

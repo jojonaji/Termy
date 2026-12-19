@@ -48,4 +48,19 @@ for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
     k = nav.index('</a>', nav.index('href="TExams.dc.html"')) + 4
     nav = nav[:k] + '<a class="nv" href="TCbt.dc.html">%s%s</a>' % (sq('pen', 't'), 'Online test') + nav[k:]
     open(f, 'w').write(s[:a] + nav + s[z:]); m += 1
-print('nav updated in', n, 'boards;', 'online test link in', m)
+# expenses after staff pay, ID cards before Import
+q = 0
+for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
+    s = open(f).read()
+    a = s.find('<nav class="side"')
+    if a < 0: continue
+    z = s.index('</nav>', a)
+    nav = s[a:z]
+    if 'href="AStaffPay.dc.html"' not in nav or 'href="AExpenses.dc.html"' in nav: continue
+    k = nav.index('</a>', nav.index('href="AStaffPay.dc.html"')) + 4
+    nav = nav[:k] + '<a class="nv" href="AExpenses.dc.html">%s%s</a>' % (sq('card', 't'), 'Expenses') + nav[k:]
+    j = nav.find('<a class="nv" href="Import.dc.html"')
+    if j > -1 and 'href="ACards.dc.html"' not in nav:
+        nav = nav[:j] + '<a class="nv" href="ACards.dc.html">%s%s</a>' % (sq('users', 't'), 'ID cards') + nav[j:]
+    open(f, 'w').write(s[:a] + nav + s[z:]); q += 1
+print('nav updated in', n, 'boards;', 'online test link in', m, '; expenses and cards in', q)
