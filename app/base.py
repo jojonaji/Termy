@@ -248,6 +248,7 @@ def sq(k, cls='', s=15):
 ADMIN_NAV = [('g', 'TODAY'), ('AdminHome', 'School today', 'home', ''), ('Absent', 'Absent today', 'alert', '<span class="ct">31</span>'),
              ('g', 'SCHOOL'), ('Classes', 'Classes', 'class', '<span class="ct q">18</span>'), ('ATeachers', 'Teachers', 'users', '<span class="ct q">31</span>'), ('AStats', 'Statistics', 'chart', ''), ('AInsight', 'Insight Pro', 'alert', ''), ('History', 'History', 'clock', ''),
              ('g', 'MONEY AND INTAKE'), ('AFees', 'Fees', 'card', ''), ('AParents', 'Parent Connect', 'msg', ''), ('AAdmissions', 'Admissions', 'uplus', '<span class="ct q">9</span>'), ('AStaffPay', 'Staff pay', 'users', ''), ('AExpenses', 'Expenses', 'card', ''),
+             ('g', 'OPERATIONS'), ('ABus', 'Transport', 'swap', ''), ('AStore', 'Stores', 'file', ''),
              ('g', 'SET UP'), ('ACards', 'ID cards', 'users', ''), ('Import', 'Import', 'import', ''), ('Setup', 'Setup', 'gear', ''), ('Help', 'Help', 'help', '')]
 NET_NAV = [('g', 'LAKEVIEW GROUP'), ('NHome', 'Network', 'home', ''), ('NCampus', 'One campus', 'class', ''), ('NCompare', 'Compare', 'chart', '')]
 TEACH_NAV = [('g', 'TODAY'), ('TeacherHome', 'Today', 'home', ''), ('Attendance', 'Take register', 'check', ''),

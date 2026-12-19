@@ -76,3 +76,19 @@ for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
     nav = nav[:k] + '<a class="nv" href="AInsight.dc.html">%s%s</a>' % (sq('alert', 't'), 'Insight Pro') + nav[k:]
     open(f, 'w').write(s[:a] + nav + s[z:]); r_ += 1
 print('nav updated in', n, 'boards;', 'online test link in', m, '; expenses and cards in', q, '; insight in', r_)
+
+# operations group (Transport, Stores) before "Set up" in the admin nav
+o_ = 0
+for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
+    s = open(f).read()
+    a = s.find('<nav class="side"')
+    if a < 0: continue
+    z = s.index('</nav>', a)
+    nav = s[a:z]
+    if 'href="AExpenses.dc.html"' not in nav or 'href="ABus.dc.html"' in nav: continue
+    k = nav.find('<div class="ng">Set up</div>')
+    if k < 0: continue
+    on_bus = f.endswith('/ABus.dc.html') or f.endswith('/ABusRoute.dc.html')
+    nav = nav[:k] + group('Operations', [('ABus', 'Transport', 'swap', ''), ('AStore', 'Stores', 'file', '')]) + nav[k:]
+    open(f, 'w').write(s[:a] + nav + s[z:]); o_ += 1
+print('operations nav added to', o_, 'boards')

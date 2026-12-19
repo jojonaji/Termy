@@ -268,6 +268,57 @@ def pupil_test_done():
       '<div style="display:flex;gap:10px;margin-top:10px"><a class="btn" href="ParentPage.dc.html">Back to my page</a><a class="btn gh" href="PupilTest.dc.html">Review my answers</a></div></div></main>')
     write('PupilTestDone', 'Termy Test handed in', '', pup_shell('PUPIL VIEW', 'Fatima Abubakar', 'JSS 1A', 'PupilTest.dc.html', 'Back to the test', main), '')
 
+# ---------------- operations: transport and stores ----------------
+BUSES = [('Route 1', 'Ikeja and Allen', 'Mr Kunle Alabi', 'LSD 214 XA', 30, 28, ['Allen Avenue', 'Opebi', 'Ikeja Under Bridge']), ('Route 2', 'Maryland and Ojota', 'Mr Sule Garba', 'KJA 908 BZ', 26, 24, ['Maryland', 'Anthony', 'Ojota']), ('Route 3', 'Agidingbi and Ogba', 'Mr Peter Etim', 'EKY 553 CD', 22, 19, ['Agidingbi', 'Ogba', 'Ojodu Berger'])]
+def tlink(label, href, on=False): return '<a class="tab%s" href="%s.dc.html">%s</a>' % (' on' if on else '', href, label)
+def bus_card(i):
+    n, area, drv, pl, seats, tot, stops = BUSES[i]
+    return ('<a class="c" href="ABusRoute.dc.html" style="display:flex;flex-direction:column;gap:10px;padding:22px;text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">' + n.upper() + '</span><span class="tag t-gs">On time</span></div>'
+            '<div style="font:800 24px/28px \'DM Sans\',sans-serif;letter-spacing:-.03em">' + area + '</div><span class="sub">' + drv + ' &middot; ' + pl + '</span><div class="bar"><i style="width:%d%%"></i></div><div style="display:flex;justify-content:space-between" class="sub"><span>%d riders</span><span>%d seats</span></div><span class="sub">Stops: %s</span></a>' % (round(100.0 * tot / seats), tot, seats, ', '.join(stops)))
+def buses():
+    body = ('<div class="g rise" style="flex:none;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px">'
+      + kpi('RIDERS', '71', 'on 3 routes', 'bl', icon='swap', style='grid-column:span 4') + kpi('BUSES', '3', '78 seats in all', icon='check', style='grid-column:span 4') + kpi('RUNNING LATE', 'None', 'all buses on time', 'nv2', icon='clock', style='grid-column:span 4') + '</div>'
+      '<div class="g" style="flex:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">' + ''.join(bus_card(i) for i in range(3)) + '</div>'
+      '<div class="g" style="flex:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:28px"><div class="c" style="padding:22px;display:flex;flex-direction:column;gap:10px"><b style="font-size:17px">Running late?</b><span style="line-height:24px">Open a route, tell parents how late the bus is, and parents who opted in get a message. Everyone else sees it in their parent page.</span><div><a class="btn" href="ABusRoute.dc.html">Open Route 1</a></div></div>'
+      '<a class="c" href="AExpenses.dc.html" style="padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit"><b style="font-size:17px">Bus costs</b><span style="line-height:24px">Fuel and repairs are recorded under Expenses. Fuel in November: &#8358;38,000.</span><span class="tl">Open expenses &rarr;</span></a></div>')
+    screen('ABus', 'admin', 'ABus', 'OPERATIONS <i>/</i> TUE 17/11/2026', 'Transport', '<a class="btn gh" href="AExpenses.dc.html">Bus costs</a><a class="btn" href="ABusRoute.dc.html">' + ic('swap', 16) + 'Open Route 1</a>', body, css=OPS_CSS)
+OPS_CSS = '.main{overflow-y:auto!important;gap:18px!important;padding:24px 36px 8px!important}.main>*{flex:none}'
+def bus_route():
+    n, area, drv, pl, seats, tot, stops = BUSES[0]
+    riders = [i for i in range(26) if i % 5 != 4 and i % 3 == 0]
+    st = ''
+    for k, sname in enumerate(stops):
+        ps = [i for i in riders if (i // 3) % 3 == k]
+        rows = ''.join('<div class="tr" role="row" style="--cols:minmax(0,1fr) 110px"><div class="pp">%s<b>%s</b></div><span>%s</span></div>' % (av(PUPILS[i]), PUPILS[i], '<span class="tag t-ys">Not yet</span>' if i % 7 == 2 else '<span class="tag t-gs">On bus</span>') for i in ps) or '<div class="tr" style="--cols:1fr"><span class="sub">No JSS 1A riders at this stop.</span></div>'
+        st += '<div class="card" style="padding:0"><div class="ch"><b>Stop %d &middot; %s</b><span class="tag t-n">%d</span></div><div class="tb">%s</div></div>' % (k + 1, sname, len(ps), rows)
+    body = ('<div class="g" style="flex:none;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px">'
+      '<div class="c" style="grid-column:span 5;padding:22px;display:flex;flex-direction:column;gap:12px"><span class="lb">DRIVER</span><b style="font-size:20px">' + drv + '</b><span class="sub">' + pl + ' &middot; ' + str(seats) + ' seats &middot; 0803 555 0141</span><div style="display:flex;gap:8px"><a class="btn" href="tel:08035550141">' + ic('phone', 16) + 'Call driver</a></div></div>'
+      '<div class="c" style="grid-column:span 7;padding:22px;display:flex;flex-direction:column;gap:12px"><span class="lb">RUNNING LATE?</span><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gh" href="AParents.dc.html">10 min</a><a class="btn gh" href="AParents.dc.html">20 min</a><a class="btn gh" href="AParents.dc.html">30 min</a><a class="btn" href="ABus.dc.html">On time</a></div><span class="sub">Picking a time tells parents who opted in. Everyone else sees it in their parent page.</span></div></div>'
+      '<div style="display:flex;gap:12px;align-items:center;flex:none"><div class="tabs">' + tlink('Morning', 'ABusRoute', True) + tlink('Afternoon', 'ABusRoute') + '</div><span class="sub">8 of 9 JSS 1A riders on the bus</span></div>'
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:28px;align-items:start">' + st + '</div>')
+    screen('ABusRoute', 'admin', 'ABus', crumb(('Transport', 'ABus'), n), area, '<a class="btn gh" href="ABus.dc.html">All routes</a><a class="btn" href="AParents.dc.html">' + ic('msg', 16) + 'Tell parents</a>', body, css=OPS_CSS)
+STORE = [('Chalk', 'boxes', 'Teaching', 12, 6), ('Exercise books', 'packs', 'Teaching', 9, 10), ('Markers', 'pieces', 'Teaching', 24, 12), ('Class registers', 'books', 'Teaching', 4, 3), ('Printer paper', 'reams', 'Office', 3, 5), ('Toner cartridges', 'pieces', 'Office', 1, 2), ('Mop and bucket sets', 'sets', 'Cleaning', 5, 2), ('Footballs', 'pieces', 'Sports', 3, 2), ('JSS shirts', 'pieces', 'Uniform', 18, 10), ('First aid kits', 'kits', 'Health', 2, 2)]
+def stores():
+    low = [x for x in STORE if x[3] < x[4]]
+    cols = 'minmax(0,1.4fr) 110px 100px 100px 90px'
+    rows = hdr(cols, ['ITEM', 'GROUP', '>IN STORE', '>MINIMUM', '']) + ''.join('<div class="tr" role="row" style="--cols:%s"><a class="nm" href="AStoreItem.dc.html"><b>%s</b></a><span>%s</span><span class="n"><b>%d</b> %s</span><span class="n">%d</span><span>%s</span></div>' % (cols, x[0], x[2], x[3], x[1], x[4], '<span class="tag t-rs">Low</span>' if x[3] < x[4] else '') for x in STORE)
+    reo = ''.join('<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #e6ebf7"><div><b>%s</b><div class="sub">Have %d, keep at least %d</div></div><span class="tag t-ys">Buy %d</span></div>' % (x[0], x[3], x[4], x[4] * 2 - x[3]) for x in low)
+    body = ('<div class="g" style="flex:none;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px">'
+      + kpi('ITEMS', '10', 'in the store', 'bl', icon='file', style='grid-column:span 4') + kpi('RUNNING LOW', '3', 'below the minimum', 'nv2', icon='alert', style='grid-column:span 4') + kpi('GIVEN OUT IN NOVEMBER', '41', 'across 9 items', icon='check', style='grid-column:span 4') + '</div>'
+      '<div class="g" style="flex:none;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-bottom:28px;align-items:start"><div class="card" style="grid-column:span 8;padding:0"><div class="ch"><b>Everything in the store</b><div class="tabs" style="margin:0">' + tlink('All items', 'AStore', True) + tlink('Running low', 'AStore') + '</div></div><div class="tb">' + rows + '</div></div>'
+      '<div class="card" style="grid-column:span 4;padding:20px;display:flex;flex-direction:column;gap:6px"><b style="font-size:17px">Reorder list</b><span class="sub">Suggested amounts bring each item back to twice its minimum.</span>' + reo + '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px"><a class="btn" href="AExpenses.dc.html">Record the purchase</a><a class="btn gh" href="AStore.dc.html">Send to the bursar</a></div></div></div>')
+    screen('AStore', 'admin', 'AStore', 'OPERATIONS <i>/</i> STORE ROOM', 'Stores', '<a class="btn gh" href="AExpenses.dc.html">Buying is under Expenses</a><a class="btn" href="AStoreItem.dc.html">' + ic('uplus', 16) + 'Add an item</a>', body, css=OPS_CSS)
+def store_item():
+    x = STORE[1]
+    log = [('17/11', 'Given out', '-3', 'Science lab'), ('10/11', 'Given out', '-4', 'Mrs Okonkwo (JSS 1A)'), ('03/11', 'Restocked', '+13', 'Bursar')]
+    rows = ''.join('<div class="tr" role="row" style="--cols:90px minmax(0,1fr) minmax(0,1fr) 70px"><span class="q">%s</span><b>%s</b><span>%s</span><b class="n" style="color:%s">%s</b></div>' % (d, a, w, '#b3261e' if q.startswith('-') else '#0a7a4b', q) for d, a, q, w in log)
+    chips = ''.join(tlink(w, 'AStoreItem', w == 'Science lab') for w in ['Admin office', 'Mrs Okonkwo (JSS 1A)', 'Science lab', 'Sports field', 'Kitchen'])
+    body = ('<div class="g" style="flex:none;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start">'
+      '<div class="c" style="grid-column:span 5;padding:24px;display:flex;flex-direction:column;gap:12px"><span class="lb">IN THE STORE</span><div class="big x">%d <span style="font-size:20px">%s</span></div><div class="bar r1"><i style="width:45%%"></i></div><span class="sub">Below the minimum of %d. Time to buy.</span><a class="btn" href="AStore.dc.html" style="align-self:flex-start">See the reorder list</a></div>' % (x[3], x[1], x[4]) +
+      '<div class="card" style="grid-column:span 7;padding:22px;display:flex;flex-direction:column;gap:14px"><b style="font-size:17px">Give out or add stock</b><div class="lb">GIVE OUT TO</div><div class="tabs" style="margin:0;flex-wrap:wrap">' + chips + '</div><div style="display:flex;gap:10px"><a class="btn" href="AStore.dc.html">Give out 3</a><a class="btn gh" href="AStore.dc.html">Add 3 to stock</a></div></div></div>'
+      '<div class="card" style="padding:0;margin-bottom:28px"><div class="ch"><b>Recent movements</b></div><div class="tb">' + rows + '</div></div>')
+    screen('AStoreItem', 'admin', 'AStore', crumb(('Stores', 'AStore'), x[0]), x[0], '<a class="btn gh" href="AStore.dc.html">All items</a>', body, css=OPS_CSS)
+
 # ---------------- expenses and ID cards ----------------
 EXP = [('Electricity bill, October', 'Utilities', '12/11', 185000, 1), ('Fix 3 broken windows, block B', 'Repairs', '10/11', 64000, 1), ('Chalk, markers and registers', 'Supplies', '05/11', 42500, 1), ('Fuel for the school bus', 'Transport', '03/11', 38000, 0), ('Inter-house sports refreshments', 'Events', '14/11', 95000, 1)]
 def expenses():
@@ -387,4 +438,4 @@ def build_money():
     fees_admin()
     statement('AFee', 'admin', 'AFees', 'AFees')
     statement('TFee', 'teacher', 'TFees', 'TFees')
-    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test(); pupil_test_done(); parent_paid(); expenses(); cards_admin(); net_home(); net_campus(); net_compare(); insight()
+    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test(); pupil_test_done(); parent_paid(); expenses(); buses(); bus_route(); stores(); store_item(); cards_admin(); net_home(); net_campus(); net_compare(); insight()
