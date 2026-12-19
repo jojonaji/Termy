@@ -106,6 +106,9 @@ CSS = r'''
 .rc .ft{display:flex;justify-content:space-between;align-items:center;border-top:.5mm solid var(--ink);padding-top:2.2mm;font-size:7.6pt}
 .rc .ft b{font-family:'DM Sans',sans-serif}
 .rc .ft .id{font-family:'Space Grotesk',monospace;color:var(--mute);font-size:7pt;letter-spacing:.08em}
+/* watermark: school logo, faint, behind everything */
+.rc .wm{position:absolute;left:50%;top:46%;width:132mm;height:132mm;transform:translate(-50%,-50%);opacity:.055;z-index:0;pointer-events:none}
+.rc>*:not(.wm){position:relative;z-index:1}
 @media print{.rcpage{background:#fff}.rc{margin:0}}
 '''
 
@@ -114,6 +117,9 @@ def dots(n):
 
 def crest():
     return '<svg width="42" height="42" viewBox="0 0 48 48" aria-label="Model College logo" style="display:block;flex:none"><path d="M4 44V24A20 20 0 0 1 24 4H44V44Z" fill="#0a7a4b"/><circle cx="33" cy="33" r="9" fill="#efbc2c"/></svg>'
+
+def watermark():
+    return '<svg class="wm" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 44V24A20 20 0 0 1 24 4H44V44Z" fill="#0a7a4b"/><circle cx="33" cy="33" r="9" fill="#efbc2c"/></svg>'
 
 def card_html(house='Emerald'):
     tots = [r[1] + r[2] + r[3] for r in ROWS]
@@ -127,7 +133,7 @@ def card_html(house='Emerald'):
                  % (r[0], r[1], r[2], r[3], t, gg, gg, gg, r[4], r[5], r[6]))
     traits = ''.join('<div class="tr2"><span>%s</span>%s</div>' % (n, dots(v)) for n, v in TRAITS)
     scale = ''.join('<span class="gd g%s">%s</span><span><b>%s</b> &nbsp;%s</span>' % (a, a, b, c) for a, b, c in SCALE)
-    html = ('<div class="rc">'
+    html = ('<div class="rc">' + watermark() +
       '<div class="hd"><div class="brand">' + crest() + '<div><div class="sch">Model College, Ikeja</div><div class="addr">Ikeja, Lagos State &middot; Learning for life</div></div></div>'
       '<div class="ttl"><div class="t">Termly report card</div><div class="s">First term &middot; 2026/2027 &middot; JSS 1A</div></div></div>'
       '<div class="top"><div class="photo">Pupil<br>photo</div>'
