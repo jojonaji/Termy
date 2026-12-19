@@ -63,4 +63,16 @@ for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
     if j > -1 and 'href="ACards.dc.html"' not in nav:
         nav = nav[:j] + '<a class="nv" href="ACards.dc.html">%s%s</a>' % (sq('users', 't'), 'ID cards') + nav[j:]
     open(f, 'w').write(s[:a] + nav + s[z:]); q += 1
-print('nav updated in', n, 'boards;', 'online test link in', m, '; expenses and cards in', q)
+# insight after statistics
+r_ = 0
+for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
+    s = open(f).read()
+    a = s.find('<nav class="side"')
+    if a < 0: continue
+    z = s.index('</nav>', a)
+    nav = s[a:z]
+    if 'href="AStats.dc.html"' not in nav or 'href="AInsight.dc.html"' in nav or 'href="AdminHome.dc.html"' not in nav: continue
+    k = nav.index('</a>', nav.index('href="AStats.dc.html"')) + 4
+    nav = nav[:k] + '<a class="nv" href="AInsight.dc.html">%s%s</a>' % (sq('alert', 't'), 'Insight Pro') + nav[k:]
+    open(f, 'w').write(s[:a] + nav + s[z:]); r_ += 1
+print('nav updated in', n, 'boards;', 'online test link in', m, '; expenses and cards in', q, '; insight in', r_)

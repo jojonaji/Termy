@@ -186,3 +186,12 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Checked in desktop Chromium: all four routes, metric switch, add a campus and its setting-up page, no page errors; `mobileapp/test.js` clean. Not checked on a real phone.
 - Limits: demo numbers only; no real owner login or multi-school data; "Open as admin" and "Message" are demo messages; campus fees use the one flat fee.
 - Not built yet: direct .xlsx import for staff pay, a real backend, hooking the network view to HQ.
+
+## 19/12/2026: Insight Pro (early warnings)
+
+- Jojo ranked the next options "A<D<B<C" and, asked which end comes first, chose A: Insight Pro (N100 per pupil). The other options stay queued: Operations pack, Backend plan, Polish and fixes.
+- **Mobile app**: Admin More, Insight Pro (18 classes with high and watch counts; only JSS 1A opens, it has the pupil names) and Teacher More, Class insight. The class page shows pupils to check, attendance and average score against last term, "does attendance matter here" (average score by attendance band, worked out from the same data), subjects this term against last, and a High / Watch / Watchlist list. A pupil page shows why they were flagged, last term against this term, and actions: message the parent (only if they opted in to Parent Connect), watchlist, mark as followed up.
+- **Rules** (plain, shown to the user): attendance under 85%, attendance down 8 points or more, average score under 50, average score down 10 points or more, more than half of fees owed. Score 4 or more is High, 2 to 3 is Watch.
+- **Desktop boards**: AInsight and AInsightPupil (same numbers as the mobile app), "Insight Pro" nav link added in place. Mobile boards rebuilt (62). Site: 53 web-app screens, 0 bad links.
+- Checked in desktop Chromium: admin and teacher routes, filters, pupil page, message with opt-in check, watchlist, no page errors; `mobileapp/test.js` clean. Not checked on a real phone.
+- Limits: the numbers come from a fixed formula, not real marks; last-term values are invented; the class average here (66) and attendance (93.1%) are close to, not identical with, the Class stats page; other classes show made-up counts.

@@ -529,10 +529,10 @@
       "page": "mobile-app"
     },
     "mobile/m-a-more.dc.html": {
-      "x": 3290,
-      "y": 17941,
+      "x": 470,
+      "y": 20813,
       "w": 390,
-      "h": 1535,
+      "h": 1599,
       "title": "Mobile: Admin: More",
       "page": "mobile-app"
     },
@@ -644,7 +644,7 @@
       "x": 0,
       "y": 1940,
       "w": 390,
-      "h": 1362,
+      "h": 1426,
       "title": "Mobile: Teacher: Today",
       "page": "mobile-app"
     },
@@ -652,7 +652,7 @@
       "x": 1410,
       "y": 5761,
       "w": 390,
-      "h": 912,
+      "h": 976,
       "title": "Mobile: Teacher: More",
       "page": "mobile-app"
     },
@@ -728,7 +728,7 @@
       "title": "Nourico-style icon set (draft)"
     },
     "mobile/m-t-fees.dc.html": {
-      "x": 0,
+      "x": 940,
       "y": 8129,
       "w": 390,
       "h": 2637,
@@ -736,7 +736,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-fee.dc.html": {
-      "x": 470,
+      "x": 1410,
       "y": 8129,
       "w": 390,
       "h": 865,
@@ -752,8 +752,8 @@
       "page": "mobile-app"
     },
     "mobile/m-a-fee.dc.html": {
-      "x": 2820,
-      "y": 17941,
+      "x": 0,
+      "y": 20813,
       "w": 390,
       "h": 865,
       "title": "Mobile: Admin: Pupil fee",
@@ -768,23 +768,23 @@
       "page": "mobile-app"
     },
     "mobile/m-t-hw.dc.html": {
-      "x": 3290,
-      "y": 5761,
+      "x": 0,
+      "y": 8129,
       "w": 390,
       "h": 844,
       "title": "Mobile: Teacher: Homework",
       "page": "mobile-app"
     },
     "mobile/m-t-hwone.dc.html": {
-      "x": 3760,
-      "y": 5761,
+      "x": 470,
+      "y": 8129,
       "w": 390,
       "h": 2168,
       "title": "Mobile: Teacher: Homework detail",
       "page": "mobile-app"
     },
     "mobile/m-a-parents.dc.html": {
-      "x": 1410,
+      "x": 2820,
       "y": 17941,
       "w": 390,
       "h": 2672,
@@ -792,7 +792,7 @@
       "page": "mobile-app"
     },
     "mobile/m-a-adm.dc.html": {
-      "x": 1880,
+      "x": 3290,
       "y": 17941,
       "w": 390,
       "h": 1132,
@@ -800,7 +800,7 @@
       "page": "mobile-app"
     },
     "mobile/m-a-applicant.dc.html": {
-      "x": 2350,
+      "x": 3760,
       "y": 17941,
       "w": 390,
       "h": 844,
@@ -957,7 +957,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-cbt.dc.html": {
-      "x": 1880,
+      "x": 2820,
       "y": 5761,
       "w": 390,
       "h": 1141,
@@ -965,7 +965,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-cbtres.dc.html": {
-      "x": 2350,
+      "x": 3290,
       "y": 5761,
       "w": 390,
       "h": 2168,
@@ -973,7 +973,7 @@
       "page": "mobile-app"
     },
     "mobile/m-t-cbtmark.dc.html": {
-      "x": 2820,
+      "x": 3760,
       "y": 5761,
       "w": 390,
       "h": 1432,
@@ -1059,7 +1059,7 @@
     },
     "mobile/m-n-home.dc.html": {
       "x": 0,
-      "y": 21313,
+      "y": 23112,
       "w": 390,
       "h": 1220,
       "title": "Mobile: Network: Home",
@@ -1067,7 +1067,7 @@
     },
     "mobile/m-n-campus.dc.html": {
       "x": 470,
-      "y": 21313,
+      "y": 23112,
       "w": 390,
       "h": 1034,
       "title": "Mobile: Network: One campus",
@@ -1075,7 +1075,7 @@
     },
     "mobile/m-n-compare.dc.html": {
       "x": 940,
-      "y": 21313,
+      "y": 23112,
       "w": 390,
       "h": 844,
       "title": "Mobile: Network: Compare",
@@ -1083,10 +1083,68 @@
     },
     "mobile/m-n-more.dc.html": {
       "x": 1410,
-      "y": 21313,
+      "y": 23112,
       "w": 390,
       "h": 844,
       "title": "Mobile: Network: Campuses",
+      "page": "mobile-app"
+    },
+    "AInsight.dc.html": {
+      "x": 1446,
+      "y": 13884,
+      "w": 1366,
+      "h": 768,
+      "title": "Admin: Insight Pro",
+      "page": "web-app",
+      "is_interactive": false
+    },
+    "AInsightPupil.dc.html": {
+      "x": 2892,
+      "y": 13884,
+      "w": 1366,
+      "h": 768,
+      "title": "Admin: Insight, one pupil",
+      "page": "web-app",
+      "is_interactive": false
+    },
+    "mobile/m-t-insight.dc.html": {
+      "x": 1880,
+      "y": 5761,
+      "w": 390,
+      "h": 1951,
+      "title": "Mobile: Teacher: Class insight",
+      "page": "mobile-app"
+    },
+    "mobile/m-t-risk.dc.html": {
+      "x": 2350,
+      "y": 5761,
+      "w": 390,
+      "h": 1057,
+      "title": "Mobile: Teacher: Insight, one pupil",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-insight.dc.html": {
+      "x": 1410,
+      "y": 17941,
+      "w": 390,
+      "h": 1619,
+      "title": "Mobile: Admin: Insight Pro",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-insightc.dc.html": {
+      "x": 1880,
+      "y": 17941,
+      "w": 390,
+      "h": 1951,
+      "title": "Mobile: Admin: Insight, JSS 1A",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-risk.dc.html": {
+      "x": 2350,
+      "y": 17941,
+      "w": 390,
+      "h": 1057,
+      "title": "Mobile: Admin: Insight, one pupil",
       "page": "mobile-app"
     }
   },
@@ -1258,7 +1316,7 @@
       "kind": "title1",
       "text": "Mobile app: network owner",
       "x": 0,
-      "y": 21013,
+      "y": 22812,
       "w": 240,
       "maxW": 4150,
       "page": "mobile-app"
@@ -1393,7 +1451,14 @@
     "mobile/m-n-home.dc.html",
     "mobile/m-n-campus.dc.html",
     "mobile/m-n-compare.dc.html",
-    "mobile/m-n-more.dc.html"
+    "mobile/m-n-more.dc.html",
+    "AInsight.dc.html",
+    "AInsightPupil.dc.html",
+    "mobile/m-t-insight.dc.html",
+    "mobile/m-t-risk.dc.html",
+    "mobile/m-a-insight.dc.html",
+    "mobile/m-a-insightc.dc.html",
+    "mobile/m-a-risk.dc.html"
   ],
   "pages": [
     {

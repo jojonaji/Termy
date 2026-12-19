@@ -316,8 +316,55 @@ def net_compare():
       + '</div>')
     screen('NCompare', 'net', 'NCompare', 'NETWORK <i>/</i> SIDE BY SIDE', 'Compare campuses', '<a class="btn gh" href="NHome.dc.html">Back</a>', body)
 
+# ---------------- insight pro ----------------
+def in_d(i):
+    ov = {12: -18, 25: -16, 6: -14, 3: -4, 18: -6}
+    att = min(99, max(68, 102 - ((i * 7) % 11) - (12 if i % 6 == 0 else 0) - (10 if i % 11 == 3 else 0)))
+    pa = min(99, att + ((i * 5) % 7) - 2 + (9 if i % 9 == 0 else 0) + (6 if i % 13 == 0 else 0))
+    sc = max(24, min(94, int(round(49 + (att - 70) * .85 + ((i * 13) % 17) - 8 + ov.get(i, 0)))))
+    ps = max(24, min(94, sc + ((i * 3) % 9) - 3 + (14 if i % 8 == 0 else 0)))
+    owed = bal(i) > FEE_TOT / 2
+    why = []; risk = 0
+    if att < 85: risk += 2; why.append('Attendance is %d%%, below the 85%% line.' % att)
+    if pa - att >= 8: risk += 1; why.append('Attendance fell %d points since last term.' % (pa - att))
+    if sc < 50: risk += 2; why.append('Average score is %d, below 50.' % sc)
+    if ps - sc >= 10: risk += 2; why.append('Average score dropped %d points since last term.' % (ps - sc))
+    if owed: risk += 1; why.append('More than half of the term fees are still owed.')
+    return dict(att=att, pa=pa, sc=sc, ps=ps, risk=risk, lvl='High' if risk >= 4 else ('Watch' if risk >= 2 else 'OK'), why=why)
+def insight():
+    D = [in_d(i) for i in range(len(PUPILS))]
+    hi = sum(1 for d in D if d['lvl'] == 'High'); wa = sum(1 for d in D if d['lvl'] == 'Watch')
+    bands = []
+    for n, lo, hi_ in [('95% and above', 95, 101), ('90 to 94%', 90, 95), ('85 to 89%', 85, 90), ('Below 85%', 0, 85)]:
+        L = [d for d in D if lo <= d['att'] < hi_]
+        bands.append((n, len(L), int(round(sum(d['sc'] for d in L) / float(len(L)))) if L else 0))
+    mx = max(b[2] for b in bands)
+    bars = ''.join('<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:150px;font-weight:600">%s (%d)</span><div class="bar %s" style="flex:1;margin:0"><i style="width:%d%%"></i></div><b style="width:40px;text-align:right">%d</b></div>' % (n, c, 'r1' if a < 55 else '', round(100.0 * a / mx), a) for n, c, a in bands)
+    order = sorted([i for i in range(len(PUPILS)) if D[i]['lvl'] != 'OK'], key=lambda i: -D[i]['risk'])
+    rows = ''.join('<div class="tr" role="row" style="--cols:minmax(0,1fr) 60px 70px 90px"><div class="pp">%s<span>%s<span class="sub" style="display:block">%s</span></span></div><span class="n">%d%%</span><span class="n">%d</span><span class="n"><span class="tag %s">%s</span></span></div>' % (av(PUPILS[i]), PUPILS[i], D[i]['why'][0], D[i]['att'], D[i]['sc'], 't-r' if D[i]['lvl'] == 'High' else 't-ys', D[i]['lvl']) for i in order)
+    subj = ''.join('<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:150px;font-weight:600">%s</span><div class="bar %s" style="flex:1;margin:0"><i style="width:%d%%"></i></div><b style="width:70px;text-align:right">%d <span style="color:%s;font-size:12px">%+d</span></b></div>' % (n, 'r1' if d < 0 else '', v, v, '#b3261e' if d < 0 else '#0a7a4b', d) for n, v, d in [('English', 66, 3), ('Mathematics', 58, -4), ('Basic Science', 64, 1), ('Civic Education', 71, 5)])
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('NEED A LOOK', str(hi + wa), '%d high, %d to watch' % (hi, wa), 'bl', icon='alert', style='grid-column:span 3')
+      + kpi('ATTENDANCE', '93.1%', 'down 1.2 on last term', icon='check', style='grid-column:span 3')
+      + kpi('AVERAGE SCORE', '66', 'down 2 on last term', 'nv2', icon='grade', style='grid-column:span 3')
+      + kpi('WATCHLIST', '1', 'pupils you follow', icon='users', style='grid-column:span 3')
+      + '<div class="card" style="grid-column:span 7;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>Pupils to check first</b><div class="tabs" style="margin:0">' + tab('All', hi + wa, True) + tab('High', hi) + tab('Watch', wa) + '</div></div><div class="scr" style="flex:1"><div class="tb">' + rows + '</div></div></div>'
+      '<div style="grid-column:span 5;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto"><div class="card" style="padding:14px 18px"><b>Does attendance matter here?</b><div class="sub">Average score by attendance band</div>' + bars + '</div><div class="card" style="padding:14px 18px"><b>Subjects, this term against last</b>' + subj + '</div></div></div>')
+    screen('AInsight', 'admin', 'AInsight', 'INSIGHT PRO <i>/</i> JSS 1A', 'Early warnings', '<a class="btn" href="AInsightPupil.dc.html">Open first pupil</a>', body)
+    i = order[0]; d = D[i]
+    why = ''.join('<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7"><span class="tag %s">!</span><span>%s</span></div>' % ('t-r' if d['lvl'] == 'High' else 't-ys', w) for w in d['why'])
+    cmp_ = ''.join('<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:90px;font-weight:600">%s</span><div class="bar %s" style="flex:1;margin:0"><i style="width:%d%%"></i></div><b style="width:50px;text-align:right">%d</b></div>' % (l, 'r1' if r else '', v, v) for l, v, r in [('Last term', d['pa'], 0), ('This term', d['att'], d['att'] < d['pa'])])
+    acts = '<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font-size:16px">What you can do</b><span class="btn" style="pointer-events:none">' + ic('msg', 16) + 'Message the parent</span><span class="btn gh" style="pointer-events:none">Add to watchlist</span><span class="btn gh" style="pointer-events:none">Mark as followed up</span><span class="sub">Messages only go to parents who opted in (Parent Connect).</span></div>'
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('ATTENDANCE', '%d%%' % d['att'], 'last term %d%%' % d['pa'], 'bl', icon='check', style='grid-column:span 4')
+      + kpi('AVERAGE SCORE', str(d['sc']), 'last term %d' % d['ps'], icon='grade', style='grid-column:span 4')
+      + kpi('RISK', d['lvl'], '%d warning signs' % len(d['why']), 'nv2', icon='alert', style='grid-column:span 4')
+      + '<div class="card" style="grid-column:span 7;padding:0;min-height:0;overflow:auto"><div class="ch"><b>Why this pupil</b></div>' + why + '</div>'
+      '<div style="grid-column:span 5;display:flex;flex-direction:column;gap:14px"><div class="card" style="padding:14px 18px"><b>Attendance, last term against this term</b>' + cmp_ + '</div>' + acts + '</div></div>')
+    screen('AInsightPupil', 'admin', 'AInsight', 'INSIGHT PRO <i>/</i> ' + d['lvl'].upper(), PUPILS[i], '<a class="btn gh" href="AInsight.dc.html">Back</a>', body)
+
 def build_money():
     fees_admin()
     statement('AFee', 'admin', 'AFees', 'AFees')
     statement('TFee', 'teacher', 'TFees', 'TFees')
-    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test(); expenses(); cards_admin(); net_home(); net_campus(); net_compare()
+    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test(); expenses(); cards_admin(); net_home(); net_campus(); net_compare(); insight()

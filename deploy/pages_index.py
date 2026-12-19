@@ -14,7 +14,7 @@ sections = [
  ('Teacher web app', ['TeacherHome', 'Attendance', 'TGrades', 'TExams', 'TExamEditor', 'TExamPrint', 'TTimetable', 'TStats',
                       'TPupils', 'TPupil', 'PupilProfile', 'TReports', 'TNotes', 'TProfile', 'THelp', 'TImport', 'THomework', 'TFees', 'TFee', 'TCbt', 'TCbtMark']),
  ('Admin web app', ['AdminHome', 'Absent', 'Classes', 'ClassList', 'AClass', 'ATeachers', 'ATeacher', 'AStats',
-                    'ATakeover', 'History', 'Import', 'Setup', 'Export', 'ANotes', 'AProfile', 'Help', 'States', 'AFees', 'AFee', 'AParents', 'AAdmissions', 'AStaffPay', 'AStaffImport', 'AExpenses', 'ACards']),
+                    'ATakeover', 'History', 'Import', 'Setup', 'Export', 'ANotes', 'AProfile', 'Help', 'States', 'AFees', 'AFee', 'AParents', 'AAdmissions', 'AStaffPay', 'AStaffImport', 'AExpenses', 'ACards', 'AInsight', 'AInsightPupil']),
  ('Parent web page', ['ParentPage']),
  ('Pupil web page', ['PupilTest']),
  ('Network (owner) web app', ['NHome', 'NCampus', 'NCompare']),
