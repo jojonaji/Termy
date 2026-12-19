@@ -245,8 +245,28 @@ def pupil_test():
       '<main class="main" style="padding:22px 120px;gap:16px"><div class="hd"><div><div class="eb">ENGLISH &middot; JSS 1A &middot; QUESTION 2 OF 5</div><h1 class="t">English first term exam</h1></div><div class="acts"><span class="tag t-ys" style="font-size:16px;padding:8px 14px">23:41 left</span></div></div>'
       '<div class="bar g1" style="margin:0"><i style="width:40%"></i></div>'
       '<div class="card" style="padding:26px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:10px;align-items:center"><span class="tag t-b">OBJECTIVE</span><span class="sub">2 marks</span></div><div style="font-size:22px;font-weight:700">Which of these is a proper noun?</div><div style="display:grid;gap:10px">' + opts + '</div></div>'
-      '<div style="display:flex;gap:12px;justify-content:space-between"><span class="btn gh" style="pointer-events:none">Back</span><span class="btn" style="pointer-events:none">Next</span></div></main></div>')
+      '<div style="display:flex;gap:12px;justify-content:space-between"><span class="btn gh" style="pointer-events:none">Leave preview</span><span class="btn" style="pointer-events:none">Hand in test</span></div></main></div>')
     write('PupilTest', 'Termy Pupil test', '', inner, '')
+
+def pup_shell(chip, who, sub, back, label, main):
+    return ('<div class="app"><div class="top"><div style="display:flex;align-items:center;gap:16px"><a href="' + back + '" aria-label="' + label + '" style="display:block"><img src="' + LOGO + '" alt="Termy" style="height:30px;width:auto;display:block"></a><span style="width:2px;height:26px;background:#d9e0f2"></span><div style="display:flex;align-items:center;gap:10px">' + SCHOOL + '<span class="sch">Model College, Ikeja</span></div></div><div style="display:flex;align-items:center;gap:12px"><span class="chip gold">' + chip + '</span><span class="who"><b>' + who + '</b><span>' + sub + '</span></span></div></div>' + main + '</div>')
+
+def parent_paid():
+    i = 2; b = bal(i)
+    paid_now = 20000
+    rows = ''.join('<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e6ebf7"><span>%s</span><b>%s</b></div>' % (a, v) for a, v in [('Pupil', 'Fatima Abubakar, JSS 1A'), ('Paid by', 'Mrs Abubakar'), ('Method', 'Paystack (card)'), ('Reference', 'PSK4126'), ('Date', 'Tue 17/11/2026, 09:12')])
+    main = ('<main class="main" style="padding:30px 60px;gap:18px;overflow-y:auto"><div class="hd"><div><div class="eb">PAYMENT RECEIVED</div><h1 class="t">Thank you, Mrs Abubakar</h1></div><div class="acts"><a class="btn gh" href="ParentPage.dc.html">Back to Fatima&rsquo;s page</a></div></div>'
+      '<div class="g" style="flex:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start">'
+      '<div class="card" style="padding:26px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">AMOUNT PAID</span><span class="tag t-gs">PAID</span></div><div class="big x">' + naira(paid_now) + '</div><span class="sub">Left to pay: ' + naira(b - paid_now) + ' of ' + naira(FEE_TOT) + '. You can pay the rest any time.</span>' + rows + '<div style="display:flex;gap:10px;margin-top:10px"><a class="btn" href="ParentPage.dc.html">Done</a><a class="btn gh" href="ParentPage.dc.html">Print receipt</a></div></div>'
+      '<div class="card" style="padding:26px;display:flex;flex-direction:column;gap:10px"><b style="font-size:17px">What happens next</b><div style="display:flex;gap:12px;align-items:flex-start">' + sq('tick', 'gr', 15) + '<span style="line-height:22px">The school sees this payment straight away. The fee balance on Fatima&rsquo;s page is updated.</span></div><div style="display:flex;gap:12px;align-items:flex-start">' + sq('msg', 't', 15) + '<span style="line-height:22px">A receipt is sent to you by WhatsApp, because you switched on messages.</span></div><span class="sub" style="margin-top:8px">Demo: Paystack is not connected yet, so nothing was charged.</span></div></div></main>')
+    write('ParentPaid', 'Termy Payment received', '', pup_shell('PARENT VIEW', 'Mrs Abubakar', 'Parent of Fatima, JSS 1A', 'ParentPage.dc.html', 'Back to parent page', main), '')
+
+def pupil_test_done():
+    main = ('<main class="main" style="padding:30px 120px;gap:18px;overflow-y:auto"><div class="hd"><div><div class="eb">ENGLISH &middot; JSS 1A</div><h1 class="t">Test handed in</h1></div><div class="acts"><a class="btn gh" href="TCbtMark.dc.html">See teacher marking</a></div></div>'
+      '<div class="card" style="flex:none;padding:30px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;gap:10px;align-items:center"><span class="tag t-gs">HANDED IN</span><span class="sub">Tue 17/11/2026, 10:42</span></div><div class="big x" style="font-size:44px">Well done, Fatima</div><span style="font-size:16px;line-height:26px">Your answers are saved. The objective questions are marked already. Your teacher marks the written ones and you will see your score on your page.</span>'
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px"><div class="card" style="padding:16px"><span class="lb">OBJECTIVE SO FAR</span><div class="big x">6 / 8</div></div><div class="card" style="padding:16px"><span class="lb">WAITING FOR TEACHER</span><div class="big x">2 questions</div></div><div class="card" style="padding:16px"><span class="lb">TIME USED</span><div class="big x">36 min</div></div></div>'
+      '<div style="display:flex;gap:10px;margin-top:10px"><a class="btn" href="ParentPage.dc.html">Back to my page</a><a class="btn gh" href="PupilTest.dc.html">Review my answers</a></div></div></main>')
+    write('PupilTestDone', 'Termy Test handed in', '', pup_shell('PUPIL VIEW', 'Fatima Abubakar', 'JSS 1A', 'PupilTest.dc.html', 'Back to the test', main), '')
 
 # ---------------- expenses and ID cards ----------------
 EXP = [('Electricity bill, October', 'Utilities', '12/11', 185000, 1), ('Fix 3 broken windows, block B', 'Repairs', '10/11', 64000, 1), ('Chalk, markers and registers', 'Supplies', '05/11', 42500, 1), ('Fuel for the school bus', 'Transport', '03/11', 38000, 0), ('Inter-house sports refreshments', 'Events', '14/11', 95000, 1)]
@@ -367,4 +387,4 @@ def build_money():
     fees_admin()
     statement('AFee', 'admin', 'AFees', 'AFees')
     statement('TFee', 'teacher', 'TFees', 'TFees')
-    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test(); expenses(); cards_admin(); net_home(); net_campus(); net_compare(); insight()
+    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test(); pupil_test_done(); parent_paid(); expenses(); cards_admin(); net_home(); net_campus(); net_compare(); insight()

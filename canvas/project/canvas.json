@@ -529,10 +529,10 @@
       "page": "mobile-app"
     },
     "mobile/m-a-more.dc.html": {
-      "x": 470,
+      "x": 940,
       "y": 20813,
       "w": 390,
-      "h": 1599,
+      "h": 1663,
       "title": "Mobile: Admin: More",
       "page": "mobile-app"
     },
@@ -556,7 +556,7 @@
       "x": 2350,
       "y": 11466,
       "w": 390,
-      "h": 1263,
+      "h": 2235,
       "title": "Mobile: Admin: Statistics",
       "page": "mobile-app"
     },
@@ -752,7 +752,7 @@
       "page": "mobile-app"
     },
     "mobile/m-a-fee.dc.html": {
-      "x": 0,
+      "x": 470,
       "y": 20813,
       "w": 390,
       "h": 865,
@@ -784,7 +784,7 @@
       "page": "mobile-app"
     },
     "mobile/m-a-parents.dc.html": {
-      "x": 2820,
+      "x": 3290,
       "y": 17941,
       "w": 390,
       "h": 2672,
@@ -792,7 +792,7 @@
       "page": "mobile-app"
     },
     "mobile/m-a-adm.dc.html": {
-      "x": 3290,
+      "x": 3760,
       "y": 17941,
       "w": 390,
       "h": 1132,
@@ -800,8 +800,8 @@
       "page": "mobile-app"
     },
     "mobile/m-a-applicant.dc.html": {
-      "x": 3760,
-      "y": 17941,
+      "x": 0,
+      "y": 20813,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Applicant",
@@ -1059,7 +1059,7 @@
     },
     "mobile/m-n-home.dc.html": {
       "x": 0,
-      "y": 23112,
+      "y": 23176,
       "w": 390,
       "h": 1220,
       "title": "Mobile: Network: Home",
@@ -1067,7 +1067,7 @@
     },
     "mobile/m-n-campus.dc.html": {
       "x": 470,
-      "y": 23112,
+      "y": 23176,
       "w": 390,
       "h": 1034,
       "title": "Mobile: Network: One campus",
@@ -1075,7 +1075,7 @@
     },
     "mobile/m-n-compare.dc.html": {
       "x": 940,
-      "y": 23112,
+      "y": 23176,
       "w": 390,
       "h": 844,
       "title": "Mobile: Network: Compare",
@@ -1083,7 +1083,7 @@
     },
     "mobile/m-n-more.dc.html": {
       "x": 1410,
-      "y": 23112,
+      "y": 23176,
       "w": 390,
       "h": 844,
       "title": "Mobile: Network: Campuses",
@@ -1124,7 +1124,7 @@
       "page": "mobile-app"
     },
     "mobile/m-a-insight.dc.html": {
-      "x": 1410,
+      "x": 1880,
       "y": 17941,
       "w": 390,
       "h": 1619,
@@ -1132,7 +1132,7 @@
       "page": "mobile-app"
     },
     "mobile/m-a-insightc.dc.html": {
-      "x": 1880,
+      "x": 2350,
       "y": 17941,
       "w": 390,
       "h": 1951,
@@ -1140,11 +1140,43 @@
       "page": "mobile-app"
     },
     "mobile/m-a-risk.dc.html": {
-      "x": 2350,
+      "x": 2820,
       "y": 17941,
       "w": 390,
       "h": 1057,
       "title": "Mobile: Admin: Insight, one pupil",
+      "page": "mobile-app"
+    },
+    "AGoals.dc.html": {
+      "x": 4338,
+      "y": 13884,
+      "w": 1366,
+      "h": 768,
+      "title": "School goals",
+      "page": "web-app"
+    },
+    "ParentPaid.dc.html": {
+      "x": 1446,
+      "y": 15352,
+      "w": 1366,
+      "h": 768,
+      "title": "Payment received",
+      "page": "web-app"
+    },
+    "PupilTestDone.dc.html": {
+      "x": 1446,
+      "y": 16820,
+      "w": 1366,
+      "h": 768,
+      "title": "Test handed in",
+      "page": "web-app"
+    },
+    "mobile/m-a-goals.dc.html": {
+      "x": 1410,
+      "y": 17941,
+      "w": 390,
+      "h": 1392,
+      "title": "Mobile: Admin: School goals",
       "page": "mobile-app"
     }
   },
@@ -1316,7 +1348,7 @@
       "kind": "title1",
       "text": "Mobile app: network owner",
       "x": 0,
-      "y": 22812,
+      "y": 22876,
       "w": 240,
       "maxW": 4150,
       "page": "mobile-app"
@@ -1458,7 +1490,11 @@
     "mobile/m-t-risk.dc.html",
     "mobile/m-a-insight.dc.html",
     "mobile/m-a-insightc.dc.html",
-    "mobile/m-a-risk.dc.html"
+    "mobile/m-a-risk.dc.html",
+    "AGoals.dc.html",
+    "ParentPaid.dc.html",
+    "PupilTestDone.dc.html",
+    "mobile/m-a-goals.dc.html"
   ],
   "pages": [
     {

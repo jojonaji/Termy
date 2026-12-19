@@ -57,6 +57,7 @@ for(const n of names){
  await p.waitForTimeout(400);await p.evaluate(()=>document.fonts.ready);if(process.env.ACT){for(const sel of process.env.ACT.split('|')){if(sel.startsWith('type:')){const[_,q,v]=sel.split(':');await p.fill(q,v);}else{await p.locator(sel).first().click();}await p.waitForTimeout(120);}await p.waitForTimeout(900);}await p.waitForTimeout(150);
  // overflow check inside .app
  const info=await p.evaluate(()=>{const a=document.querySelector('.app');return a?{sw:a.scrollWidth,sh:a.scrollHeight,over:[...document.querySelectorAll('.main *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>1366.5||r.bottom>768.5}).length}:{}});
+ if(process.env.SCROLLY){await p.evaluate(y=>{const m=document.querySelector('.main');if(m)m.scrollTop=+y;},process.env.SCROLLY);await p.waitForTimeout(300);}
  await p.screenshot({path:shots+'/'+n+(process.env.SUF||'')+'.png'});
  console.log(n,JSON.stringify(info),errs.length?errs:'ok');
  await p.close();}
