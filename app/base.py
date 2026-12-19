@@ -251,7 +251,7 @@ ADMIN_NAV = [('g', 'TODAY'), ('AdminHome', 'School today', 'home', ''), ('Absent
              ('g', 'SET UP'), ('Import', 'Import', 'import', ''), ('Setup', 'Setup', 'gear', ''), ('Help', 'Help', 'help', '')]
 TEACH_NAV = [('g', 'TODAY'), ('TeacherHome', 'Today', 'home', ''), ('Attendance', 'Take register', 'check', ''),
              ('g', 'MY CLASS'), ('TPupils', 'Pupils', 'users', '<span class="ct q">26</span>'), ('TTimetable', 'Timetable', 'cal', ''), ('TStats', 'Class stats', 'chart', ''),
-             ('g', 'MARKS'), ('TGrades', 'Grades', 'grade', ''), ('TReports', 'Report cards', 'card', ''), ('TExams', 'Exam papers', 'file', ''),
+             ('g', 'MARKS'), ('TGrades', 'Grades', 'grade', ''), ('TReports', 'Report cards', 'card', ''), ('TExams', 'Exam papers', 'file', ''), ('TCbt', 'Online test', 'pen', ''),
              ('g', 'HOMEWORK AND FEES'), ('THomework', 'Homework', 'pen', '<span class="ct q">3</span>'), ('TFees', 'Fees', 'card', ''),
              ('g', ''), ('THelp', 'Help', 'help', '')]
 

@@ -149,3 +149,13 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - **Desktop boards**: AStaffPay and AStaffImport (static layouts), "Staff pay" link added in place to the admin boards (`app/inject_money_nav.py`, idempotent). Mobile boards rebuilt (45). Canvas v185, mobile app artifact v31. Site: 43 web-app screens, 0 bad links.
 - Checked in desktop Chromium: real CSV upload (3 of 4 rows matched, 1 skipped), sample statement, record and undo, over-empty amount blocked, no page errors; `mobileapp/test.js` clean.
 - Limits: direct .xlsx import is not built (save as CSV first), names are matched by exact words only, staff and amounts are made-up demo data, records live in memory only, not on a real phone.
+
+## 19/12/2026: Online test (CBT)
+
+- Jojo chose "CBT then boarding". CBT sits on the existing exam paper, so there is one set of questions, not two.
+- **Mobile app**: Teacher More, Online test. Open or close the test, time limit (15, 30, 45, 60 min), shuffle the questions, one try only, show the score at the end. Results list (handed in, to mark, not started), marking screen per pupil, and a pupil screen (pick your name, one question at a time, live countdown, auto hand-in when time is up, hand-in confirm, result screen). Preview as a pupil saves nothing; "Open the pupil screen" saves the result.
+- Objective questions mark themselves from the answer key. Fill-in and theory are marked by the teacher; the score shows "to mark" until they are.
+- **Desktop boards**: TCbt (results and settings), TCbtMark, PupilTest. "Online test" link added after Exam papers on the teacher boards (`app/inject_money_nav.py`, idempotent). Mobile boards rebuilt (49). Site: 46 web-app screens, 0 bad links.
+- Checked in desktop Chromium: open and close, settings, mark theory answers, take the test as a pupil, hand in, one-try lock, timer auto-submit (fast-forwarded clock), no page errors; `mobileapp/test.js` clean. Not checked on a real phone.
+- Limits: demo data only, nothing is sent online yet, no real pupil login or class code check, results live in memory, answers are not saved if the page is closed mid-test.
+- Not built yet: boarding extras (cards and scanning), ID cards and expenses, network console, a real backend.

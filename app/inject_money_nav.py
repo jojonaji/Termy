@@ -36,4 +36,16 @@ for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
         nav = nav[:k] + TEACH + nav[k:]
     else: continue
     open(f, 'w').write(s[:i] + nav + s[j:]); n += 1
-print('nav updated in', n, 'boards')
+# online test link after Exam papers
+m = 0
+for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
+    s = open(f).read()
+    a = s.find('<nav class="side"')
+    if a < 0: continue
+    z = s.index('</nav>', a)
+    nav = s[a:z]
+    if 'href="TExams.dc.html"' not in nav or 'href="TCbt.dc.html"' in nav: continue
+    k = nav.index('</a>', nav.index('href="TExams.dc.html"')) + 4
+    nav = nav[:k] + '<a class="nv" href="TCbt.dc.html">%s%s</a>' % (sq('pen', 't'), 'Online test') + nav[k:]
+    open(f, 'w').write(s[:a] + nav + s[z:]); m += 1
+print('nav updated in', n, 'boards;', 'online test link in', m)

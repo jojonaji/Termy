@@ -207,8 +207,49 @@ def staff_import():
       + '<div class="card" style="grid-column:span 12;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>Check the match</b><span class="tag t-ys">1 already recorded, it will be replaced</span></div><div class="scr" style="flex:1"><div class="tb">' + rows + '</div></div></div></div>')
     screen('AStaffImport', 'admin', 'AStaffPay', 'STAFF PAY <i>/</i> IMPORT', 'Import payments', '<a class="btn gh" href="AStaffPay.dc.html">Back</a><a class="btn" href="AStaffPay.dc.html">Record 5 payments</a>', body)
 
+# ---------------- online test (CBT) ----------------
+CBT_Q = [('o', 'Choose the word that is opposite in meaning to \'ancient\'.', 2), ('o', 'Which of these is a proper noun?', 2), ('f', 'She ____ to school every day.', 2), ('t', 'Write a letter to your friend telling him about your first term at school.', 15), ('t', 'Explain the difference between a simile and a metaphor, with one example each.', 10)]
+def cbt_state(i):
+    """(tag text, tag class, score text) for pupil i: 14 handed in, 9 fully marked, 5 to mark."""
+    if i >= 14: return ('Not started', 't-ys', '-')
+    if i >= 9: return ('3 to mark', 't-k', '4 + ?')
+    return ('Marked', 't-gs', '%d / 31' % (14 + (i * 7) % 11))
+def cbt_teacher():
+    rows = ''.join('<div class="tr" role="row" style="--cols:minmax(0,1fr) 110px 110px"><div class="pp">%s<span>%s</span></div><span class="n">%s</span><span class="n"><span class="tag %s">%s</span></span></div>' % (av(n), n, cbt_state(i)[2], cbt_state(i)[1], cbt_state(i)[0]) for i, n in enumerate(PUPILS))
+    settings = ('<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Test settings</b><span class="tag t-ys">Closed</span></div>'
+        '<label class="fl" style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#5b6670">TIME LIMIT</label>' + seg(['15 min', '30 min', '45 min', '60 min'], '30 min') +
+        ''.join('<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #e6ebf7"><div style="flex:1"><b>%s</b><div class="sub">%s</div></div>%s</div>' % (a, b, sw(True)) for a, b in [('Shuffle the questions', 'Each pupil sees a different order'), ('One try only', 'A pupil cannot start it twice'), ('Show the score at the end', 'Objective marks only. Theory waits for you.')]) +
+        '<span class="btn" style="pointer-events:none;margin-top:4px">Open the test</span><a class="btn gh" href="PupilTest.dc.html">Preview as a pupil</a><span class="sub">Class code JSS1A-ENG. Objective questions mark themselves.</span></div>')
+    body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
+      + kpi('HANDED IN', '14 / 26', 'pupils in JSS 1A', 'bl', icon='check', style='grid-column:span 4')
+      + kpi('TO MARK', '5', 'pupils need theory marks', icon='file', style='grid-column:span 4')
+      + kpi('CLASS AVERAGE', '19.1 / 31', '9 fully marked', 'nv2', icon='chart', style='grid-column:span 4')
+      + '<div class="card" style="grid-column:span 7;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>English first term exam: results</b><div class="tabs" style="margin:0">' + tab('All', 26, True) + tab('To mark', 5) + tab('Not started', 12) + '</div></div><div class="scr" style="flex:1"><div class="tb">' + rows + '</div></div></div>'
+      '<div style="grid-column:span 5;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto">' + settings + '</div></div>')
+    screen('TCbt', 'teacher', 'TCbt', 'MY CLASS <i>/</i> ONLINE TEST', 'Online test', '<a class="btn gh" href="TExams.dc.html">Edit questions</a><a class="btn" href="TCbtMark.dc.html">' + ic('pen', 16) + 'Mark answers</a>', body)
+def cbt_mark():
+    ans = ['A. modern', 'B. Lagos', 'to school', 'Dear Tunde, school has been fun this term and I miss you. We learnt a lot of new words and I made friends.', 'A simile uses like or as. A metaphor says one thing is another.']
+    cards = ''
+    for k, (t, x, m) in enumerate(CBT_Q):
+        tg = {'o': ('OBJECTIVE', 't-b'), 'f': ('FILL IN THE GAP', 't-ys'), 't': ('THEORY', 't-k')}[t]
+        if t == 'o': tail = '<span class="tag t-gs">Right. %d of %d</span>' % (m, m)
+        else: tail = '<label class="sub" style="font-weight:600">Your mark out of %d <input class="in" value="" aria-label="Mark for question %d" style="width:64px;height:40px;text-align:center;padding:0;font-weight:700;margin-left:6px"></label>' % (m, k + 1)
+        cards += '<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:6px;flex-shrink:0"><div style="display:flex;align-items:center;gap:10px"><b style="font-size:18px">Q%d</b><span class="tag %s">%s</span><span class="sub" style="margin-left:auto">%d marks</span></div><div>%s</div><div class="card" style="padding:10px;background:#f4f6fc;box-shadow:none">%s</div>%s</div>' % (k + 1, tg[1], tg[0], m, x, ans[k], tail)
+    side = ('<div style="grid-column:span 4;display:flex;flex-direction:column;gap:14px">' + kpi('SCORE SO FAR', '4 / 31', '3 still to mark', 'bl', icon='grade') + kpi('TIME USED', '21:10', 'of 30 min', icon='clock') +
+        '<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px"><b>Next to mark</b>' + ''.join('<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #e6ebf7">%s<span>%s</span></div>' % (av(PUPILS[i]), PUPILS[i]) for i in range(9, 14)) + '<span class="btn" style="pointer-events:none;margin-top:4px">Save marks</span></div></div>')
+    body = '<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr)"><div style="grid-column:span 8;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto">' + cards + '</div>' + side + '</div>'
+    screen('TCbtMark', 'teacher', 'TCbt', 'ONLINE TEST <i>/</i> MARKING', PUPILS[10], '<a class="btn gh" href="TCbt.dc.html">Back to results</a>', body)
+def pupil_test():
+    opts = ''.join('<div style="display:flex;align-items:center;gap:12px;padding:14px 16px;font-weight:600;border-radius:12px;border:2px solid %s;background:%s"><b style="width:22px">%s</b>%s</div>' % ('#1f3dff' if j == 1 else '#d9e0f2', '#eef1ff' if j == 1 else '#fff', 'ABCD'[j], o) for j, o in enumerate(['city', 'Lagos', 'river', 'school']))
+    inner = ('<div class="app"><div class="top"><div style="display:flex;align-items:center;gap:16px"><a href="TCbt.dc.html" aria-label="Back to teacher view" style="display:block"><img src="' + LOGO + '" alt="Termy" style="height:30px;width:auto;display:block"></a><span style="width:2px;height:26px;background:#d9e0f2"></span><div style="display:flex;align-items:center;gap:10px">' + SCHOOL + '<span class="sch">Model College, Ikeja</span></div></div><div style="display:flex;align-items:center;gap:12px"><span class="chip gold">PUPIL VIEW</span><span class="who"><b>Fatima Abubakar</b><span>JSS 1A</span></span></div></div>'
+      '<main class="main" style="padding:22px 120px;gap:16px"><div class="hd"><div><div class="eb">ENGLISH &middot; JSS 1A &middot; QUESTION 2 OF 5</div><h1 class="t">English first term exam</h1></div><div class="acts"><span class="tag t-ys" style="font-size:16px;padding:8px 14px">23:41 left</span></div></div>'
+      '<div class="bar g1" style="margin:0"><i style="width:40%"></i></div>'
+      '<div class="card" style="padding:26px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:10px;align-items:center"><span class="tag t-b">OBJECTIVE</span><span class="sub">2 marks</span></div><div style="font-size:22px;font-weight:700">Which of these is a proper noun?</div><div style="display:grid;gap:10px">' + opts + '</div></div>'
+      '<div style="display:flex;gap:12px;justify-content:space-between"><span class="btn gh" style="pointer-events:none">Back</span><span class="btn" style="pointer-events:none">Next</span></div></main></div>')
+    write('PupilTest', 'Termy Pupil test', '', inner, '')
+
 def build_money():
     fees_admin()
     statement('AFee', 'admin', 'AFees', 'AFees')
     statement('TFee', 'teacher', 'TFees', 'TFees')
-    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions()
+    staff_pay(); staff_import(); fees_teacher(); parents_admin(); parent_page(); homework(); admissions(); cbt_teacher(); cbt_mark(); pupil_test()
