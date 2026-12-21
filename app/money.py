@@ -36,7 +36,7 @@ TOTC = sum(paid(i) for i in range(len(PUPILS)))
 SCH_EXP, SCH_COL = 118400000, 78400000
 PC = round(100.0 * TOTC / (FEE_TOT * len(PUPILS)))
 
-def tab(label, n, on=False): return '<span class="tab%s" style="pointer-events:none">%s <b>%s</b></span>' % (' on' if on else '', label, n)
+def tab(label, n, on=False): return '<span class="tab%s" style="pointer-events:none">%s%s</span>' % (' on' if on else '', label, (' <b>%s</b>' % n) if str(n) else '')
 def sw(on): return '<span class="sw%s" role="img" aria-label="%s" style="display:inline-block"></span>' % (' on' if on else '', 'On' if on else 'Off')
 def tsw(k):
     """Clickable switch bound to state key k (needs tlogic)."""

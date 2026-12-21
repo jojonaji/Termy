@@ -261,3 +261,6 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 
 ## School goals: smaller stepper buttons
 - The minus and plus buttons on Set your goals went from 52px to 36px (about 30% smaller), with a smaller symbol. They still step the value. Checked in a browser only.
+
+## Month tabs: empty badge removed
+- The month tabs on Expenses and Staff pay drew an empty grey badge (a dash) next to each month. The badge is now left out when there is no count. Checked in a browser only.
