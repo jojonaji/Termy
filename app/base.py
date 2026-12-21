@@ -329,11 +329,21 @@ CHT_JS = ("(function(){if(window.__chtDrag)return;window.__chtDrag=1;var dg=null
  "var k=e.key;if(k==='ArrowLeft'||k==='ArrowDown')i--;else if(k==='ArrowRight'||k==='ArrowUp')i++;else if(k==='Home')i=0;else if(k==='End')i=n-1;else return;"
  "e.preventDefault();set(c,Math.max(0,Math.min(n-1,i)));});})();")
 
+# Keeps typing focus when a repeated list (sc-for) is rebuilt on every keystroke
+FOCUS_JS = ("(function(){if(window.__keepFocus)return;window.__keepFocus=1;var rec=null;"
+ "function key(el){return el.tagName+'|'+(el.getAttribute('aria-label')||el.getAttribute('placeholder')||el.className||'');}"
+ "function all(tag,k){var a=document.getElementsByTagName(tag),r=[];for(var i=0;i<a.length;i++)if(key(a[i])===k)r.push(a[i]);return r;}"
+ "document.addEventListener('input',function(e){var el=e.target;if(!el||!/^(INPUT|TEXTAREA)$/.test(el.tagName))return;var k=key(el);rec={el:el,tag:el.tagName,k:k,i:all(el.tagName,k).indexOf(el),s:el.selectionStart,e:el.selectionEnd};},true);"
+ "document.addEventListener('focusin',function(e){if(rec&&e.target!==rec.el)rec=null;},true);"
+ "new MutationObserver(function(){if(!rec||document.contains(rec.el))return;var n=all(rec.tag,rec.k)[rec.i];if(!n)return;rec.el=n;try{n.focus({preventScroll:true});if(rec.s!=null)n.setSelectionRange(rec.s,rec.e);}catch(x){}}).observe(document.documentElement,{childList:true,subtree:true});"
+ "})();")
 def write(name, title, css, inner, logic):
     if not logic:
         logic = 'class Component extends DCLogic { renderVals(){ return {}; } }'
     if 'class="cht"' in inner and CHT_JS not in logic:
         logic = CHT_JS + '\n' + logic
+    if 'onInput=' in inner and FOCUS_JS not in logic:
+        logic = FOCUS_JS + '\n' + logic
     inner = sentence_labels(inner)
     if 'class="ill"' in inner:
         css = css + ILL_CSS

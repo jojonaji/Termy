@@ -271,3 +271,7 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Class page: the "Lowest attendance" rows are plain hairline rows with a soft pill for the percentage, no embossed boxes.
 - Removed the coloured strip at the start of cards: Statistics main-goal card, exam editor question cards, Compare toast, and the mobile exam question cards. The attendance register row status colours (present, absent, late) were left on purpose.
 - Checked in a browser only (1366 wide and a 390 wide window); not on a real phone, touchscreen or 32-inch monitor.
+
+## Typing in lists no longer drops the cursor
+- On the score entry and exam editor boards (and the other boards with typed fields in repeated rows) the cursor left the box after every letter, so you had to click again. A small focus keeper in `app/base.py` (`FOCUS_JS`) now puts the cursor back in the same box, at the same spot, each time the list redraws. Added to TGrades, TExamEditor, TPupils, TReports, TImport, Import, Setup, ATeachers, AReportSettings and Forgot.
+- Checked in a browser by typing into score boxes, question text, answer options and mid-word edits. The mobile app did not have this problem. Not checked on a real phone keyboard.
