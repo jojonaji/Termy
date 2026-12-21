@@ -246,3 +246,8 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 
 ## Sign up screen matches the other sign-in screens
 - Join Termy overlay step cards capped at 380px (same as admin and teacher). Wide-monitor layout (white to the edge, picture about 58%) was already shared; checked at 2560, 1920 and 1366 wide in a browser.
+
+## Web-app screens fill any monitor
+- All 61 web-app screens (`/web-app/...`) now fill the whole window: they scale up to 125% and then the layout grows wider, so there is no grey strip beside a fixed 1366 box. Checked in a browser at 2560x1300 and 1366x768: no horizontal overflow on any page.
+- The printable report card board (`/web-app/t-report-card`) was cut off on the right on wide screens; it now scales both A4 pages to the window width, centred, and scrolls down.
+- Done in `deploy/build_site.py`; canvas boards unchanged. Not checked on a real 32-inch monitor.

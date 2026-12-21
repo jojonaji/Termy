@@ -124,6 +124,20 @@ def board(src, name, out, kind, title):
                '#root{width:1366px;height:768px;overflow:hidden;background:#f4f6fa}'
                '#root .app,#root>.pg,#root>.pg>div{width:100%!important;height:100%!important}</style>')
         extra = ''
+        if kind == 'app' and name != 'TReportCard':
+            # web-app screens fill the whole window on any monitor: scale up a little, then let the layout grow wider
+            # (no 1366 box with grey around it)
+            fit = ('function fit(){var d=document.documentElement,w=d.clientWidth,z=Math.max(.5,Math.min(w/1366,1.25)),r=document.getElementById("root");'
+                   'r.style.zoom=z;r.style.width=Math.ceil(w/z)+"px";r.style.height=Math.max(768,Math.floor(window.innerHeight/z))+"px";}')
+            css = ('<style>html,body{margin:0;background:#f3f6fd}body{overflow-x:hidden}'
+                   '#root{overflow:hidden;background:#f3f6fd}'
+                   '#root .app,#root>.pg,#root>.pg>div{width:100%!important;height:100%!important}</style>')
+        if kind == 'app' and name == 'TReportCard':
+            # two A4 pages side by side: scale to the window width, centred, page scrolls down; same colour to the edge
+            fit = ('function fit(){var w=document.documentElement.clientWidth,z=Math.max(.3,Math.min(w/1736,1.25)),r=document.getElementById("root");'
+                   'r.style.zoom=z;r.style.width=Math.ceil(w/z)+"px";}')
+            css = ('<style>html,body{margin:0;background:#dfe3ee}body{overflow-x:hidden}'
+                   '#root{height:auto;overflow:visible;background:#dfe3ee}#root iframe{margin:0 auto}</style>')
     if kind == 'auth' and name in ('Login', 'SchoolCode', 'Signup'):
         # sign-in screens fill the whole window on any monitor: picture about 58%, white form pane for the rest,
         # white all the way to the edge (no scaled 1366 box with grey around it), a little smaller than before
