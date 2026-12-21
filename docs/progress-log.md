@@ -290,3 +290,8 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 ## Attendance history: click a day for its pop-up (on a branch, not live)
 - Each school day on the History calendar is now a button. It opens a blurred pop-up with the day's timeline (register opened, saved, alerts sent, corrections) and the absent pupils with reasons. Holidays and "not marked yet" days show a short note. X, Escape and clicking outside close it. Checked in a browser at 1366 only.
 - Kept on branch `claude/history-day-popup`; not merged to main, so not on the live site or the canvas yet.
+
+## Pupil test locks Next until answered; no coloured edge on register rows
+- Pupil test: "Next question" stays greyed out until an answer is picked on that question, with a small "Pick an answer to go on." hint. On the last question "Hand in test" is greyed until it is answered too. The numbered chips still let you jump around. Checked in a browser.
+- Attendance register (desktop and mobile app): removed the coloured strip at the start of every pupil row. Status still shows in the P / A / L buttons, the pink Absent and cream Late row tint, and the status word on mobile.
+- Mobile board snapshots were regenerated (they embed the same row style); only the register board was updated on the canvas.

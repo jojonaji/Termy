@@ -412,7 +412,8 @@ def cbt_mark():
         '<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px"><b>Next to mark</b>' + ''.join('<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #e6ebf7">%s<span>%s</span></div>' % (av(PUPILS[i]), PUPILS[i]) for i in range(9, 14)) + '<span class="btn" style="pointer-events:none;margin-top:4px">Save marks</span></div></div>')
     body = '<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr)"><div style="grid-column:span 8;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto">' + cards + '</div>' + side + '</div>'
     screen('TCbtMark', 'teacher', 'TCbt', 'ONLINE TEST <i>/</i> MARKING', PUPILS[10], '<a class="btn gh" href="TCbt.dc.html">Back to results</a>', body)
-PT_CSS = (".opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;font:600 16px 'Instrument Sans',system-ui,sans-serif;text-align:left;color:#0d1330;"
+PT_CSS = (".btn:disabled{opacity:.45;cursor:not-allowed}"
+          ".opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;font:600 16px 'Instrument Sans',system-ui,sans-serif;text-align:left;color:#0d1330;"
           "border-radius:12px;border:2px solid #d9e0f2;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}"
           ".opt b{width:22px;flex:none}.opt:hover{border-color:#9fb0ff}.opt.on{border-color:#1f3dff;background:#eef1ff}"
           ".qnav{display:flex;gap:8px}.qc{width:38px;height:38px;border:2px solid #d9e0f2;background:#fff;color:#0d1330;font:700 15px 'DM Sans',sans-serif;cursor:pointer;border-radius:10px;padding:0}"
@@ -430,7 +431,7 @@ return {eb:'ENGLISH \\u00b7 JSS 1A \\u00b7 QUESTION '+(s.q+1)+' OF '+n,qt:q.t,ma
 prog:ans.filter(a=>a>=0).length+' of '+n+' answered',
 opts:q.o.map((t,j)=>({l:'ABCD'[j],t:t,cls:ans[s.q]===j?'opt on':'opt',pr:ans[s.q]===j,pick:()=>{const a=this.state.ans.slice();a[this.state.q]=j;this.setState({ans:a});}})),
 nav:QS.map((x,i)=>({n:String(i+1),cls:i===s.q?'qc on':(ans[i]>=0?'qc dn':'qc'),lab:'Question '+(i+1)+(ans[i]>=0?', answered':', not answered'),go:()=>this.setState({q:i})})),
-hasPrev:s.q>0,notLast:s.q<n-1,last:s.q===n-1,
+hasPrev:s.q>0,notLast:s.q<n-1,lastOk:s.q===n-1&&ans[s.q]>=0,lastNo:s.q===n-1&&ans[s.q]<0,noAns:ans[s.q]<0,hint:ans[s.q]<0?'Pick an answer to go on.':'',
 prev:()=>this.setState({q:Math.max(0,this.state.q-1)}),next:()=>this.setState({q:Math.min(n-1,this.state.q+1)})};}
 }"""
 def pupil_test():
@@ -438,7 +439,7 @@ def pupil_test():
       '<main class="main" style="padding:22px 120px;gap:16px"><div class="hd"><div><div class="eb">{{eb}}</div><h1 class="t">English first term exam</h1></div><div class="acts"><span class="tag t-ys" style="font-size:16px;padding:8px 14px">23:41 left</span></div></div>'
       '<div class="bar g1" style="margin:0"><i style="{{barw}}"></i></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div class="qnav" role="group" aria-label="Questions"><sc-for list="{{nav}}" as="c"><button type="button" class="{{c.cls}}" onClick="{{c.go}}" aria-label="{{c.lab}}">{{c.n}}</button></sc-for></div><span class="sub">{{prog}}</span></div>'
       '<div class="card" style="padding:26px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:10px;align-items:center"><span class="tag t-b">OBJECTIVE</span><span class="sub">{{marks}}</span></div><div style="font-size:22px;font-weight:700">{{qt}}</div><div style="display:grid;gap:10px" role="group" aria-label="Choose one answer"><sc-for list="{{opts}}" as="o"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}" aria-pressed="{{o.pr}}"><b>{{o.l}}</b>{{o.t}}</button></sc-for></div></div>'
-      '<div style="display:flex;gap:12px;justify-content:space-between"><a class="btn gh" href="TCbt.dc.html">Leave preview</a><div style="display:flex;gap:10px"><sc-if value="{{hasPrev}}"><button type="button" class="btn gh" onClick="{{prev}}">Back</button></sc-if><sc-if value="{{notLast}}"><button type="button" class="btn" onClick="{{next}}">Next question</button></sc-if><sc-if value="{{last}}"><a class="btn" href="PupilTestDone.dc.html">Hand in test</a></sc-if></div></div></main></div>')
+      '<div style="display:flex;gap:12px;justify-content:space-between;align-items:center"><a class="btn gh" href="TCbt.dc.html">Leave preview</a><div style="display:flex;gap:10px;align-items:center"><span class="sub">{{hint}}</span><sc-if value="{{hasPrev}}"><button type="button" class="btn gh" onClick="{{prev}}">Back</button></sc-if><sc-if value="{{notLast}}"><button type="button" class="btn" disabled="{{noAns}}" onClick="{{next}}">Next question</button></sc-if><sc-if value="{{lastOk}}"><a class="btn" href="PupilTestDone.dc.html">Hand in test</a></sc-if><sc-if value="{{lastNo}}"><button type="button" class="btn" disabled="true">Hand in test</button></sc-if></div></div></main></div>')
     write('PupilTest', 'Termy Pupil test', PT_CSS, inner, PT_LOGIC)
 
 def pup_shell(chip, who, sub, back, label, main):
