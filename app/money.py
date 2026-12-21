@@ -1,5 +1,6 @@
 """Fees, Parent Connect, Homework and Admissions boards (desktop). Mirrors the mobile app demo data."""
 from base import *
+import json
 
 FEE_TOT = 185000
 ITEMS = [('Tuition', 150000), ('Books and materials', 20000), ('Uniform and sports', 15000)]
@@ -81,25 +82,69 @@ def fees_admin():
     screen('AFees', 'admin', 'AFees', 'MONEY <i>/</i> FIRST TERM 2026/2027', 'Fees',
            '<a class="btn gh" href="AFee.dc.html">Fee schedule</a><a class="btn" href="AParents.dc.html">' + ic('msg', 16) + 'Remind all who owe</a>', body)
 
+ST_JS = r"""class Component extends DCLogic {
+constructor(p){super(p);this.P=__P__;this.state={m:'receipt',amt:'20,000',file:'',ref:'',by:'',sent:false,pays:this.P,toast:''};}
+fmt(n){return '\u20a6'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+flash(t){this.setState({toast:t});clearTimeout(this._t);this._t=setTimeout(()=>this.setState({toast:''}),3200);}
+renderVals(){const s=this.state,T=__T__,self=this;
+const paid=s.pays.reduce((a,x)=>a+x.n,0),bal=Math.max(0,T-paid),pc=Math.round(100*paid/T);
+const amt=parseInt(String(s.amt).replace(/\D/g,''),10)||0;
+const need=s.m==='bank'||s.m==='receipt';
+const labs={link:'Paystack link',bank:'Bank transfer',cash:'Cash',receipt:'Receipt photo'};
+const tabs=['link','bank','cash','receipt'].map(k=>({l:labs[k],cls:'tab'+(s.m===k?' on':''),go:()=>this.setState({m:k,file:'',sent:false})}));
+const ok=amt>0&&(!need||!!s.file);
+const code='termy.pay/'+__C__+'-'+(amt?amt.toString(36):'x');
+return {tabs,isLink:s.m==='link',isBank:s.m==='bank',isCash:s.m==='cash',isRec:s.m==='receipt',needsFile:need,
+ amt:s.amt,onAmt:e=>this.setState({amt:e.target.value,sent:false}),ref:s.ref,onRef:e=>this.setState({ref:e.target.value}),by:s.by,onBy:e=>this.setState({by:e.target.value}),
+ fileTxt:s.file||(s.m==='receipt'?'Choose a photo of the receipt':'Choose a screenshot or PDF'),hasFile:!!s.file,
+ onFile:e=>{const f=e.target.files&&e.target.files[0];this.setState({file:f?f.name:''});},
+ clearFile:()=>this.setState({file:''}),
+ sent:s.sent,link:code,noAmt:!(amt>0),notOk:!ok,
+ sendLink:()=>{if(!(amt>0)){this.flash('Type an amount first.');return;}this.setState({sent:true});},
+ copyLink:()=>{try{navigator.clipboard.writeText('https://'+code);}catch(x){}this.flash('Link copied.');},
+ sentTxt:'Sent to __PAR__ by SMS'+__WA__+' for '+this.fmt(amt)+'. It shows here once Paystack confirms the payment.',
+ save:()=>{if(!ok)return;if(amt>bal){this.flash('That is more than the balance of '+this.fmt(bal)+'.');return;}
+  const row={d:'17/11/2026',a:this.fmt(amt),n:amt,m:labs[s.m],r:s.file?'File':(s.ref||'Typed')};
+  this.setState({pays:s.pays.concat([row]),file:'',ref:'',by:'',amt:''});this.flash('Payment of '+this.fmt(amt)+' saved. Balance now '+this.fmt(bal-amt)+'.');},
+ pays:s.pays,nPay:s.pays.length,noPay:s.pays.length===0,bal:this.fmt(bal),
+ stTxt:paid>=T?'Paid':paid>0?'Part paid':'Unpaid',stCls:'tag '+(paid>=T?'t-gs':paid>0?'t-ys':'t-rs'),
+ barCls:'bar'+(paid>0?'':' r1'),barW:'width:'+Math.max(pc,2)+'%',paidTxt:'Paid '+this.fmt(paid)+' of '+this.fmt(T),
+ toast:s.toast};}
+}"""
+
 def statement(name, role, active, back):
     i = 3
-    b, p = bal(i), paid(i)
-    pc = round(100.0 * p / FEE_TOT)
-    st = stat(i)
-    pays = ''.join('<div class="tr" role="row" style="--cols:112px 110px minmax(0,1fr) 90px"><span class="q">%s</span><span class="n"><b>%s</b></span><span>%s</span><span class="q">%s</span></div>' % (d, naira(a), m, r) for d, a, m, r in PAYS[i]) or '<div class="tr" style="--cols:1fr"><span class="sub">No payment yet this term.</span></div>'
     items = ''.join('<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e6ebf7"><span>%s</span><b>%s</b></div>' % (a, naira(b2)) for a, b2 in ITEMS) + '<div style="display:flex;justify-content:space-between;padding:10px 0 0"><b>Total</b><b>%s</b></div>' % naira(FEE_TOT)
-    form = ('<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font-size:16px">Record a payment</b>' + seg(['Paystack link', 'Bank transfer', 'Cash', 'Receipt photo'], 'Receipt photo') +
-            '<div style="display:flex;gap:12px;align-items:stretch"><div style="flex:none;width:150px;height:96px;border:2px dashed #c9d2e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#5b6670;font-size:12px;text-align:center">' + ic('import', 20) + 'Photo of the<br>parent&rsquo;s receipt</div>'
-            '<div style="flex:1;display:flex;flex-direction:column;gap:6px"><label class="fl" style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#5b6670">AMOUNT PAID (&#8358;)</label><input class="in" value="20,000" aria-label="Amount paid" style="height:40px"><span class="sub">Read it off the receipt and type it in.</span></div></div>'
-            '<div style="display:flex;gap:8px"><span class="btn" style="flex:1;pointer-events:none">Save payment</span><span class="btn gh" style="pointer-events:none">Cancel</span></div></div>')
+    P = [dict(d=d, a=format(a, ',').join(['\u20a6', '']), n=a, m=m, r=r) for d, a, m, r in PAYS[i]]
+    lb = 'font-size:11px;font-weight:700;letter-spacing:.1em;color:#5b6670'
+    pays = ('<div class="tb"><sc-for list="{{pays}}" as="p" hint-placeholder-count="2"><div class="tr" role="row" style="--cols:112px 110px minmax(0,1fr) 90px"><span class="q">{{p.d}}</span><span class="n"><b>{{p.a}}</b></span><span>{{p.m}}</span><span class="q">{{p.r}}</span></div></sc-for>'
+            '<sc-if value="{{noPay}}" hint-placeholder-val="{{ false }}"><div class="tr" style="--cols:1fr"><span class="sub">No payment yet this term.</span></div></sc-if></div>')
+    amt = ('<label class="fl" for="pa" style="' + lb + '">AMOUNT (&#8358;)</label><input id="pa" class="in" inputmode="numeric" value="{{amt}}" onInput="{{onAmt}}" aria-label="Amount" style="height:40px">')
+    zone = ('<label class="upz"><input type="file" class="sr" accept="image/*,application/pdf" onChange="{{onFile}}"><span class="upi">' + ic('import', 20) + '</span><span class="upt">{{fileTxt}}</span></label>')
+    panel = ('<sc-if value="{{isLink}}" hint-placeholder-val="{{ false }}"><div class="pn"><span class="sub">The parent gets a Paystack link for the amount below. Nothing to upload.</span>' + amt +
+             '<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div class="mo-n g" style="margin:0">{{sentTxt}}<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><code class="lk">{{link}}</code><button type="button" class="btn gh sm" onClick="{{copyLink}}">Copy link</button></div></div></sc-if>'
+             '<div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:1" disabled="{{noAmt}}" onClick="{{sendLink}}">' + ic('msg', 16) + 'Send link to parent</button></div></div></sc-if>'
+             '<sc-if value="{{needsFile}}" hint-placeholder-val="{{ true }}"><div class="pn"><span class="sub"><sc-if value="{{isBank}}" hint-placeholder-val="{{ false }}">Upload the transfer screenshot or bank statement. PNG, JPG or PDF.</sc-if><sc-if value="{{isRec}}" hint-placeholder-val="{{ true }}">Take or upload a photo of the parent&rsquo;s receipt.</sc-if></span>' + zone +
+             '<sc-if value="{{hasFile}}" hint-placeholder-val="{{ false }}"><button type="button" class="lnk" style="align-self:flex-start;padding:0" onClick="{{clearFile}}">Remove file</button></sc-if>' + amt +
+             '<sc-if value="{{isBank}}" hint-placeholder-val="{{ false }}"><label class="fl" for="pr" style="' + lb + '">BANK REFERENCE (OPTIONAL)</label><input id="pr" class="in" value="{{ref}}" onInput="{{onRef}}" aria-label="Bank reference" style="height:40px" placeholder="e.g. TRF7200"></sc-if>'
+             '<div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:1" disabled="{{notOk}}" onClick="{{save}}">Save payment</button></div></div></sc-if>'
+             '<sc-if value="{{isCash}}" hint-placeholder-val="{{ false }}"><div class="pn"><span class="sub">Cash handed to the bursar or teacher. Nothing to upload.</span>' + amt +
+             '<label class="fl" for="pb" style="' + lb + '">RECEIVED BY (OPTIONAL)</label><input id="pb" class="in" value="{{by}}" onInput="{{onBy}}" aria-label="Received by" style="height:40px" placeholder="e.g. Mrs Bamgbose">'
+             '<div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:1" disabled="{{noAmt}}" onClick="{{save}}">Save payment</button></div></div></sc-if>')
+    form = ('<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font-size:16px">Record a payment</b>'
+            '<div class="seg" style="display:flex;gap:2px;margin:0"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" style="flex:1;justify-content:center;font-family:inherit;cursor:pointer" onClick="{{t.go}}">{{t.l}}</button></sc-for></div>' + panel + '</div>')
     body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);align-content:start">'
-      '<div class="card" style="grid-column:span 5;padding:18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">BALANCE</span><span class="tag %s">%s</span></div><div class="big x">%s</div><div class="bar %s"><i style="width:%d%%"></i></div><span class="sub">Paid %s of %s</span>'
-      '<div style="display:flex;gap:8px;margin-top:6px"><a class="btn gh" href="%s.dc.html">%s Remind parent</a><a class="btn gh" href="ParentPage.dc.html">%s See parent page</a></div></div>' % (st[1], st[0], naira(b), '' if pc else 'r1', max(pc, 2), naira(p), naira(FEE_TOT), 'AParents' if role == 'admin' else name, ic('msg', 16), ic('globe', 16)) +
-      '<div class="card" style="grid-column:span 7;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>Payments</b><span class="tag t-n">%d</span></div><div class="tb">%s</div><div style="padding:14px 16px;border-top:2px solid #d9e0f2;margin-top:auto"><span class="lb">WHAT THEY PAY FOR</span>%s</div></div>' % (len(PAYS[i]), pays, items) +
+      '<div class="card" style="grid-column:span 5;padding:18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">BALANCE</span><span class="{{stCls}}">{{stTxt}}</span></div><div class="big x">{{bal}}</div><div class="{{barCls}}"><i style="{{barW}}"></i></div><span class="sub">{{paidTxt}}</span>'
+      '<div style="display:flex;gap:8px;margin-top:6px"><a class="btn gh" href="' + ('AParents' if role == 'admin' else name) + '.dc.html">' + ic('msg', 16) + ' Remind parent</a><a class="btn gh" href="ParentPage.dc.html">' + ic('globe', 16) + ' See parent page</a></div></div>'
+      '<div class="card" style="grid-column:span 7;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>Payments</b><span class="tag t-n">{{nPay}}</span></div>' + pays + '<div style="padding:14px 16px;border-top:2px solid #d9e0f2;margin-top:auto"><span class="lb">WHAT THEY PAY FOR</span>' + items + '</div></div>'
       '<div style="grid-column:span 5">' + form + '</div>'
-      '<div class="card" style="grid-column:span 7;padding:16px;display:flex;flex-direction:column;gap:8px"><span class="lb">HOW PARENTS PAY</span><div style="display:flex;gap:10px;align-items:flex-start">' + sq('card', 'gd', 15) + '<span style="font-size:14px;line-height:20px">Parents pay from their <b>Parent Connect</b> page by Paystack (card, bank transfer or USSD), in one go or in parts. Cash, bank transfers and receipts are recorded here by the teacher or the bursar.</span></div><span class="sub">Demo: Paystack is not connected yet, so nothing is charged.</span></div>'
-      '</div>')
-    screen(name, role, active, 'FEES <i>/</i> JSS 1A', PUPILS[i], '<a class="btn gh" href="%s.dc.html">Back to the list</a><a class="btn" href="%s.dc.html">%s Record payment</a>' % (back, name, ic('card', 16)), body)
+      '<div class="card" style="grid-column:span 7;padding:16px;display:flex;flex-direction:column;gap:8px"><span class="lb">HOW PARENTS PAY</span><div style="display:flex;gap:10px;align-items:flex-start">' + sq('card', 'gd', 15) + '<span style="font-size:14px;line-height:20px">Parents pay from their <b>Parent Connect</b> page by Paystack (card, bank transfer or USSD), in one go or in parts. Cash, bank transfers and receipts are recorded here by the teacher or the bursar.</span></div><span class="sub">Demo: Paystack is not connected yet, so nothing is charged and no real message is sent. Files you choose stay in your browser.</span></div>'
+      '</div>' + TOAST)
+    css = (".sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}.pn{display:flex;flex-direction:column;gap:8px}"
+           ".upz{display:flex;align-items:center;gap:12px;padding:14px;border:2px dashed #c9d2e8;color:#5b6670;font-size:13px;cursor:pointer;transition:background .3s,border-color .3s}.upz:hover,.upz:focus-within{background:#f3f6fd;border-color:#2746fb}.upi{flex:none;color:#2746fb}.upt{word-break:break-all;font-weight:600;color:#0d1330}"
+           ".lk{font:600 13px 'Instrument Sans',sans-serif;background:#fff;border:1px solid #a9dfc2;padding:6px 10px;flex:1;word-break:break-all}.btn:disabled{opacity:.45;cursor:default}" + MO_CSS_MIN)
+    screen(name, role, active, 'FEES <i>/</i> JSS 1A', PUPILS[i], '<a class="btn gh" href="%s.dc.html">Back to the list</a><a class="btn" href="%s.dc.html">%s Record payment</a>' % (back, name, ic('card', 16)), body,
+           ST_JS.replace('__P__', json.dumps(P)).replace('__T__', str(FEE_TOT)).replace('__C__', json.dumps('jss1a-' + PUPILS[i].split(' ')[0].lower())).replace('__PAR__', parent(i)).replace('__WA__', json.dumps(' and WhatsApp' if wa(i) else '')), css=css)
 
 def fees_teacher():
     c = counts()
@@ -166,21 +211,133 @@ def homework():
 # ---------------- admissions ----------------
 ADM = [('Tobiloba Adeyinka', 'JSS 1', '0803 555 0141', 0, '16/11'), ('Zainab Garba', 'JSS 1', '0805 555 0188', 0, '16/11'), ('Obinna Eze', 'JSS 2', '0802 555 0120', 1, '12/11'), ('Amara Nwosu', 'SS 1', '0807 555 0177', 1, '11/11'),
        ('Daniel Ojo', 'JSS 1', '0803 555 0102', 2, '09/11'), ('Halima Sani', 'SS 1', '0809 555 0165', 2, '06/11'), ('Ifeanyi Okoro', 'JSS 1', '0803 555 0194', 3, '04/11'), ('Grace Bassey', 'JSS 2', '0806 555 0133', 3, '02/11'), ('Kunle Balogun', 'SS 1', '0805 555 0111', -1, '30/10')]
+MO_CSS_MIN = '.mo-n{margin-top:14px;padding:10px 12px;font-size:14px;line-height:20px;background:#f3f6fd;border:1px solid #d3d9e6}.mo-n.g{background:#eaf7f0;border-color:#a9dfc2}'
+ADM_X = {
+ 'Tobiloba Adeyinka': dict(par='Mrs Adeyinka', age=11, prev='Bright Stars Primary, Ikeja', test=None, sch=0, why='', docs=[1, 1, 1],
+    rem=[('Admissions desk', 'Neat application, all papers sent. Parent asked about the school bus from Alausa.')]),
+ 'Zainab Garba': dict(par='Mr Garba', age=11, prev='Crescent Nursery and Primary, Agidingbi', test=None, sch=0, why='', docs=[1, 1, 0],
+    rem=[('Admissions desk', 'Passport photo is still missing. Parent promised to bring it this week.')]),
+ 'Obinna Eze': dict(par='Mrs Eze', age=12, prev='Graceland Primary, Ojodu', test=[58, 64, 61], sch=0, why='', docs=[1, 1, 1],
+    rem=[('Test supervisor', 'Calm and careful. Slow on the maths word problems but got them right.'), ('Admissions desk', 'Moving house to Ikeja in January.')]),
+ 'Amara Nwosu': dict(par='Mr Nwosu', age=14, prev='Holy Child Junior High, Maryland', test=[91, 88, 86], sch=50, why='Father is a single parent with three children in school.', docs=[1, 1, 1],
+    rem=[('Test supervisor', 'Top score of the sitting. Finished early and checked every answer.'), ('Interview', 'Wants to study medicine. Confident and polite.')]),
+ 'Daniel Ojo': dict(par='Mrs Ojo', age=11, prev='Pinnacle Primary, Ogba', test=[72, 69, 75], sch=0, why='', docs=[1, 1, 1],
+    rem=[('Test supervisor', 'Good in English, needs a little help with fractions.')]),
+ 'Halima Sani': dict(par='Alhaji Sani', age=14, prev='Al-Hikmah Junior Secondary, Agege', test=[84, 90, 82], sch=100, why='Orphan, supported by an uncle. School letter attached.', docs=[1, 1, 1],
+    rem=[('Test supervisor', 'Very strong reader. Asked good questions in the oral part.'), ('Admissions desk', 'Scholarship letter from her old head teacher checked.')]),
+ 'Ifeanyi Okoro': dict(par='Mrs Okoro', age=11, prev='Divine Grace Primary, Ikeja', test=[66, 61, 70], sch=0, why='', docs=[1, 1, 1],
+    rem=[('Test supervisor', 'Solid all round. Good handwriting.')]),
+ 'Grace Bassey': dict(par='Mr Bassey', age=12, prev='Mount Zion Primary, Ketu', test=[77, 81, 79], sch=25, why='Two children from the same family already at the school.', docs=[1, 1, 1],
+    rem=[('Test supervisor', 'Confident speaker. Wrote a lovely short story.')]),
+ 'Kunle Balogun': dict(par='Mr Balogun', age=15, prev='Command Secondary, Ikeja', test=[42, 38, 45], sch=0, why='', docs=[1, 0, 1],
+    rem=[('Test supervisor', 'Struggled with the maths and English sections.'), ('Admissions desk', 'Last report card was not sent.')]),
+}
+MO_CSS = (".mo-b{position:fixed;inset:0;z-index:60;background:rgba(13,19,48,.38);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:moF .25s ease both}"
+  ".mo{position:fixed;left:50%;top:50%;z-index:61;width:520px;max-width:calc(100vw - 32px);max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;border:1px solid #d3d9e6;box-shadow:0 40px 90px -24px rgba(13,19,48,.55);padding:22px 24px 18px;transform:translate(-50%,-50%);animation:moP .3s cubic-bezier(.16,1,.3,1) both}"
+  "@keyframes moF{from{opacity:0}}@keyframes moP{from{opacity:0;transform:translate(-50%,-47%)}}@media (prefers-reduced-motion:reduce){.mo,.mo-b,.cf i{animation:none!important}}"
+  ".mo-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.mo-id{display:flex;gap:12px;align-items:center}.mo-t{font:800 24px/28px 'DM Sans',sans-serif;letter-spacing:-.03em;margin:2px 0 0}"
+  ".mo-x{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid #d3d9e6;background:#fff;color:#0d1330;cursor:pointer;transition:background .3s}.mo-x:hover{background:#f3f6fd}"
+  ".mo-l{margin:18px 0 8px;font:700 11px 'Instrument Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b6670}.mo-p{margin:0;font-size:14px;line-height:21px;color:#3a4358}"
+  ".mo-g{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #e6ebf7;margin-top:14px}.mo-g div{padding:9px 12px;border-bottom:1px solid #e6ebf7;font-size:13px}.mo-g div:nth-child(odd){border-right:1px solid #e6ebf7}.mo-g span{display:block;font-size:11px;color:#5b6670;font-weight:600;letter-spacing:.04em;text-transform:uppercase}.mo-g b{font-weight:700}"
+  ".mo-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.mo-k>div{border:1px solid #e6ebf7;padding:10px 12px;background:#fcfdff}.mo-k .kl{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5b6670}.mo-k .kv{display:block;font:800 26px/30px 'DM Sans',sans-serif;letter-spacing:-.03em;margin-top:2px}.mo-k .ks{display:block;font-size:12px;font-style:normal;color:#5b6670;text-transform:none;letter-spacing:0}.mo-k .bad .kv{color:#b3261e}"
+  ".mo-row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px}.mo-row>span:first-child{width:96px;font-weight:600}.mo-row .bar{flex:1;margin:0}.mo-row>b{width:34px;text-align:right}"
+  ".mo-lst{border-top:1px solid #e6ebf7}.mo-li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #e6ebf7;font-size:14px;line-height:20px}.mo-li>i{flex:none;width:8px;height:8px;margin-top:7px;background:#b3261e}.mo-li.ok>i{background:#0a7a4b}.mo-li.y>i{background:#efbc2c}.mo-li small{display:block;color:#5b6670;font-size:12px}"
+  ".mo-n{margin-top:14px;padding:10px 12px;font-size:14px;line-height:20px;background:#f3f6fd;border:1px solid #d3d9e6}.mo-n.y{background:#fff8e1;border-color:#ecd48a}.mo-n.g{background:#eaf7f0;border-color:#a9dfc2}.mo-n.r{background:#fdf1f0;border-color:#f2b3ad;color:#8f1d17}"
+  ".mo-f{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;position:sticky;bottom:-18px;background:#fff;padding:12px 0 18px;margin:12px 0 -18px;border-top:1px solid #e6ebf7}.mo-f .btn{white-space:nowrap}.mo-f .btn:disabled{opacity:.45;cursor:default}"
+  ".mo-ch{display:flex;flex-direction:column;gap:6px;margin-top:12px}.mo-ch button{text-align:left;font:600 14px 'Instrument Sans',sans-serif;padding:11px 14px;border:1px solid #d3d9e6;background:#fff;color:#0d1330;cursor:pointer;transition:background .3s}.mo-ch button:hover{background:#f3f6fd}.mo-ch button.on{background:#0d1330;color:#fff;border-color:#0d1330}"
+  ".cf{position:relative;height:0;overflow:visible;pointer-events:none}.cf i{position:absolute;top:-6px;width:8px;height:12px;opacity:0;animation:cfa 1.8s cubic-bezier(.2,.7,.3,1) both}"
+  ".cf i:nth-child(4n+1){background:#efbc2c}.cf i:nth-child(4n+2){background:#2746fb}.cf i:nth-child(4n+3){background:#0a7a4b}.cf i:nth-child(4n){background:#b3261e}"
+  "@keyframes cfa{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(330px) rotate(520deg)}}"
+  ".mo-hero{text-align:center;padding:10px 0 4px}.mo-hero h2{font:800 28px/32px 'DM Sans',sans-serif;letter-spacing:-.03em;margin:8px 0 4px}.mo-hero p{margin:0;color:#3a4358;font-size:14px;line-height:21px}.mo-ok{width:54px;height:54px;margin:0 auto;display:grid;place-items:center;background:#0a7a4b;color:#fff}")
+
+ADM_JS = r"""class Component extends DCLogic {
+constructor(p){super(p);this.D=__D__;this.state={st:this.D.map(a=>a.stage),sel:-1,view:'d',why:'',done:null};
+if(!window.__adEsc){window.__adEsc=1;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.__adClose)window.__adClose();});}}
+close(){this.setState({sel:-1,view:'d',why:'',done:null});}
+fmt(n){return '\u20a6'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+renderVals(){const D=this.D,s=this.state,st=s.st,self=this;window.__adClose=()=>this.close();
+const NX=['Review application','Review test result','Check the offer','Enrol in a class'];
+const col=k=>D.map((a,i)=>({a,i})).filter(o=>st[o.i]===k).map(o=>({n:o.a.n,init:o.a.init,l1:'Applying for '+o.a.cls+' \u00b7 '+o.a.date,l2:o.a.ph,cta:NX[k],open:()=>this.setState({sel:o.i,view:'d',why:'',done:null})}));
+const c=[0,1,2,3].map(col);
+const o={c0:c[0],c1:c[1],c2:c[2],c3:c[3],n0:c[0].length,n1:c[1].length,n2:c[2].length,n3:c[3].length,tot:D.length,acc:st.filter(x=>x===3).length,dec:st.filter(x=>x===-1).length,open:false,closeM:()=>this.close()};
+if(s.sel<0)return o;
+const i=s.sel,a=D[i],k=st[i],first=a.n.split(' ')[0];
+const fee=185000-Math.round(150000*a.sch/100);
+o.open=true;o.init=a.init;o.name=a.n;o.sub=a.cls+' \u00b7 applied '+a.date;
+o.isD=s.view==='d';o.isR=s.view==='r';o.isDone=s.view==='done';
+o.stTxt=['New application','Test booked','Offer sent','Accepted'][k]||'Declined';o.stCls='tag '+(['t-n','t-ys','t-b','t-gs'][k]||'t-rs');
+o.info=[['Phone',a.ph],['Parent',a.par],['Age',a.age+' years'],['Last school',a.prev]].map(x=>({l:x[0],v:x[1]}));
+const hasT=!!a.test;o.hasT=hasT;o.noT=!hasT;
+const L=['Mathematics','English','General'];const avg=hasT?Math.round((a.test[0]+a.test[1]+a.test[2])/3):0;
+o.tests=hasT?a.test.map((v,j)=>({l:L[j],v:v,w:'width:'+v+'%',cls:'bar'+(v<50?' r1':'')})):[];
+o.avg=avg;o.verdict=!hasT?'':avg>=80?'Average '+avg+'. In scholarship range.':avg>=50?'Average '+avg+'. Above the pass mark of 50.':'Average '+avg+'. Below the pass mark of 50.';
+o.vCls='mo-n '+(!hasT?'':avg>=80?'g':avg>=50?'':'r');
+o.rems=a.rem.map(r=>({by:r[0],x:r[1]}));
+o.hasSch=a.sch>0;o.schTxt='Asked for a '+a.sch+'% tuition scholarship. '+a.why;
+o.docs=[['Birth certificate',a.docs[0]],['Last report card',a.docs[1]],['Passport photo',a.docs[2]]].map(d=>({t:d[0],ok:d[1]?'Received':'Missing',cls:'mo-li '+(d[1]?'ok':'')}));
+o.canDecide=k>=0&&k<=2;o.accLbl=k===2?'Mark as accepted':'Accept';o.isEnrol=k===3;
+o.note=k===0?'No entrance test yet. You can still decide now.':k===1?'Test is booked. Scores are in, ready for your decision.':k===2?'An offer is already with the parent. Waiting for their reply.':k===3?'Offer accepted. Ready to be placed in a class.':'This application was declined.';
+o.goRej=()=>this.setState({view:'r',why:''});o.back=()=>this.setState({view:'d',why:''});
+o.reasons=['Class is full','Test score below the pass mark','Documents not complete','Other reason'].map(t=>({t,cls:s.why===t?'on':'',pick:()=>this.setState({why:t})}));
+o.noWhy=!s.why;
+o.doReject=()=>{const n=st.slice();n[i]=-1;this.setState({st:n,view:'done',done:'rej'});};
+o.doAccept=()=>{const n=st.slice();const was=k;n[i]=was===2?3:2;this.setState({st:n,view:'done',done:was===2?'conf':'offer'});};
+const dn=s.done;o.dRej=dn==='rej';o.dOk=dn==='offer'||dn==='conf';o.dOffer=dn==='offer';o.dConf=dn==='conf';
+o.dTitle=dn==='rej'?'Application declined':dn==='conf'?'Congratulations, '+first+'!':'Congratulations, '+first+'!';
+o.dSub=dn==='rej'?a.par+' will get a kind message saying we cannot offer a place this time. Reason: '+(s.why||'none given')+'.':dn==='conf'?first+' has taken the place. Next, put '+first+' in a class.':first+' has a place in '+a.cls+' for the 2027 intake.';
+o.offer=[['Place offered',a.cls+', 2027 intake'],['Term fees',this.fmt(185000)]].concat(a.sch>0?[['Scholarship',a.sch+'% off tuition (\u2212'+this.fmt(150000*a.sch/100)+')']]:[]).concat([['To pay to confirm',this.fmt(fee)]]).map(r=>({l:r[0],v:r[1]}));
+o.offerNote='Sent to '+a.par+' by SMS and WhatsApp on '+a.ph+', with a link to accept the place and pay the fees. The offer stays open for 14 days.';
+return o;}
+}"""
+
 def admissions():
+    nxt = []
+    D = []
+    for n, cls, ph, stg, d in ADM:
+        x = ADM_X[n]
+        D.append(dict(n=n, cls=cls, ph=ph, stage=stg, date=d, init=initials(n), par=x['par'], age=x['age'], prev=x['prev'], test=x['test'], sch=x['sch'], why=x['why'], docs=x['docs'], rem=x['rem']))
     stages = [('Applied', 't-n'), ('Test booked', 't-ys'), ('Offered', 't-b'), ('Accepted', 't-gs')]
-    nxt = ['Book entrance test', 'Make an offer', 'Mark as accepted', 'Enrol in a class']
     cols = ''
     for k, (lab, tc) in enumerate(stages):
-        items = [a for a in ADM if a[3] == k]
-        cards = ''.join('<div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:4px"><div class="pp">%s<b>%s</b></div><span class="sub">Applying for %s &middot; %s</span><span class="sub">%s</span><a href="AAdmissions.dc.html" style="color:#2746fb;font-weight:600;font-size:13px;text-decoration:none;margin-top:2px">%s &rarr;</a></div>' % (av(n), n, c, d, ph, nxt[k]) for n, c, ph, s, d in items)
-        cols += '<div style="grid-column:span 3;display:flex;flex-direction:column;gap:10px;min-height:0"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 2px"><span class="tag %s">%s</span><b>%d</b></div>%s</div>' % (tc, lab, len(items), cards)
+        card = ('<button type="button" class="card apc" onClick="{{it.open}}"><div class="pp"><span class="av" style="width:30px;height:30px;font-size:11px">{{it.init}}</span><b>{{it.n}}</b></div><span class="sub">{{it.l1}}</span><span class="sub">{{it.l2}}</span>'
+                '<span class="apn">{{it.cta}} &rarr;</span></button>')
+        cols += ('<div style="grid-column:span 3;display:flex;flex-direction:column;gap:10px;min-height:0"><div style="display:flex;justify-content:space-between;align-items:center;padding:0 2px"><span class="tag %s">%s</span><b>{{n%d}}</b></div>'
+                 '<sc-for list="{{c%d}}" as="it" hint-placeholder-count="2">%s</sc-for></div>') % (tc, lab, k, k, card)
+    ic_x = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+    modal = ('<sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><div class="mo-b" onClick="{{closeM}}"></div><div class="mo" role="dialog" aria-modal="true" aria-labelledby="mo-t">'
+      '<div class="mo-h"><div class="mo-id"><span class="av" style="width:44px;height:44px;font-size:15px">{{init}}</span><div><div class="lb">{{sub}}</div><h2 id="mo-t" class="mo-t">{{name}}</h2></div></div>'
+      '<button type="button" class="mo-x" onClick="{{closeM}}" aria-label="Close">' + ic_x + '</button></div>'
+      # detail view
+      '<sc-if value="{{isD}}" hint-placeholder-val="{{ true }}"><div style="margin-top:12px"><span class="{{stCls}}">{{stTxt}}</span></div>'
+      '<div class="mo-g"><sc-for list="{{info}}" as="x" hint-placeholder-count="4"><div><span>{{x.l}}</span><b>{{x.v}}</b></div></sc-for></div>'
+      '<div class="mo-l">Entrance test</div>'
+      '<sc-if value="{{noT}}" hint-placeholder-val="{{ false }}"><p class="mo-p">Not written yet.</p></sc-if>'
+      '<sc-if value="{{hasT}}" hint-placeholder-val="{{ true }}"><sc-for list="{{tests}}" as="t" hint-placeholder-count="3"><div class="mo-row"><span>{{t.l}}</span><div class="{{t.cls}}"><i style="{{t.w}}"></i></div><b>{{t.v}}</b></div></sc-for><div class="{{vCls}}">{{verdict}}</div></sc-if>'
+      '<div class="mo-l">Remarks</div><div class="mo-lst"><sc-for list="{{rems}}" as="r" hint-placeholder-count="2"><div class="mo-li y"><i></i><div>{{r.x}}<small>{{r.by}}</small></div></div></sc-for></div>'
+      '<sc-if value="{{hasSch}}" hint-placeholder-val="{{ false }}"><div class="mo-l">Scholarship</div><div class="mo-n y">{{schTxt}}</div></sc-if>'
+      '<div class="mo-l">Documents</div><div class="mo-lst"><sc-for list="{{docs}}" as="d" hint-placeholder-count="3"><div class="{{d.cls}}"><i></i><div>{{d.t}}<small>{{d.ok}}</small></div></div></sc-for></div>'
+      '<div class="mo-n">{{note}}</div>'
+      '<div class="mo-f"><sc-if value="{{canDecide}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn gh" onClick="{{goRej}}">Reject</button><button type="button" class="btn" onClick="{{doAccept}}">{{accLbl}}</button></sc-if>'
+      '<sc-if value="{{isEnrol}}" hint-placeholder-val="{{ false }}"><a class="btn" href="Classes.dc.html">Enrol in a class</a></sc-if></div></sc-if>'
+      # reject view
+      '<sc-if value="{{isR}}" hint-placeholder-val="{{ false }}"><div class="mo-l" style="margin-top:16px">Why are you declining?</div><p class="mo-p">Pick the reason. The parent gets a kind message and can apply again next year.</p>'
+      '<div class="mo-ch"><sc-for list="{{reasons}}" as="r" hint-placeholder-count="4"><button type="button" class="{{r.cls}}" onClick="{{r.pick}}">{{r.t}}</button></sc-for></div>'
+      '<div class="mo-f"><button type="button" class="btn gh" onClick="{{back}}">Back</button><button type="button" class="btn" disabled="{{noWhy}}" onClick="{{doReject}}">Decline application</button></div></sc-if>'
+      # done view
+      '<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="mo-hero"><sc-if value="{{dOk}}" hint-placeholder-val="{{ true }}"><div class="cf" aria-hidden="true">' + ''.join('<i style="left:%d%%;animation-delay:%.2fs"></i>' % (6 + j * 6.6, (j % 5) * .09) for j in range(14)) + '</div><div class="mo-ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></sc-if>'
+      '<h2>{{dTitle}}</h2><p>{{dSub}}</p></div>'
+      '<sc-if value="{{dOffer}}" hint-placeholder-val="{{ true }}"><div class="mo-l">Offer sent</div><div class="mo-lst"><sc-for list="{{offer}}" as="r" hint-placeholder-count="4"><div class="mo-li" style="justify-content:space-between"><span>{{r.l}}</span><b>{{r.v}}</b></div></sc-for></div><div class="mo-n g">{{offerNote}}</div></sc-if>'
+      '<div class="mo-f"><sc-if value="{{dConf}}" hint-placeholder-val="{{ false }}"><a class="btn" href="Classes.dc.html">Enrol in a class</a></sc-if><button type="button" class="btn gh" onClick="{{closeM}}">Close</button></div></sc-if>'
+      '</div></sc-if>')
     body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
-      + kpi('APPLICATIONS', '9', '2027 intake', 'bl', icon='users', style='grid-column:span 4')
-      + kpi('ACCEPTED', '<span style="color:#0a7a4b">2</span>', 'ready to enrol', icon='check', style='grid-column:span 4')
-      + kpi('DECLINED', '1', 'not taken this intake', 'nv2', icon='alert', style='grid-column:span 4')
-      + '<div class="scr" style="grid-column:span 12;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-content:start">' + cols + '</div></div>')
+      + kpi('APPLICATIONS', '{{tot}}', '2027 intake', 'bl', icon='users', style='grid-column:span 4')
+      + kpi('ACCEPTED', '<span style="color:#0a7a4b">{{acc}}</span>', 'ready to enrol', icon='check', style='grid-column:span 4')
+      + kpi('DECLINED', '{{dec}}', 'not taken this intake', 'nv2', icon='alert', style='grid-column:span 4')
+      + '<div class="scr" style="grid-column:span 12;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-content:start">' + cols + '</div></div>' + modal)
+    css = (MO_CSS + ".apc{padding:12px 14px;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;align-items:stretch;transition:background .3s,box-shadow .3s}.apc:hover{background:#f4f6fd}.apc:focus-visible{outline:2px solid #2746fb;outline-offset:2px}.apc .pp{display:flex;align-items:center;gap:10px}.apn{color:#2746fb;font-weight:600;font-size:13px;margin-top:2px}")
     screen('AAdmissions', 'admin', 'AAdmissions', 'MONEY AND INTAKE <i>/</i> 2027 INTAKE', 'Admissions',
-           '<a class="btn gh" href="AAdmissions.dc.html">' + ic('globe', 16) + 'Copy application link</a><a class="btn" href="AAdmissions.dc.html">' + ic('uplus', 16) + 'Add applicant</a>', body)
+           '<a class="btn gh" href="AAdmissions.dc.html">' + ic('globe', 16) + 'Copy application link</a><a class="btn" href="AAdmissions.dc.html">' + ic('uplus', 16) + 'Add applicant</a>', body,
+           ADM_JS.replace('__D__', json.dumps(D)), css=css)
 
 
 # ---------------- staff pay (records only) ----------------
@@ -449,16 +606,76 @@ def insight():
     mx = max(b[2] for b in bands)
     bars = ''.join('<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:150px;font-weight:600">%s (%d)</span><div class="bar %s" style="flex:1;margin:0"><i style="width:%d%%"></i></div><b style="width:40px;text-align:right">%d</b></div>' % (n, c, 'r1' if a < 55 else '', round(100.0 * a / mx), a) for n, c, a in bands)
     order = sorted([i for i in range(len(PUPILS)) if D[i]['lvl'] != 'OK'], key=lambda i: -D[i]['risk'])
-    rows = ''.join('<div class="tr" role="row" style="--cols:minmax(0,1fr) 60px 70px 90px"><div class="pp">%s<span>%s<span class="sub" style="display:block">%s</span></span></div><span class="n">%d%%</span><span class="n">%d</span><span class="n"><span class="tag %s">%s</span></span></div>' % (av(PUPILS[i]), PUPILS[i], D[i]['why'][0], D[i]['att'], D[i]['sc'], 't-r' if D[i]['lvl'] == 'High' else 't-ys', D[i]['lvl']) for i in order)
+    TC = ['Mrs Okonkwo, class teacher', 'Mr Lawal, Mathematics', 'Mrs Balogun, English', 'Miss Okeke, Basic Science']
+    def prof(i):
+        d = D[i]; rem = []; foc = []
+        if d['att'] < 85:
+            rem.append((TC[0], '12/11', 'Late or absent most Mondays. %s says the journey to school is the problem.' % parent(i)))
+            foc.append('Call %s about getting to school on time.' % parent(i)); foc.append('Look at the register for a pattern, such as which days are missed.')
+        elif d['pa'] - d['att'] >= 8:
+            rem.append((TC[0], '12/11', 'Was regular last term, so something may have changed at home. Worth a gentle call.'))
+            foc.append('Ask %s kindly what has changed.' % PUPILS[i].split(' ')[0])
+        if d['sc'] < 50:
+            rem.append((TC[1], '10/11', 'Finds fractions and word problems hard and does not finish class work.'))
+            foc.append('Sit with the Mathematics teacher to find the topic that is failing.'); foc.append('Give one short catch-up task each week.')
+        if d['ps'] - d['sc'] >= 10:
+            rem.append((TC[2], '09/11', 'Used to answer in class, now quiet. No homework handed in for two weeks.'))
+            foc.append('Check in with the class teacher about homework and mood.')
+        if bal(i) > FEE_TOT / 2:
+            rem.append(('Bursar', '05/11', 'Paid \u20a6%s so far and \u20a6%s is still owed. Parent promised part payment.' % (format(paid(i), ','), format(bal(i), ','))))
+            foc.append('Agree a payment plan before the next exam so the pupil is not sent home.')
+        if not rem: rem.append((TC[0], '10/11', 'Doing fine in class. Flagged by the numbers only.'))
+        if not foc: foc.append('Keep an eye on the next two weeks of attendance and scores.')
+        return dict(n=PUPILS[i], init=initials(PUPILS[i]), lvl=d['lvl'], att=d['att'], pa=d['pa'], sc=d['sc'], ps=d['ps'], why=d['why'], rem=[dict(by=r[0], when=r[1], x=r[2]) for r in rem], foc=foc[:4],
+                    par=parent(i), opt=opted(i), owed=bal(i), paid=paid(i), nm=PUPILS[i])
+    DI = [prof(i) for i in order]
+    ic_x = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+    row = ('<button type="button" class="tr rowb" role="row" style="--cols:minmax(0,1fr) 60px 70px 90px" onClick="{{r.open}}"><div class="pp"><span class="av" style="width:30px;height:30px;font-size:11px">{{r.init}}</span><span>{{r.n}}<span class="sub" style="display:block">{{r.sub}}</span></span></div>'
+           '<span class="n">{{r.att}}</span><span class="n">{{r.sc}}</span><span class="n"><span class="{{r.tg}}">{{r.lvl}}</span></span></button>')
+    tabs = ('<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" class="{{t.cls}}" onClick="{{t.go}}">{{t.l}} <b>{{t.n}}</b></button></sc-for>')
+    modal = ('<sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><div class="mo-b" onClick="{{closeM}}"></div><div class="mo" role="dialog" aria-modal="true" aria-labelledby="mo-t">'
+      '<div class="mo-h"><div class="mo-id"><span class="av" style="width:44px;height:44px;font-size:15px">{{init}}</span><div><div class="lb">JSS 1A &middot; {{par}}</div><h2 id="mo-t" class="mo-t">{{name}}</h2></div></div>'
+      '<button type="button" class="mo-x" onClick="{{closeM}}" aria-label="Close">' + ic_x + '</button></div>'
+      '<div style="margin-top:12px;display:flex;gap:8px;align-items:center"><span class="{{tg}}">{{lvl}} risk</span><sc-if value="{{fuOn}}" hint-placeholder-val="{{ false }}"><span class="tag t-gs">Followed up</span></sc-if><sc-if value="{{wlOn}}" hint-placeholder-val="{{ false }}"><span class="tag t-b">On watchlist</span></sc-if></div>'
+      '<div class="mo-k"><div class="{{aCls}}"><span class="kl">Attendance</span><span class="kv">{{att}}</span><span class="ks">{{attSub}}</span></div><div class="{{sCls}}"><span class="kl">Average score</span><span class="kv">{{sc}}</span><span class="ks">{{scSub}}</span></div><div class="{{fCls}}"><span class="kl">Fees</span><span class="kv">{{fee}}</span><span class="ks">{{feeSub}}</span></div></div>'
+      '<div class="mo-l">Why this pupil is flagged</div><div class="mo-lst"><sc-for list="{{why}}" as="w" hint-placeholder-count="2"><div class="mo-li"><i></i><div>{{w}}</div></div></sc-for></div>'
+      '<div class="mo-l">Comments from teachers</div><div class="mo-lst"><sc-for list="{{rem}}" as="m" hint-placeholder-count="2"><div class="mo-li y"><i></i><div>{{m.x}}<small>{{m.by}} &middot; {{m.when}}</small></div></div></sc-for></div>'
+      '<div class="mo-l">What to focus on</div><div class="mo-lst"><sc-for list="{{foc}}" as="f" hint-placeholder-count="3"><div class="mo-li ok"><i></i><div>{{f}}</div></div></sc-for></div>'
+      '<div class="mo-f"><button type="button" class="btn gh sm" onClick="{{toWl}}">{{wlTxt}}</button><button type="button" class="btn gh sm" onClick="{{toFu}}">{{fuTxt}}</button><button type="button" class="btn sm" onClick="{{msg}}">' + ic('msg', 16) + 'Message the parent</button></div>'
+      '</div></sc-if>')
+    logic = r"""class Component extends DCLogic {
+constructor(p){super(p);this.D=__D__;this.state={tab:'All',sel:-1,wl:[0],fu:[],toast:''};
+if(!window.__inEsc){window.__inEsc=1;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.__inClose)window.__inClose();});}}
+flash(t){this.setState({toast:t});clearTimeout(this._t);this._t=setTimeout(()=>this.setState({toast:''}),3000);}
+fmt(n){return '\u20a6'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+renderVals(){const D=this.D,s=this.state;window.__inClose=()=>this.setState({sel:-1});
+const cnt=t=>D.filter(d=>t==='All'||d.lvl===t).length;
+const tabs=['All','High','Watch'].map(t=>({l:t,n:cnt(t),cls:'tab'+(s.tab===t?' on':''),go:()=>this.setState({tab:t})}));
+const rows=D.map((d,i)=>({d,i})).filter(o=>s.tab==='All'||o.d.lvl===s.tab).map(o=>({n:o.d.n,init:o.d.init,sub:s.fu.includes(o.i)?'Followed up':o.d.why[0],att:o.d.att+'%',sc:o.d.sc,lvl:o.d.lvl,tg:'tag '+(o.d.lvl==='High'?'t-r':'t-ys'),open:()=>this.setState({sel:o.i})}));
+const o={tabs,rows,wl:s.wl.length,open:false,closeM:()=>this.setState({sel:-1}),toast:s.toast,openFirst:()=>this.setState({sel:0})};
+if(s.sel<0)return o;
+const i=s.sel,d=D[i],first=d.n.split(' ')[0];
+const wlOn=s.wl.includes(i),fuOn=s.fu.includes(i);
+Object.assign(o,{open:true,init:d.init,name:d.n,par:d.par,lvl:d.lvl,tg:'tag '+(d.lvl==='High'?'t-r':'t-ys'),wlOn,fuOn,
+ att:d.att+'%',attSub:'last term '+d.pa+'%',aCls:d.att<85?'bad':'',sc:d.sc,scSub:'last term '+d.ps,sCls:d.sc<50?'bad':'',
+ fee:d.owed>0?this.fmt(d.owed):'Paid',feeSub:d.owed>0?'owed of '+this.fmt(185000):'up to date',fCls:d.owed>92500?'bad':'',
+ why:d.why,rem:d.rem,foc:d.foc,
+ wlTxt:wlOn?'Remove from watchlist':'Add to watchlist',fuTxt:fuOn?'Followed up \u2713':'Mark as followed up',
+ toWl:()=>{const w=wlOn?s.wl.filter(x=>x!==i):s.wl.concat([i]);this.setState({wl:w});this.flash(wlOn?first+' removed from the watchlist.':first+' added to the watchlist.');},
+ toFu:()=>{const f=fuOn?s.fu.filter(x=>x!==i):s.fu.concat([i]);this.setState({fu:f});this.flash(fuOn?'Follow-up cleared.':first+' marked as followed up.');},
+ msg:()=>this.flash(d.opt?'Message ready for '+d.par+' (SMS). Demo: nothing is sent.':d.par+' has not opted in to messages. Call instead.')});
+return o;}
+}"""
+    css = MO_CSS + ".rowb{font:inherit;color:inherit;text-align:left;width:100%;background:none;border:0;cursor:pointer;transition:background .3s}.rowb:hover{background:#f4f6fd}.rowb:focus-visible{outline:2px solid #2746fb;outline-offset:-2px}button.tab{font-family:inherit;cursor:pointer}"
     subj = ''.join('<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:150px;font-weight:600">%s</span><div class="bar %s" style="flex:1;margin:0"><i style="width:%d%%"></i></div><b style="width:70px;text-align:right">%d <span style="color:%s;font-size:12px">%+d</span></b></div>' % (n, 'r1' if d < 0 else '', v, v, '#b3261e' if d < 0 else '#0a7a4b', d) for n, v, d in [('English', 66, 3), ('Mathematics', 58, -4), ('Basic Science', 64, 1), ('Civic Education', 71, 5)])
     body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
       + kpi('NEED A LOOK', str(hi + wa), '%d high, %d to watch' % (hi, wa), 'bl', icon='alert', style='grid-column:span 3')
       + kpi('ATTENDANCE', '93.1%', 'down 1.2 on last term', icon='check', style='grid-column:span 3')
       + kpi('AVERAGE SCORE', '66', 'down 2 on last term', 'nv2', icon='grade', style='grid-column:span 3')
-      + kpi('WATCHLIST', '1', 'pupils you follow', icon='users', style='grid-column:span 3')
-      + '<div class="card" style="grid-column:span 7;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>Pupils to check first</b><div class="tabs" style="margin:0">' + tab('All', hi + wa, True) + tab('High', hi) + tab('Watch', wa) + '</div></div><div class="scr" style="flex:1"><div class="tb">' + rows + '</div></div></div>'
-      '<div style="grid-column:span 5;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto"><div class="card" style="padding:14px 18px"><b>Does attendance matter here?</b><div class="sub">Average score by attendance band</div>' + bars + '</div><div class="card" style="padding:14px 18px"><b>Subjects, this term against last</b>' + subj + '</div></div></div>')
-    screen('AInsight', 'admin', 'AInsight', 'INSIGHT PRO <i>/</i> JSS 1A', 'Early warnings', '<a class="btn" href="AInsightPupil.dc.html">Open first pupil</a>', body)
+      + kpi('WATCHLIST', '{{wl}}', 'pupils you follow', icon='users', style='grid-column:span 3')
+      + '<div class="card" style="grid-column:span 7;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>Pupils to check first</b><div class="tabs" style="margin:0">' + tabs + '</div></div><div class="scr" style="flex:1"><div class="tb"><sc-for list="{{rows}}" as="r" hint-placeholder-count="6">' + row + '</sc-for></div></div></div>'
+      '<div style="grid-column:span 5;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto"><div class="card" style="padding:14px 18px"><b>Does attendance matter here?</b><div class="sub">Average score by attendance band</div>' + bars + '</div><div class="card" style="padding:14px 18px"><b>Subjects, this term against last</b>' + subj + '</div></div></div>' + modal + TOAST)
+    screen('AInsight', 'admin', 'AInsight', 'INSIGHT PRO <i>/</i> JSS 1A', 'Early warnings', '<button type="button" class="btn" onClick="{{openFirst}}">Open first pupil</button>', body, logic.replace('__D__', json.dumps(DI)), css=css)
     i = order[0]; d = D[i]
     why = ''.join('<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7"><span class="tag %s">!</span><span>%s</span></div>' % ('t-r' if d['lvl'] == 'High' else 't-ys', w) for w in d['why'])
     cmp_ = ''.join('<div style="display:flex;align-items:center;gap:10px;padding:5px 0"><span style="width:90px;font-weight:600">%s</span><div class="bar %s" style="flex:1;margin:0"><i style="width:%d%%"></i></div><b style="width:50px;text-align:right">%d</b></div>' % (l, 'r1' if r else '', v, v) for l, v, r in [('Last term', d['pa'], 0), ('This term', d['att'], d['att'] < d['pa'])])
