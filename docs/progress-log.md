@@ -258,3 +258,6 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Network campus: the attendance card and the "Today at the campus" card now size to their content and scroll once they reach the page maximum; more padding at the bottom of the attendance card.
 - Report card settings: removed the grey outline on the info banner at the top of the page.
 - Boards: ParentPage, AParents, PupilTest, NCampus, AReportSettings (generated from `app/money.py` and `app/admin.py`). Checked in a browser only.
+
+## School goals: smaller stepper buttons
+- The minus and plus buttons on Set your goals went from 52px to 36px (about 30% smaller), with a smaller symbol. They still step the value. Checked in a browser only.
