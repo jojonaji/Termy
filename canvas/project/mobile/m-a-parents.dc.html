@@ -404,7 +404,7 @@ body{background-image:none;background:#dfe5f3}
 #shell .c.bl .glass{background:#fff!important;color:var(--ink)!important;border:0!important;box-shadow:0 6px 16px -8px rgba(13,19,48,.35)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 #shell .c.bl .glass b{color:var(--ink)}
 /* line chart */
-#shell .lchart{display:block;margin-top:4px;overflow:visible}
+#shell .lchart{display:block;margin-top:4px;overflow:visible;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}#shell .lchart:focus-visible{outline:3px solid #0d1330;outline-offset:3px}
 #shell .lchart .lcl{stroke-dasharray:600;stroke-dashoffset:600;animation:lcdraw 1.2s cubic-bezier(.16,1,.3,1) .1s forwards}
 @keyframes lcdraw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){#shell .lchart .lcl{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}

@@ -238,8 +238,8 @@ def exams():
     screen('TExams', 'teacher', 'TExams', 'EXAMS AND TESTS', 'Exam papers', '<a class="btn" href="TExamEditor.dc.html">' + ic('plus', 16) + 'New exam paper</a>', body, title='Termy exam papers')
 
 # ---------------- Exam editor ----------------
-EX_CSS = (".qc{background:#fcfdff;border:2px solid #d9e0f2;border-left:6px solid #2746fb;padding:12px 14px;margin-bottom:10px;transition:border-color .5s cubic-bezier(.16,1,.3,1);animation:rise .7s cubic-bezier(.16,1,.3,1) both}"
-  ".qc:hover{border-color:#0d1330}.qc.f{border-left-color:#efbc2c}.qc.t{border-left-color:#0d1330}"
+EX_CSS = (".qc{background:#fcfdff;border:2px solid #d9e0f2;padding:12px 14px;margin-bottom:10px;transition:border-color .5s cubic-bezier(.16,1,.3,1);animation:rise .7s cubic-bezier(.16,1,.3,1) both}"
+  ".qc:hover{border-color:#0d1330}"
   ".qn{font:800 20px 'DM Sans',sans-serif;letter-spacing:-.04em;width:38px}"
   ".ib{width:32px;height:32px;border:0;background:#fcfdff;box-shadow:inset 0 0 0 2px #d9e0f2;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .4s cubic-bezier(.16,1,.3,1),box-shadow .4s,color .4s}.ib:hover{background:#efbc2c;box-shadow:none}.ib.d:hover{background:#b3261e;color:#fff}"
   ".op{display:flex;box-shadow:inset 0 0 0 2px #d9e0f2;background:#fcfdff;transition:box-shadow .4s cubic-bezier(.16,1,.3,1)}.op.ok{box-shadow:inset 0 0 0 2px #0a7a4b;background:#f1faf5}"

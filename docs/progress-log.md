@@ -264,3 +264,10 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 
 ## Month tabs: empty badge removed
 - The month tabs on Expenses and Staff pay drew an empty grey badge (a dash) next to each month. The badge is now left out when there is no count. Checked in a browser only.
+
+## Drag-to-read line charts, roomier Admin home lists, no coloured card edges
+- Every line chart now has a draggable blue end dot: drag it (or use the arrow keys, Home and End when it has focus) across the line to read the value for each week or day, shown in the flag beside it. Desktop: School today, Teacher home, both Statistics boards. Mobile app: Teacher home and Statistics. Dragging does not open the card's link. On the mobile Teacher home the chart card is no longer one big link; only "Stats →" is.
+- School today: "Needs you now" and "This morning" rows have the same roomy spacing and both lists scroll inside their cards; the chart and heatmap card heights were rebalanced.
+- Class page: the "Lowest attendance" rows are plain hairline rows with a soft pill for the percentage, no embossed boxes.
+- Removed the coloured strip at the start of cards: Statistics main-goal card, exam editor question cards, Compare toast, and the mobile exam question cards. The attendance register row status colours (present, absent, late) were left on purpose.
+- Checked in a browser only (1366 wide and a 390 wide window); not on a real phone, touchscreen or 32-inch monitor.
