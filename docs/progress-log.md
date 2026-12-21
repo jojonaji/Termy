@@ -243,3 +243,6 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Admin sign-in overlay step cards are capped at 380px so they match the teacher access page.
 - Reset password keeps its grid, which now runs to the screen edge.
 - Done in `deploy/build_site.py` (fluid auth layout); `Login.dc.html` only got the card width cap. Not checked on a real 32-inch monitor.
+
+## Sign up screen matches the other sign-in screens
+- Join Termy overlay step cards capped at 380px (same as admin and teacher). Wide-monitor layout (white to the edge, picture about 58%) was already shared; checked at 2560, 1920 and 1366 wide in a browser.
