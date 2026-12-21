@@ -53,8 +53,25 @@
 .rv{opacity:1}
 @supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
 @keyframes rv{from{opacity:.3;transform:translateY(56px)}to{opacity:1;transform:none}}
+/* ===== mosaic cards (Jojo 21/12): track-resize behaviour like the Framer mosaic. Grid weights follow the pointer, see the script below ===== */
+.mz{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.mz .bn{min-height:var(--mh,0);transform:none;border-radius:18px}
+.mz .bn:hover{transform:none}
+.bn .fl{font-size:calc(var(--s)*1px);line-height:1.06}
+@media (min-width:600px){
+.mz{grid-template-columns:1.9148fr 3.4fr 1.9148fr;grid-template-rows:1.9148fr 3.4fr 1.9148fr;grid-template-areas:none;height:min(880px,max(720px,calc(100vh - 120px)));padding:0}
+.mz .bn{container-type:size;min-width:0;min-height:0;overflow:hidden;padding:clamp(14px,2.2cqw,28px);gap:clamp(8px,1.4cqh,24px)}
+.mz .bn .fl{font-size:min(calc(var(--s)*1px),calc(var(--c)*1cqw),calc(var(--d,24)*1cqh));line-height:1.06}
+.mz .bn .lab{font-size:clamp(10px,1.7cqw,12px)}
+.mz .bn .chip,.mz .bn .armt{font-size:clamp(10px,1.9cqw,14px)}
+@container (max-height:270px){.hs{display:none!important}}
+@container (max-height:150px){.hs2{display:none!important}}
+.mz .bn svg.lg{height:min(84px,26cqh);width:auto}
+@container (max-width:300px){.hw{display:none!important}}
+}
+@media (prefers-reduced-motion:reduce){.mz .bn{transition-duration:0s}}
 .bn{background:#2746fb;color:#fff;border-radius:12px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:24px;box-shadow:0 0 0 1px rgba(39,70,251,0);transition:background .7s var(--ease),color .7s var(--ease),box-shadow .7s var(--ease),transform .7s var(--ease)}
-.bn:hover{background:#fcfdff;color:#0d1330;box-shadow:0 0 0 1px #d9e0f2,0 28px 56px rgba(13,19,48,.14);transform:translateY(-2px)}
+.bn:hover{background:#fcfdff;color:#0d1330;box-shadow:0 0 0 1px #d9e0f2,0 28px 56px rgba(13,19,48,.14)}
 .bn .chip{background:rgba(255,255,255,.2);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;transition:background .7s var(--ease),color .7s var(--ease)}
 .bn:hover .chip{background:#e9edff;color:#2746fb}
 .bn .armt{background:rgba(255,255,255,.16);padding:10px 12px;font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;font-size:14px;transition:background .7s var(--ease),color .7s var(--ease)}
@@ -308,7 +325,17 @@ Attendance first. Grades, timetable and statistics follow.
 <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#2746fb">MADE FOR SCHOOLS LIKE YOURS</div>
 <h2 style="margin:12px 0 0;font-family:'DM Sans',system-ui,sans-serif;font-weight:800;font-size:64px;line-height:62px;letter-spacing:-0.04em;max-width:900px">Replaces the paper register, not the way you teach.</h2>
 </div>
-<div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-items:stretch"><div class="rv" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px"><div class="bn" style="min-height:335px;flex:1 1 auto;"><div><div class="lab">FOR THE HEAD</div><div class="big" style="font-size:42px;line-height:44px;margin-top:10px">20 registers a day. One screen shows which are still open.</div></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px"><div class="armt">JSS 1A</div><div class="armt">JSS 1B</div><div class="armt open">JSS 1C</div><div class="armt">JSS 2A</div><div class="armt">JSS 2B</div><div class="armt open">JSS 2C</div><div class="armt">JSS 3A</div><div class="armt">JSS 3B</div></div></div><div class="bn" style="min-height:211px;flex:1 1 auto;"><div style="display:flex;gap:6px"><span class="chip">.xlsx</span><span class="chip">.csv</span></div><div style="display:flex;gap:8px;align-self:center"><div class="wf" style="width:96px;height:40px"></div><div class="wf solid" style="width:40px;height:40px"></div></div><div class="big" style="font-size:26px;line-height:28px">Bring your Excel class list. Termy checks it before it saves.</div></div><div class="bn" style="min-height:179px;flex:1 1 auto;"><div class="lab">FOR THE TEACHER</div><div class="big" style="font-size:34px;line-height:36px">Marked the wrong pupil? Fix it the same day.</div></div></div><div class="rv" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px"><div class="bn" style="min-height:203px;flex:1 1 auto;"><div class="lab">YOUR SCHOOL, YOUR MARK</div><div style="align-self:center"><svg width="84" height="84" viewBox="0 0 48 48" role="img" aria-label="Sample school logo"><path class="mc-arch" d="M4 44V24A20 20 0 0 1 24 4H44V44Z" fill="#0a7a4b"></path><circle class="mc-dot" cx="33" cy="33" r="9" fill="#efbc2c"></circle></svg></div><div class="big" style="font-size:24px;line-height:26px">Each school brings its own logo and name.</div></div><div class="bn" style="min-height:335px;flex:1 1 auto;"><div class="lab">BUILT FOR A CLASS OF 40</div><div><div class="big" style="font-size:96px;line-height:92px">2 min</div><div style="font-size:18px;line-height:26px;margin-top:12px;max-width:300px">Mark all present, change the few who are not, save. That is the whole job.</div></div><div style="display:flex;gap:6px"><div class="armt" style="width:44px;text-align:center">P</div><div class="armt" style="width:44px;text-align:center">A</div><div class="armt open" style="width:44px;text-align:center">L</div></div></div><div class="bn" style="min-height:156px;flex:1 1 auto;"><div class="big" style="font-size:30px;line-height:32px">See it with your own register.</div><a href="#demo" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;background:#fcfdff;color:#0d1330;font-size:15px;font-weight:600;text-decoration:none;align-self:flex-start;border-radius:12px">Book a demo <span aria-hidden="true">→</span></a></div></div><div class="rv" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px"><div class="bn" style="min-height:257px;flex:1 1 auto;"><div class="lab">LOCAL BY DEFAULT</div><div class="big" style="font-size:56px;line-height:56px">14/11/2026</div><div class="big" style="font-size:24px;line-height:26px">Dates, three terms and names the way your school writes them.</div></div><div class="bn" style="min-height:281px;flex:1 1 auto;"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">1366 × 768</span><span class="chip">Older Chrome</span></div><div style="display:flex;gap:8px;align-self:center;align-items:flex-end"><div class="wf solid" style="width:120px;height:80px"></div><div class="wf" style="width:60px;height:40px"></div></div><div class="big" style="font-size:26px;line-height:28px">Light on data. Made for the computers your school already has.</div></div><div class="bn" style="min-height:156px;flex:1 1 auto;"><div style="display:flex;gap:6px"><span class="chip">Later</span></div><div class="big" style="font-size:28px;line-height:30px">Parents will see attendance too.</div></div></div></div>
+<div class="mz rv" id="mosaic" aria-label="What Termy does for a school">
+<div class="bn" style="--mh:335px"><div><div class="lab">FOR THE HEAD</div><div class="big fl" style="--s:42;--c:10;--d:22;margin-top:10px">20 registers a day. One screen shows which are still open.</div></div><div class="hs" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px"><div class="armt">JSS 1A</div><div class="armt">JSS 1B</div><div class="armt open">JSS 1C</div><div class="armt">JSS 2A</div><div class="armt">JSS 2B</div><div class="armt open">JSS 2C</div><div class="armt">JSS 3A</div><div class="armt">JSS 3B</div></div></div>
+<div class="bn" style="--mh:203px"><div class="lab">YOUR SCHOOL, YOUR MARK</div><div class="hs2" style="align-self:center"><svg class="lg" width="84" height="84" viewBox="0 0 48 48" role="img" aria-label="Sample school logo"><path class="mc-arch" d="M4 44V24A20 20 0 0 1 24 4H44V44Z" fill="#0a7a4b"></path><circle class="mc-dot" cx="33" cy="33" r="9" fill="#efbc2c"></circle></svg></div><div class="big fl" style="--s:24;--c:9">Each school brings its own logo and name.</div></div>
+<div class="bn" style="--mh:257px"><div class="lab">LOCAL BY DEFAULT</div><div class="big fl" style="--s:56;--c:13;--d:34">14/11/2026</div><div class="big fl hs" style="--s:24;--c:9">Dates, three terms and names the way your school writes them.</div></div>
+<div class="bn" style="--mh:211px"><div class="hs" style="display:flex;gap:6px"><span class="chip">.xlsx</span><span class="chip">.csv</span></div><div class="hs2" style="display:flex;gap:8px;align-self:center"><div class="wf" style="width:96px;height:40px"></div><div class="wf solid" style="width:40px;height:40px"></div></div><div class="big fl" style="--s:26;--c:9">Bring your Excel class list. Termy checks it before it saves.</div></div>
+<div class="bn" style="--mh:335px"><div class="lab">BUILT FOR A CLASS OF 40</div><div><div class="big fl" style="--s:96;--c:20;--d:50;line-height:.96">2 min</div><div class="hs hw" style="font-size:18px;line-height:26px;margin-top:12px;max-width:300px">Mark all present, change the few who are not, save. That is the whole job.</div></div><div class="hs" style="display:flex;gap:6px"><div class="armt" style="width:44px;text-align:center">P</div><div class="armt" style="width:44px;text-align:center">A</div><div class="armt open" style="width:44px;text-align:center">L</div></div></div>
+<div class="bn" style="--mh:281px"><div class="hs" style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">1366 &times; 768</span><span class="chip">Older Chrome</span></div><div class="hs2" style="display:flex;gap:8px;align-self:center;align-items:flex-end"><div class="wf solid" style="width:120px;height:80px"></div><div class="wf" style="width:60px;height:40px"></div></div><div class="big fl" style="--s:26;--c:9">Light on data. Made for the computers your school already has.</div></div>
+<div class="bn" style="--mh:179px"><div class="lab hs">FOR THE TEACHER</div><div class="big fl" style="--s:34;--c:10">Marked the wrong pupil? Fix it the same day.</div></div>
+<div class="bn" style="--mh:156px"><div class="big fl" style="--s:30;--c:9.5">See it with your own register.</div><a class="bk" href="#demo" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;background:#fcfdff;color:#0d1330;font-size:15px;font-weight:600;text-decoration:none;align-self:flex-start;border-radius:12px;white-space:nowrap">Book a demo <span aria-hidden="true">&rarr;</span></a></div>
+<div class="bn" style="--mh:156px"><div class="hs" style="display:flex;gap:6px"><span class="chip">Later</span></div><div class="big fl" style="--s:28;--c:9.5">Parents will see attendance too.</div></div>
+</div>
 </div>
 
 <!-- DEMO -->
@@ -360,6 +387,22 @@ Attendance first. Grades, timetable and statistics follow.
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3500}}'>
+(function(){if(window.__mzOn)return;window.__mzOn=1;
+var S=2.4,R=.24,SM=.11,cur={x:.5,y:.5},tg={x:.5,y:.5},raf=0,inside=false;
+function lo(p,n){var i=Math.max(.04,R),o=[];for(var a=0;a<n;a++){var d=p-(a+.5)/n,w=Math.exp(-(d*d)/(2*i*i));o.push(Math.max(.18,1+w*S).toFixed(4)+'fr');}return o.join(' ');}
+function el(){return document.getElementById('mosaic');}
+function apply(m){m.style.gridTemplateColumns=lo(cur.x,3);m.style.gridTemplateRows=lo(cur.y,3);}
+function live(m){return m.offsetWidth>=1000&&window.matchMedia('(hover:hover)').matches;}
+function tick(){raf=0;var m=el();if(!m)return;var k=window.matchMedia('(prefers-reduced-motion:reduce)').matches?1:SM;cur.x+=(tg.x-cur.x)*k;cur.y+=(tg.y-cur.y)*k;apply(m);
+if(Math.abs(tg.x-cur.x)>.0004||Math.abs(tg.y-cur.y)>.0004)raf=requestAnimationFrame(tick);else{cur.x=tg.x;cur.y=tg.y;apply(m);}}
+function go(){if(!raf)raf=requestAnimationFrame(tick);}
+function cl(v){return Math.max(0,Math.min(1,v));}
+document.addEventListener('pointermove',function(e){var m=el();if(!m||!live(m)){if(m&&inside){inside=false;m.style.gridTemplateColumns=m.style.gridTemplateRows='';}return;}
+var r=m.getBoundingClientRect();var inb=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+if(inb){inside=true;tg.x=cl((e.clientX-r.left)/r.width);tg.y=cl((e.clientY-r.top)/r.height);go();}else if(inside){inside=false;tg.x=.5;tg.y=.5;go();}},{passive:true});
+document.addEventListener('pointerleave',function(){if(inside){inside=false;tg.x=.5;tg.y=.5;go();}});
+window.addEventListener('blur',function(){if(inside){inside=false;tg.x=.5;tg.y=.5;go();}});
+})();
 class Component extends DCLogic {
 constructor(props) {
 super(props);
