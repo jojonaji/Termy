@@ -237,3 +237,9 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - New desktop board AReportSettings (/web-app/a-report-settings): school on the card, houses, grading scale, skills, pages, with a live preview. "Report card" link added to the admin side menu under Set up (injected in place into 33 boards).
 - Checked in a browser against the built site: report card and settings pages render with no errors; link check 62 pages, 71 internal links, none broken.
 
+
+## Sign-in screens fill any monitor
+- Admin sign in, Class teacher access and Join Termy now fill the whole window on wide monitors (checked at 2560x1300, 1920x1080, 1366x768 and 900x700 in a browser): picture about 58%, white form pane for the rest, white to the edge, form content a little smaller and centred.
+- Admin sign-in overlay step cards are capped at 380px so they match the teacher access page.
+- Reset password keeps its grid, which now runs to the screen edge.
+- Done in `deploy/build_site.py` (fluid auth layout); `Login.dc.html` only got the card width cap. Not checked on a real 32-inch monitor.

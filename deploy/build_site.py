@@ -124,6 +124,25 @@ def board(src, name, out, kind, title):
                '#root{width:1366px;height:768px;overflow:hidden;background:#f4f6fa}'
                '#root .app,#root>.pg,#root>.pg>div{width:100%!important;height:100%!important}</style>')
         extra = ''
+    if kind == 'auth' and name in ('Login', 'SchoolCode', 'Signup'):
+        # sign-in screens fill the whole window on any monitor: picture about 58%, white form pane for the rest,
+        # white all the way to the edge (no scaled 1366 box with grey around it), a little smaller than before
+        import re as _re
+        pat = _re.compile(r'<div style="((?:position:relative;)?)width:440px;flex:none;background:#fcfdff;box-sizing:border-box;padding:28px (?:56|72)px;')
+        assert pat.search(body), name + ' form pane not found'
+        body = pat.sub(lambda m: '<div class="authr" style="' + m.group(1) + 'width:42%;min-width:420px;flex:none;background:#fcfdff;box-sizing:border-box;padding:28px 48px;align-items:center;', body, count=1)
+        fit = ('function fit(){var d=document.documentElement,w=d.clientWidth,z=Math.max(.75,Math.min(w/1366,1.25)),r=document.getElementById("root");'
+               'r.style.zoom=z;r.style.width=Math.ceil(w/z)+"px";r.style.height=Math.floor(window.innerHeight/z)+"px";}')
+        css = ('<style>html,body{margin:0;background:#fcfdff}body{overflow-x:hidden}'
+               '#root{overflow:hidden;background:#fcfdff}#root>.pg,#root>.pg>div{width:100%!important;height:100%!important}'
+               '#root .authr>*:not(.ill){width:100%;max-width:340px;box-sizing:border-box}</style>')
+        extra = ''
+    if kind == 'auth' and name == 'Forgot':
+        # reset-password card: the grid background now runs to the edge of any monitor
+        fit = ('function fit(){var d=document.documentElement,w=d.clientWidth,z=Math.max(.75,Math.min(w/1366,1.25)),r=document.getElementById("root");'
+               'r.style.zoom=z;r.style.width=Math.ceil(w/z)+"px";r.style.height=Math.floor(window.innerHeight/z)+"px";}')
+        css = ('<style>html,body{margin:0;background:#f3f6fd}body{overflow-x:hidden}'
+               '#root{overflow:hidden;background:#f3f6fd}#root .app,#root>.pg,#root>.pg>div{width:100%!important;height:100%!important}</style>')
     html = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>' + title + '</title>'
