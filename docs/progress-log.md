@@ -227,3 +227,8 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Print view tested in a browser: 2 pages, no overflow, no errors. Not tested on a real phone or printer.
 - Later (said "for now"): admin settings so each school sets its own logo, house colours, grading scale and skills teachers rate. Today the school name, crest, grading scale and skills list are fixed.
 
+## Report card settings (admin)
+- Mobile app `/a/rcset` (Admin More, Set up, "Report card"): school name, line under the name, principal, next term date, logo upload or crest colour, four sporting houses (name and colour), grading boundaries (A to E, with two presets; A green to F red stays), conduct skills (3 to 8, add and remove), one or two pages.
+- Every report card, conduct form and grade tag in the app now reads these settings. Removing a skill also drops its saved ratings.
+- Browser-tested only (settings, logo upload, print preview, conduct form). Settings are held in the demo state: they reset on reload, as everything else in the demo does. No desktop board for settings yet.
+

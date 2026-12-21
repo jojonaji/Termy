@@ -529,10 +529,10 @@
       "page": "mobile-app"
     },
     "mobile/m-a-more.dc.html": {
-      "x": 3290,
-      "y": 20176,
+      "x": 3760,
+      "y": 20555,
       "w": 390,
-      "h": 1828,
+      "h": 1892,
       "title": "Mobile: Admin: More",
       "page": "mobile-app"
     },
@@ -752,8 +752,8 @@
       "page": "mobile-app"
     },
     "mobile/m-a-fee.dc.html": {
-      "x": 2820,
-      "y": 20176,
+      "x": 3290,
+      "y": 20555,
       "w": 390,
       "h": 865,
       "title": "Mobile: Admin: Pupil fee",
@@ -784,24 +784,24 @@
       "page": "mobile-app"
     },
     "mobile/m-a-parents.dc.html": {
-      "x": 1410,
-      "y": 20176,
+      "x": 1880,
+      "y": 20555,
       "w": 390,
       "h": 2672,
       "title": "Mobile: Admin: Parent Connect",
       "page": "mobile-app"
     },
     "mobile/m-a-adm.dc.html": {
-      "x": 1880,
-      "y": 20176,
+      "x": 2350,
+      "y": 20555,
       "w": 390,
       "h": 1132,
       "title": "Mobile: Admin: Admissions",
       "page": "mobile-app"
     },
     "mobile/m-a-applicant.dc.html": {
-      "x": 2350,
-      "y": 20176,
+      "x": 2820,
+      "y": 20555,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Applicant",
@@ -1059,7 +1059,7 @@
     },
     "mobile/m-n-home.dc.html": {
       "x": 0,
-      "y": 23548,
+      "y": 23927,
       "w": 390,
       "h": 1220,
       "title": "Mobile: Network: Home",
@@ -1067,7 +1067,7 @@
     },
     "mobile/m-n-campus.dc.html": {
       "x": 470,
-      "y": 23548,
+      "y": 23927,
       "w": 390,
       "h": 1034,
       "title": "Mobile: Network: One campus",
@@ -1075,7 +1075,7 @@
     },
     "mobile/m-n-compare.dc.html": {
       "x": 940,
-      "y": 23548,
+      "y": 23927,
       "w": 390,
       "h": 844,
       "title": "Mobile: Network: Compare",
@@ -1083,7 +1083,7 @@
     },
     "mobile/m-n-more.dc.html": {
       "x": 1410,
-      "y": 23548,
+      "y": 23927,
       "w": 390,
       "h": 844,
       "title": "Mobile: Network: Campuses",
@@ -1124,24 +1124,24 @@
       "page": "mobile-app"
     },
     "mobile/m-a-insight.dc.html": {
-      "x": 0,
-      "y": 20176,
+      "x": 470,
+      "y": 20555,
       "w": 390,
       "h": 1619,
       "title": "Mobile: Admin: Insight Pro",
       "page": "mobile-app"
     },
     "mobile/m-a-insightc.dc.html": {
-      "x": 470,
-      "y": 20176,
+      "x": 940,
+      "y": 20555,
       "w": 390,
       "h": 1951,
       "title": "Mobile: Admin: Insight, JSS 1A",
       "page": "mobile-app"
     },
     "mobile/m-a-risk.dc.html": {
-      "x": 940,
-      "y": 20176,
+      "x": 1410,
+      "y": 20555,
       "w": 390,
       "h": 1057,
       "title": "Mobile: Admin: Insight, one pupil",
@@ -1244,8 +1244,8 @@
       "page": "mobile-app"
     },
     "mobile/m-a-reorder.dc.html": {
-      "x": 3760,
-      "y": 17724,
+      "x": 0,
+      "y": 20555,
       "w": 390,
       "h": 844,
       "title": "Mobile: Admin: Reorder list",
@@ -1282,6 +1282,14 @@
       "w": 390,
       "h": 1604,
       "title": "Mobile: Teacher: Print report card",
+      "page": "mobile-app"
+    },
+    "mobile/m-a-rcset.dc.html": {
+      "x": 3760,
+      "y": 17724,
+      "w": 390,
+      "h": 2631,
+      "title": "Mobile: Admin: Report card settings",
       "page": "mobile-app"
     }
   },
@@ -1453,7 +1461,7 @@
       "kind": "title1",
       "text": "Mobile app: network owner",
       "x": 0,
-      "y": 23248,
+      "y": 23627,
       "w": 240,
       "maxW": 4150,
       "page": "mobile-app"
@@ -1612,7 +1620,8 @@
     "mobile/m-a-reorder.dc.html",
     "mobile/m-t-conduct.dc.html",
     "mobile/m-t-activities.dc.html",
-    "mobile/m-t-card.dc.html"
+    "mobile/m-t-card.dc.html",
+    "mobile/m-a-rcset.dc.html"
   ],
   "pages": [
     {
