@@ -135,7 +135,7 @@ pv:st.hc.map((c,i)=>({bg:C[c],n:st.hn[i]}))};}
 }"""
     card = 'class="c" style="padding:22px;display:flex;flex-direction:column;gap:12px"'
     h2 = 'style="margin:0;font:800 20px/24px \'DM Sans\',sans-serif;letter-spacing:-.03em"'
-    body = ('<div class="banner info" style="flex:none">' + ic('gear', 18) + '<span>These settings decide what every teacher and parent sees on the printed report card, the conduct form and the grade tags. Changes apply to all report cards.</span></div>'
+    body = ('<div class="banner info" style="flex:none;box-shadow:none;border:0">' + ic('gear', 18) + '<span>These settings decide what every teacher and parent sees on the printed report card, the conduct form and the grade tags. Changes apply to all report cards.</span></div>'
       '<sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div class="banner warn" style="flex:none" role="status">' + ic('alert', 18) + '<span>{{msg}}</span></div></sc-if>'
       '<div style="display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start;flex:none"><div style="display:flex;flex-direction:column;gap:18px;min-width:0">'
       # school

@@ -38,6 +38,21 @@ PC = round(100.0 * TOTC / (FEE_TOT * len(PUPILS)))
 
 def tab(label, n, on=False): return '<span class="tab%s" style="pointer-events:none">%s <b>%s</b></span>' % (' on' if on else '', label, n)
 def sw(on): return '<span class="sw%s" role="img" aria-label="%s" style="display:inline-block"></span>' % (' on' if on else '', 'On' if on else 'Off')
+def tsw(k):
+    """Clickable switch bound to state key k (needs tlogic)."""
+    return '<button type="button" class="{{c_%s}}" onClick="{{t_%s}}" role="switch" aria-pressed="{{p_%s}}" aria-label="{{l_%s}}" style="display:inline-block;cursor:pointer"></button>' % (k, k, k, k)
+def tlogic(keys, extra=''):
+    """DC logic with on/off state for each (key, label, start) and a toast."""
+    init = ','.join('%s:%s' % (k, 'true' if on else 'false') for k, _, on in keys)
+    labs = ','.join("%s:%r" % (k, l) for k, l, _ in keys)
+    return ('class Component extends DCLogic {\n'
+            'constructor(p){super(p);this.state={%s,toast:\'\'};this.L={%s};}\n'
+            'flash(m){ this.setState({toast:m}); clearTimeout(this._t); this._t=setTimeout(()=>this.setState({toast:\'\'}),2600); }\n'
+            'flip(k){ const v=!this.state[k]; this.setState({[k]:v}); this.flash(this.L[k]+(v?\': on.\':\': off.\')); }\n'
+            'renderVals(){ const s=this.state,o={toast:s.toast};'
+            'Object.keys(this.L).forEach(k=>{o[\'c_\'+k]=s[k]?\'sw on\':\'sw\';o[\'p_\'+k]=!!s[k];o[\'l_\'+k]=this.L[k]+(s[k]?\', on\':\', off\');o[\'t_\'+k]=()=>this.flip(k);});'
+            '%s return o; }\n}' % (init, labs, extra))
+TOAST = '<div class="toast" role="status" aria-live="polite" style="position:fixed" sc-if="{{toast}}"><i></i>{{toast}}</div>'
 def hdr(cols, labels): return '<div class="tr hdr" role="row" style="--cols:%s">%s</div>' % (cols, ''.join('<span%s>%s</span>' % (' class="n"' if l.startswith('>') else '', l.lstrip('>')) for l in labels))
 def av(n): return '<span class="av" style="width:30px;height:30px;font-size:11px">%s</span>' % initials(n)
 def seg(items, on): return '<div class="seg" style="display:flex;gap:2px;margin:0">%s</div>' % ''.join('<span class="tab%s" style="pointer-events:none;flex:1;justify-content:center">%s</span>' % (' on' if x == on else '', x) for x in items)
@@ -102,13 +117,13 @@ def digest_bubble():
 
 def parents_admin():
     opt = sum(1 for i in range(len(PUPILS)) if opted(i))
-    goes = ''.join('<div style="display:flex;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>%s</b><div class="sub">%s</div></div>%s</div>' % (t, s, sw(True)) for t, s in
-        [('Weekly digest', 'Attendance, homework due and fee balance, Fridays 15:00'), ('Late and absent alerts', 'Sent after the register is saved'), ('Fee reminders', 'Only for parents with a balance')])
+    GO = [('Weekly digest', 'Attendance, homework due and fee balance, Fridays 15:00'), ('Late and absent alerts', 'Sent after the register is saved'), ('Fee reminders', 'Only for parents with a balance')]
+    goes = ''.join('<div style="display:flex;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>%s</b><div class="sub">%s</div></div>%s</div>' % (t, s, tsw('g%d' % k)) for k, (t, s) in enumerate(GO))
     cols = 'minmax(0,1.3fr) minmax(0,1.3fr) 110px 100px'
     rows = hdr(cols, ['PARENT', 'CHILD', 'CHANNEL', '>ON'])
     for i, n in enumerate(PUPILS[:14]):
         o = opted(i)
-        rows += '<div class="tr" role="row" style="--cols:%s"><div class="pp">%s<b>%s</b></div><span class="q">%s</span><span>%s</span><span class="n">%s</span></div>' % (cols, av(parent(i).split(' ', 1)[1]), parent(i), n, ('WhatsApp' if wa(i) else 'SMS') if o else '<span class="tag t-n">In-app only</span>', sw(o))
+        rows += '<div class="tr" role="row" style="--cols:%s"><div class="pp">%s<b>%s</b></div><span class="q">%s</span><span>%s</span><span class="n">%s</span></div>' % (cols, av(parent(i).split(' ', 1)[1]), parent(i), n, ('WhatsApp' if wa(i) else 'SMS') if o else '<span class="tag t-n">In-app only</span>', tsw('p%d' % i))
     body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
       + kpi('OPTED IN FOR MESSAGES', '478', 'of 640 parents. Only they get messages.', 'bl', icon='msg', style='grid-column:span 4')
       + kpi('LAST DIGEST', 'Fri 13/11', 'at 15:00, to 478 parents', icon='cal', style='grid-column:span 4')
@@ -117,7 +132,8 @@ def parents_admin():
       '<div class="card" style="grid-column:span 7;display:flex;flex-direction:column;min-height:0"><div class="ch"><b>JSS 1A parents</b><span class="tag t-n">%d of %d opted in</span></div><div class="scr" style="flex:1"><div class="tb">%s</div></div></div>' % (opt, len(PUPILS), rows) +
       '</div>')
     screen('AParents', 'admin', 'AParents', 'MONEY AND INTAKE <i>/</i> PARENT CONNECT', 'Parents',
-           '<a class="btn gh" href="ParentPage.dc.html">See what a parent sees</a><a class="btn" href="AParents.dc.html">' + ic('msg', 16) + 'Send digest now</a>', body)
+           '<a class="btn gh" href="ParentPage.dc.html">See what a parent sees</a><a class="btn" href="AParents.dc.html">' + ic('msg', 16) + 'Send digest now</a>', body + TOAST,
+           logic=tlogic([('g%d' % k, GO[k][0], True) for k in range(3)] + [('p%d' % q, parent(q) + ', messages', opted(q)) for q in range(14)]))
 
 def parent_page():
     i = 2; b = bal(i); st = stat(i)
@@ -130,9 +146,9 @@ def parent_page():
       '<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lb">SCHOOL FEES, FIRST TERM</span><span class="tag ' + st[1] + '">' + st[0] + '</span></div><div class="big x">' + naira(b) + '</div><span class="sub">left to pay of ' + naira(FEE_TOT) + '. Part payments are fine.</span><span class="btn" style="margin-top:8px;pointer-events:none">' + ic('card', 16) + 'Pay with Paystack</span><span class="sub">Demo: Paystack is not connected yet, so nothing is charged.</span></div>'
       '<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:10px"><span class="lb">ATTENDANCE, 9 TO 13 NOV</span><div style="display:flex;gap:8px">' + att + '</div><span class="sub">Present 2 days, absent 2, late 1.</span></div>'
       '<div class="card" style="padding:0"><div class="ch"><b>Homework to hand in</b><span class="tag t-ys">2</span></div>' + hw + '</div>'
-      '<div class="card" style="padding:0"><div class="ch"><b>Messages from school</b></div><div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>Send me updates</b><div class="sub">On. Weekly digest, absence alerts and fee reminders by WhatsApp.</div></div>' + sw(True) + '</div><div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>Use WhatsApp</b><div class="sub">Off means SMS</div></div>' + sw(True) + '</div><div class="sub" style="padding:10px 16px;border-top:1px solid #e6ebf7">By switching on you agree that Model College may message this number about Fatima. Reply STOP any time.</div></div>'
-      '</div></main></div>')
-    write('ParentPage', 'Termy Parent page', '', inner, '')
+      '<div class="card" style="padding:0"><div class="ch"><b>Messages from school</b></div><div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>Send me updates</b><div class="sub">{{subU}}</div></div>' + tsw('upd') + '</div><div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>Use WhatsApp</b><div class="sub">{{subW}}</div></div>' + tsw('wa') + '</div><div class="sub" style="padding:10px 16px;border-top:1px solid #e6ebf7">By switching on you agree that Model College may message this number about Fatima. Reply STOP any time.</div></div>'
+      '</div></main>' + TOAST + '</div>')
+    write('ParentPage', 'Termy Parent page', '', inner, tlogic([('upd', 'Send me updates', True), ('wa', 'Use WhatsApp', True)], "o.subU=s.upd?(s.wa?'On. Weekly digest, absence alerts and fee reminders by WhatsApp.':'On. Weekly digest, absence alerts and fee reminders by SMS.'):'Off. Termy will not message you. You can still see everything on this page.';o.subW=s.wa?'On. Messages come by WhatsApp.':'Off. Messages come by SMS.';"))
 
 # ---------------- homework ----------------
 HW = [('Mathematics', 'Exercise 5.2, questions 1 to 10', 'Fri 20/11', 17), ('English', 'Write 10 sentences using the new words', 'Thu 19/11', 22), ('Basic Science', 'Draw and label the parts of a plant', 'Mon 23/11', 6)]
@@ -239,14 +255,34 @@ def cbt_mark():
         '<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px"><b>Next to mark</b>' + ''.join('<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #e6ebf7">%s<span>%s</span></div>' % (av(PUPILS[i]), PUPILS[i]) for i in range(9, 14)) + '<span class="btn" style="pointer-events:none;margin-top:4px">Save marks</span></div></div>')
     body = '<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr)"><div style="grid-column:span 8;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto">' + cards + '</div>' + side + '</div>'
     screen('TCbtMark', 'teacher', 'TCbt', 'ONLINE TEST <i>/</i> MARKING', PUPILS[10], '<a class="btn gh" href="TCbt.dc.html">Back to results</a>', body)
+PT_CSS = (".opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;font:600 16px 'Instrument Sans',system-ui,sans-serif;text-align:left;color:#0d1330;"
+          "border-radius:12px;border:2px solid #d9e0f2;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}"
+          ".opt b{width:22px;flex:none}.opt:hover{border-color:#9fb0ff}.opt.on{border-color:#1f3dff;background:#eef1ff}"
+          ".qnav{display:flex;gap:8px}.qc{width:38px;height:38px;border:2px solid #d9e0f2;background:#fff;color:#0d1330;font:700 15px 'DM Sans',sans-serif;cursor:pointer;border-radius:10px;padding:0}"
+          ".qc.dn{background:#eef1ff;border-color:#9fb0ff}.qc.on{background:#0d1330;border-color:#0d1330;color:#fff}")
+PT_LOGIC = """const QS=[
+{t:'Which word in this sentence is a verb? "The boys kicked the ball."',o:['boys','kicked','ball','The'],m:2},
+{t:'Which of these is a proper noun?',o:['city','Lagos','river','school'],m:2},
+{t:'Choose the correct word: "She ___ to school every day."',o:['go','goes','going','gone'],m:2},
+{t:'Which word means the opposite of "brave"?',o:['cowardly','strong','kind','bold'],m:2},
+{t:'Which sentence is written correctly?',o:['we likes football.','We like football.','we like Football','We likes football'],m:2}];
+class Component extends DCLogic {
+constructor(p){super(p);this.state={q:0,ans:[-1,-1,-1,-1,-1]};}
+renderVals(){const s=this.state,q=QS[s.q],ans=s.ans,n=QS.length;
+return {eb:'ENGLISH \\u00b7 JSS 1A \\u00b7 QUESTION '+(s.q+1)+' OF '+n,qt:q.t,marks:q.m+' marks',barw:'width:'+Math.round((s.q+1)/n*100)+'%',
+prog:ans.filter(a=>a>=0).length+' of '+n+' answered',
+opts:q.o.map((t,j)=>({l:'ABCD'[j],t:t,cls:ans[s.q]===j?'opt on':'opt',pr:ans[s.q]===j,pick:()=>{const a=this.state.ans.slice();a[this.state.q]=j;this.setState({ans:a});}})),
+nav:QS.map((x,i)=>({n:String(i+1),cls:i===s.q?'qc on':(ans[i]>=0?'qc dn':'qc'),lab:'Question '+(i+1)+(ans[i]>=0?', answered':', not answered'),go:()=>this.setState({q:i})})),
+hasPrev:s.q>0,notLast:s.q<n-1,last:s.q===n-1,
+prev:()=>this.setState({q:Math.max(0,this.state.q-1)}),next:()=>this.setState({q:Math.min(n-1,this.state.q+1)})};}
+}"""
 def pupil_test():
-    opts = ''.join('<div style="display:flex;align-items:center;gap:12px;padding:14px 16px;font-weight:600;border-radius:12px;border:2px solid %s;background:%s"><b style="width:22px">%s</b>%s</div>' % ('#1f3dff' if j == 1 else '#d9e0f2', '#eef1ff' if j == 1 else '#fff', 'ABCD'[j], o) for j, o in enumerate(['city', 'Lagos', 'river', 'school']))
     inner = ('<div class="app"><div class="top"><div style="display:flex;align-items:center;gap:16px"><a href="TCbt.dc.html" aria-label="Back to teacher view" style="display:block"><img src="' + LOGO + '" alt="Termy" style="height:30px;width:auto;display:block"></a><span style="width:2px;height:26px;background:#d9e0f2"></span><div style="display:flex;align-items:center;gap:10px">' + SCHOOL + '<span class="sch">Model College, Ikeja</span></div></div><div style="display:flex;align-items:center;gap:12px"><span class="chip gold">PUPIL VIEW</span><span class="who"><b>Fatima Abubakar</b><span>JSS 1A</span></span></div></div>'
-      '<main class="main" style="padding:22px 120px;gap:16px"><div class="hd"><div><div class="eb">ENGLISH &middot; JSS 1A &middot; QUESTION 2 OF 5</div><h1 class="t">English first term exam</h1></div><div class="acts"><span class="tag t-ys" style="font-size:16px;padding:8px 14px">23:41 left</span></div></div>'
-      '<div class="bar g1" style="margin:0"><i style="width:40%"></i></div>'
-      '<div class="card" style="padding:26px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:10px;align-items:center"><span class="tag t-b">OBJECTIVE</span><span class="sub">2 marks</span></div><div style="font-size:22px;font-weight:700">Which of these is a proper noun?</div><div style="display:grid;gap:10px">' + opts + '</div></div>'
-      '<div style="display:flex;gap:12px;justify-content:space-between"><span class="btn gh" style="pointer-events:none">Leave preview</span><span class="btn" style="pointer-events:none">Hand in test</span></div></main></div>')
-    write('PupilTest', 'Termy Pupil test', '', inner, '')
+      '<main class="main" style="padding:22px 120px;gap:16px"><div class="hd"><div><div class="eb">{{eb}}</div><h1 class="t">English first term exam</h1></div><div class="acts"><span class="tag t-ys" style="font-size:16px;padding:8px 14px">23:41 left</span></div></div>'
+      '<div class="bar g1" style="margin:0"><i style="{{barw}}"></i></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div class="qnav" role="group" aria-label="Questions"><sc-for list="{{nav}}" as="c"><button type="button" class="{{c.cls}}" onClick="{{c.go}}" aria-label="{{c.lab}}">{{c.n}}</button></sc-for></div><span class="sub">{{prog}}</span></div>'
+      '<div class="card" style="padding:26px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:10px;align-items:center"><span class="tag t-b">OBJECTIVE</span><span class="sub">{{marks}}</span></div><div style="font-size:22px;font-weight:700">{{qt}}</div><div style="display:grid;gap:10px" role="group" aria-label="Choose one answer"><sc-for list="{{opts}}" as="o"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}" aria-pressed="{{o.pr}}"><b>{{o.l}}</b>{{o.t}}</button></sc-for></div></div>'
+      '<div style="display:flex;gap:12px;justify-content:space-between"><a class="btn gh" href="TCbt.dc.html">Leave preview</a><div style="display:flex;gap:10px"><sc-if value="{{hasPrev}}"><button type="button" class="btn gh" onClick="{{prev}}">Back</button></sc-if><sc-if value="{{notLast}}"><button type="button" class="btn" onClick="{{next}}">Next question</button></sc-if><sc-if value="{{last}}"><a class="btn" href="PupilTestDone.dc.html">Hand in test</a></sc-if></div></div></main></div>')
+    write('PupilTest', 'Termy Pupil test', PT_CSS, inner, PT_LOGIC)
 
 def pup_shell(chip, who, sub, back, label, main):
     return ('<div class="app"><div class="top"><div style="display:flex;align-items:center;gap:16px"><a href="' + back + '" aria-label="' + label + '" style="display:block"><img src="' + LOGO + '" alt="Termy" style="height:30px;width:auto;display:block"></a><span style="width:2px;height:26px;background:#d9e0f2"></span><div style="display:flex;align-items:center;gap:10px">' + SCHOOL + '<span class="sch">Model College, Ikeja</span></div></div><div style="display:flex;align-items:center;gap:12px"><span class="chip gold">' + chip + '</span><span class="who"><b>' + who + '</b><span>' + sub + '</span></span></div></div>' + main + '</div>')
@@ -369,13 +405,14 @@ def net_home():
     screen('NHome', 'net', 'NHome', 'LAKEVIEW GROUP OF SCHOOLS', 'Network', '<a class="btn gh" href="NCompare.dc.html">Compare</a><a class="btn" href="NHome.dc.html">' + ic('plus', 16) + 'Add a campus</a>', body)
 def net_campus():
     D = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']; att = [93, 92, 91, 90, 91]
-    bars = ''.join('<div style="flex:1;text-align:center"><div style="height:%dpx;background:%s;border-radius:8px 8px 0 0"></div><div class="sub" style="margin-top:4px">%s <b>%d%%</b></div></div>' % ((a - 80) * 6 + 10, '#b3261e' if a < 92 else '#1f3dff', d, a) for d, a in zip(D, att))
+    bars = ''.join('<div style="flex:0 0 72px;text-align:center"><div style="height:%dpx;background:%s;border-radius:8px 8px 0 0"></div><div class="sub" style="margin-top:4px">%s <b>%d%%</b></div></div>' % ((a - 80) * 6 + 10, '#b3261e' if a < 92 else '#1f3dff', d, a) for d, a in zip(D, att))
     rows = ''.join('<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e6ebf7"><div style="flex:1"><b>%s</b><div class="sub">%s</div></div>%s</div>' % (a, b, c) for a, b, c in [('Registers not marked', '4 of 24 classes. 78% marked on time this term', '<span class="tag t-ys">4 open</span>'), ('New applications', 'Waiting for the campus admin', '<b>11</b>'), ('Spent in November', 'Expenses, not counting staff pay', '<b>&#8358;3.4m</b>'), ('Campus admin', 'Mr Tunde Ajayi', '<span class="btn gh" style="pointer-events:none;height:34px">Message</span>')])
     body = ('<div class="g rise" style="flex:1;min-height:0;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)">'
       + kpi('PUPILS', '680', '24 classes', 'bl', icon='users', style='grid-column:span 3') + kpi('TEACHERS', '41', '3 away today', icon='user', style='grid-column:span 3')
       + kpi('FEES COLLECTED', '58%', '&#8358;73m of &#8358;125.8m', 'nv2', icon='card', style='grid-column:span 3') + kpi('STILL OWED', '<span style="color:#b3261e">&#8358;52.8m</span>', 'by 286 pupils', icon='alert', style='grid-column:span 3')
-      + '<div class="card" style="grid-column:span 6;padding:16px;display:flex;flex-direction:column;gap:10px"><b>Attendance this week</b><div style="display:flex;gap:10px;align-items:flex-end;height:150px">' + bars + '</div></div>'
-      '<div class="card" style="grid-column:span 6;padding:0;min-height:0;overflow:auto"><div class="ch"><b>Today at the campus</b></div>' + rows + '</div></div>')
+      + '<div style="grid-column:span 12;min-height:0;display:flex;gap:16px;align-items:flex-start;border:0;box-shadow:none;border-radius:0;background:none">'
+      '<div class="card" style="flex:none;max-width:60%;max-height:100%;overflow:auto;padding:16px 20px 28px;display:flex;flex-direction:column;gap:12px"><b>Attendance this week</b><div style="display:flex;gap:10px;align-items:flex-end;height:150px">' + bars + '</div></div>'
+      '<div class="card" style="flex:1;min-width:0;max-height:100%;padding:0;overflow:auto"><div class="ch"><b>Today at the campus</b></div>' + rows + '</div></div></div>')
     screen('NCampus', 'net', 'NCampus', 'NETWORK <i>/</i> SECONDARY, BODIJA', 'Lakeview Ibadan Main', '<a class="btn gh" href="NHome.dc.html">Back</a><a class="btn" href="NCampus.dc.html">Open as admin</a>', body)
 def net_compare():
     def block(title, vals, fmt, low):

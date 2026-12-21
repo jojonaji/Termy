@@ -8,7 +8,6 @@ MAP = {
  'AInsightPupil': {'Message the parent': 'AParents', 'Add to watchlist': 'AInsight', 'Mark as followed up': 'AInsight'},
  'NCampus': {'Message': 'NHome'},
  'ParentPage': {'Pay with Paystack': 'ParentPaid'},
- 'PupilTest': {'Leave preview': 'TCbt', 'Hand in test': 'PupilTestDone', 'Back': 'TCbt', 'Next': 'PupilTestDone'},
  'TCbt': {'Open the test': 'TCbtMark'},
  'TCbtMark': {'Save marks': 'TCbt'},
  'THomework': {'Set homework': 'ParentPage'},
