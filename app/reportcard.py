@@ -247,6 +247,13 @@ if __name__ == '__main__':
     open(os.path.join(out, 'report-card-draft.html'), 'w').write(standalone('Emerald'))
     import base
     base.write('ReportCardDraft', 'Termy report card draft', CSS.replace('__HOUSE__', HOUSES['Emerald']), card_html('Emerald') + page2('Emerald'), '')
-    wrap = '.rcboard{display:flex;gap:24px;padding:24px;background:#dfe3ee;width:1736px;box-sizing:border-box}.rcboard .rc{margin:0;flex:none}.rcboard .rc+.rc{margin-top:0}body{margin:0}'
-    base.write('TReportCard', 'Termy printable report card', CSS.replace('__HOUSE__', HOUSES['Emerald']) + wrap, '<div class="rcboard">' + card_html('Emerald') + page2('Emerald') + '</div>', '')
+    # The board sits inside the shared app CSS, whose class names (.top, .hd, .nm...) clash with the card.
+    # So the real card lives in an isolated iframe (srcdoc) and prints/renders exactly as the standalone file.
+    import html as _h
+    css_h = CSS.replace('__HOUSE__', HOUSES['Emerald'])
+    doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Termy printable report card</title>'
+           '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=DM+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">'
+           '<style>body{margin:0}.rcboard{display:flex;gap:24px;padding:24px;background:#dfe3ee;width:1736px;box-sizing:border-box}.rcboard .rc{margin:0;flex:none}.rcboard .rc+.rc{margin-top:0}' + css_h + '.rcboard .rc+.rc{margin-top:0}</style></head><body class="rcpage"><div class="rcboard">' + card_html('Emerald') + page2('Emerald') + '</div></body></html>')
+    frame = '<iframe title="Printable report card, page 1 and page 2" style="display:block;width:1736px;height:1171px;border:0;background:#dfe3ee" srcdoc="' + _h.escape(doc, quote=True) + '"></iframe>'
+    base.write('TReportCard', 'Termy printable report card', 'body{margin:0;background:#dfe3ee}', frame, '')
     print('ok')

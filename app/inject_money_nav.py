@@ -92,3 +92,17 @@ for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
     nav = nav[:k] + group('Operations', [('ABus', 'Transport', 'swap', ''), ('AStore', 'Stores', 'file', '')]) + nav[k:]
     open(f, 'w').write(s[:a] + nav + s[z:]); o_ += 1
 print('operations nav added to', o_, 'boards')
+
+# report card settings link after Setup in the admin nav
+rc_ = 0
+for f in sorted(glob.glob(ROOT + '/canvas/project/*.dc.html')):
+    s = open(f).read()
+    a = s.find('<nav class="side"')
+    if a < 0: continue
+    z = s.index('</nav>', a)
+    nav = s[a:z]
+    if 'href="AExpenses.dc.html"' not in nav or 'href="AReportSettings.dc.html"' in nav or 'href="Setup.dc.html"' not in nav: continue
+    k = nav.index('</a>', nav.index('href="Setup.dc.html"')) + 4
+    nav = nav[:k] + '<a class="nv" href="AReportSettings.dc.html">%s%s</a>' % (sq('card', 't'), 'Report card') + nav[k:]
+    open(f, 'w').write(s[:a] + nav + s[z:]); rc_ += 1
+print('report card nav added to', rc_, 'boards')

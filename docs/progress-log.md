@@ -232,3 +232,8 @@ RULE (Jojo, 15/11): STOP USING FABLE. Never spawn agents with model "fable"; do 
 - Every report card, conduct form and grade tag in the app now reads these settings. Removing a skill also drops its saved ratings.
 - Browser-tested only (settings, logo upload, print preview, conduct form). Settings are held in the demo state: they reset on reload, as everything else in the demo does. No desktop board for settings yet.
 
+## Website fix: report card page, plus desktop settings board
+- Fixed: the report card board on the live site (/web-app/t-report-card) had its header overlapping the table, because the shared app styles clash with the card's class names. The card now sits in an isolated frame, so it renders the same as the print version.
+- New desktop board AReportSettings (/web-app/a-report-settings): school on the card, houses, grading scale, skills, pages, with a live preview. "Report card" link added to the admin side menu under Set up (injected in place into 33 boards).
+- Checked in a browser against the built site: report card and settings pages render with no errors; link check 62 pages, 71 internal links, none broken.
+

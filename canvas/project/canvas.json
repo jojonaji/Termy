@@ -877,7 +877,7 @@
       "title": "Parent: Their page",
       "w": 1366,
       "x": 0,
-      "y": 16320
+      "y": 17288
     },
     "AStaffPay.dc.html": {
       "h": 768,
@@ -941,7 +941,7 @@
     },
     "PupilTest.dc.html": {
       "x": 0,
-      "y": 17788,
+      "y": 18756,
       "w": 1366,
       "h": 768,
       "title": "Pupil: Take the test",
@@ -1032,7 +1032,7 @@
     },
     "NHome.dc.html": {
       "x": 0,
-      "y": 19256,
+      "y": 20224,
       "w": 1366,
       "h": 768,
       "title": "Network: Home",
@@ -1041,7 +1041,7 @@
     },
     "NCampus.dc.html": {
       "x": 1446,
-      "y": 19256,
+      "y": 20224,
       "w": 1366,
       "h": 768,
       "title": "Network: One campus",
@@ -1050,7 +1050,7 @@
     },
     "NCompare.dc.html": {
       "x": 2892,
-      "y": 19256,
+      "y": 20224,
       "w": 1366,
       "h": 768,
       "title": "Network: Compare",
@@ -1157,7 +1157,7 @@
     },
     "ParentPaid.dc.html": {
       "x": 1446,
-      "y": 16320,
+      "y": 17288,
       "w": 1366,
       "h": 768,
       "title": "Payment received",
@@ -1165,7 +1165,7 @@
     },
     "PupilTestDone.dc.html": {
       "x": 1446,
-      "y": 17788,
+      "y": 18756,
       "w": 1366,
       "h": 768,
       "title": "Test handed in",
@@ -1180,7 +1180,7 @@
       "page": "mobile-app"
     },
     "ABus.dc.html": {
-      "x": 0,
+      "x": 1446,
       "y": 14852,
       "w": 1366,
       "h": 768,
@@ -1188,7 +1188,7 @@
       "page": "web-app"
     },
     "ABusRoute.dc.html": {
-      "x": 1446,
+      "x": 2892,
       "y": 14852,
       "w": 1366,
       "h": 768,
@@ -1196,7 +1196,7 @@
       "page": "web-app"
     },
     "AStore.dc.html": {
-      "x": 2892,
+      "x": 4338,
       "y": 14852,
       "w": 1366,
       "h": 768,
@@ -1204,8 +1204,8 @@
       "page": "web-app"
     },
     "AStoreItem.dc.html": {
-      "x": 4338,
-      "y": 14852,
+      "x": 0,
+      "y": 15820,
       "w": 1366,
       "h": 768,
       "title": "Store item",
@@ -1291,6 +1291,15 @@
       "h": 2631,
       "title": "Mobile: Admin: Report card settings",
       "page": "mobile-app"
+    },
+    "AReportSettings.dc.html": {
+      "x": 0,
+      "y": 14852,
+      "w": 1366,
+      "h": 768,
+      "title": "Admin: Report card settings",
+      "page": "web-app",
+      "is_interactive": true
     }
   },
   "createdOnFiles": {
@@ -1434,7 +1443,7 @@
       "kind": "title1",
       "text": "Parent web page",
       "x": 0,
-      "y": 16020,
+      "y": 16988,
       "w": 240,
       "maxW": 5704,
       "page": "web-app"
@@ -1443,7 +1452,7 @@
       "kind": "title1",
       "text": "Pupil web page",
       "x": 0,
-      "y": 17488,
+      "y": 18456,
       "w": 240,
       "maxW": 5704,
       "page": "web-app"
@@ -1452,7 +1461,7 @@
       "kind": "title1",
       "text": "Network (owner) web app",
       "x": 0,
-      "y": 18956,
+      "y": 19924,
       "w": 240,
       "maxW": 5704,
       "page": "web-app"
@@ -1606,6 +1615,7 @@
     "mobile/m-a-insightc.dc.html",
     "mobile/m-a-risk.dc.html",
     "AGoals.dc.html",
+    "AReportSettings.dc.html",
     "ParentPaid.dc.html",
     "PupilTestDone.dc.html",
     "mobile/m-a-goals.dc.html",
